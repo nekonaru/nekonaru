@@ -20,21 +20,21 @@
 <table>
 <tr>
 <td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/portoversion1">portoversion1</a></b><br/>
-<sub>Present professional and creative portfolios with bilingual pages, optimized images, an...</sub><br/><br/>
-<img src="https://img.shields.io/badge/Astro-24283b?style=flat-square&logoColor=white" alt="Astro" /> <img src="https://img.shields.io/github/stars/nekonaru/portoversion1?style=flat-square&color=26a641" alt="Stars" /><br/>
+<b><a href="https://github.com/nekonaru/tukangkilat">tukangkilat</a></b><br/>
+<sub>Aplikasi Android native untuk memesan teknisi rumah terverifikasi (listrik, pipa, servi...</sub><br/><br/>
+<img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logoColor=white&logo=kotlin" alt="Kotlin" /> <img src="https://img.shields.io/github/stars/nekonaru/tukangkilat?style=flat-square&color=26a641" alt="Stars" /><br/>
 <sub>Updated 28 Nov 2026</sub>
 </td>
 <td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/rynnbot">rynnbot</a></b><br/>
-<sub>Jalankan bot WhatsApp milikmu sendiri dengan ratusan perintah, game, perkakas AI, CLI i...</sub><br/><br/>
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logoColor=black&logo=javascript" alt="JavaScript" /> <img src="https://img.shields.io/github/stars/nekonaru/rynnbot?style=flat-square&color=26a641" alt="Stars" /><br/>
+<b><a href="https://github.com/nekonaru/kalkulasa">kalkulasa</a></b><br/>
+<sub>Urusi stok dan kas warung harian dengan kasir satu ketuk, modal per barang otomatis, da...</sub><br/><br/>
+<img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logoColor=white&logo=kotlin" alt="Kotlin" /> <img src="https://img.shields.io/github/stars/nekonaru/kalkulasa?style=flat-square&color=26a641" alt="Stars" /><br/>
 <sub>Updated 28 Nov 2026</sub>
 </td>
 <td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/morfa">morfa</a></b><br/>
-<sub>A free, open-source file converter you use by dragging: hold a key and drop files on a...</sub><br/><br/>
-<img src="https://img.shields.io/badge/C%23-512BD4?style=flat-square&logoColor=white&logo=csharp" alt="C#" /> <img src="https://img.shields.io/github/stars/nekonaru/morfa?style=flat-square&color=26a641" alt="Stars" /><br/>
+<b><a href="https://github.com/nekonaru/pedeef">pedeef</a></b><br/>
+<sub>All your PDF tools in one free app. Everything runs on your phone, your files stay in D...</sub><br/><br/>
+<img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logoColor=white&logo=kotlin" alt="Kotlin" /> <img src="https://img.shields.io/github/stars/nekonaru/pedeef?style=flat-square&color=26a641" alt="Stars" /><br/>
 <sub>Updated 28 Nov 2026</sub>
 </td>
 </tr>
