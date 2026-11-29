@@ -20,21 +20,21 @@
 <table>
 <tr>
 <td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/tukangkilat">tukangkilat</a></b><br/>
-<sub>Aplikasi Android native untuk memesan teknisi rumah terverifikasi (listrik, pipa, servi...</sub><br/><br/>
-<img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logoColor=white&logo=kotlin" alt="Kotlin" /> <img src="https://img.shields.io/github/stars/nekonaru/tukangkilat?style=flat-square&color=26a641" alt="Stars" /><br/>
+<b><a href="https://github.com/nekonaru/kikoe">kikoe</a></b><br/>
+<sub>Transcribe audio and video into text and subtitles entirely on your device. Free, unlim...</sub><br/><br/>
+<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/kikoe?style=flat-square&color=26a641" alt="Stars" /><br/>
 <sub>Updated 29 Nov 2026</sub>
 </td>
 <td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/templato1">templato1</a></b><br/>
-<sub>A starter for a bilingual portfolio with three isolated personas.</sub><br/><br/>
-<img src="https://img.shields.io/badge/Astro-24283b?style=flat-square&logoColor=white" alt="Astro" /> <img src="https://img.shields.io/github/stars/nekonaru/templato1?style=flat-square&color=26a641" alt="Stars" /><br/>
+<b><a href="https://github.com/nekonaru/stoop">stoop</a></b><br/>
+<sub>Track product prices from watched URLs and get a Telegram message when they drop to you...</sub><br/><br/>
+<img src="https://img.shields.io/badge/Ruby-CC342D?style=flat-square&logoColor=white&logo=ruby" alt="Ruby" /> <img src="https://img.shields.io/github/stars/nekonaru/stoop?style=flat-square&color=26a641" alt="Stars" /><br/>
 <sub>Updated 29 Nov 2026</sub>
 </td>
 <td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/kalkulasa">kalkulasa</a></b><br/>
-<sub>Urusi stok dan kas warung harian dengan kasir satu ketuk, modal per barang otomatis, da...</sub><br/><br/>
-<img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logoColor=white&logo=kotlin" alt="Kotlin" /> <img src="https://img.shields.io/github/stars/nekonaru/kalkulasa?style=flat-square&color=26a641" alt="Stars" /><br/>
+<b><a href="https://github.com/nekonaru/boredom">boredom</a></b><br/>
+<sub>Turn boredom into real-world missions with XP, levels, streaks, quest chains, and achie...</sub><br/><br/>
+<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/boredom?style=flat-square&color=26a641" alt="Stars" /><br/>
 <sub>Updated 29 Nov 2026</sub>
 </td>
 </tr>
