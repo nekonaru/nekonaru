@@ -20,6 +20,12 @@
 <table>
 <tr>
 <td align="center" width="33%">
+<b><a href="https://github.com/nekonaru/rentra">rentra</a></b><br/>
+<sub>Ubah pertanyaan ketersediaan menjadi satu link booking publik dengan kalender ketersedi...</sub><br/><br/>
+<img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logoColor=white&logo=php" alt="PHP" /> <img src="https://img.shields.io/github/stars/nekonaru/rentra?style=flat-square&color=26a641" alt="Stars" /><br/>
+<sub>Updated 4 Dec 2026</sub>
+</td>
+<td align="center" width="33%">
 <b><a href="https://github.com/nekonaru/tukangkilat">tukangkilat</a></b><br/>
 <sub>Aplikasi Android native untuk memesan teknisi rumah terverifikasi (listrik, pipa, servi...</sub><br/><br/>
 <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logoColor=white&logo=kotlin" alt="Kotlin" /> <img src="https://img.shields.io/github/stars/nekonaru/tukangkilat?style=flat-square&color=26a641" alt="Stars" /><br/>
@@ -30,12 +36,6 @@
 <sub>Track student tasks and deadlines offline-first, capture them from chat in 5 seconds, f...</sub><br/><br/>
 <img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/lekas?style=flat-square&color=26a641" alt="Stars" /><br/>
 <sub>Updated 4 Dec 2026</sub>
-</td>
-<td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/rynnbot">rynnbot</a></b><br/>
-<sub>Jalankan bot WhatsApp milikmu sendiri dengan ratusan perintah, game, perkakas AI, CLI i...</sub><br/><br/>
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logoColor=black&logo=javascript" alt="JavaScript" /> <img src="https://img.shields.io/github/stars/nekonaru/rynnbot?style=flat-square&color=26a641" alt="Stars" /><br/>
-<sub>Updated 3 Dec 2026</sub>
 </td>
 </tr>
 </table>
