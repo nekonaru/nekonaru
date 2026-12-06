@@ -20,21 +20,21 @@
 <table>
 <tr>
 <td align="center" width="33%">
+<b><a href="https://github.com/nekonaru/gimdeks">gimdeks</a></b><br/>
+<sub>Track a game collection across every drive with automatic capacity totals, storage limi...</sub><br/><br/>
+<img src="https://img.shields.io/badge/C%23-512BD4?style=flat-square&logoColor=white&logo=csharp" alt="C#" /> <img src="https://img.shields.io/github/stars/nekonaru/gimdeks?style=flat-square&color=26a641" alt="Stars" /><br/>
+<sub>Updated 6 Dec 2026</sub>
+</td>
+<td align="center" width="33%">
+<b><a href="https://github.com/nekonaru/stoop">stoop</a></b><br/>
+<sub>Track product prices from watched URLs and get a Telegram message when they drop to you...</sub><br/><br/>
+<img src="https://img.shields.io/badge/Ruby-CC342D?style=flat-square&logoColor=white&logo=ruby" alt="Ruby" /> <img src="https://img.shields.io/github/stars/nekonaru/stoop?style=flat-square&color=26a641" alt="Stars" /><br/>
+<sub>Updated 6 Dec 2026</sub>
+</td>
+<td align="center" width="33%">
 <b><a href="https://github.com/nekonaru/talos">talos</a></b><br/>
 <sub>Download videos and audio from the web with playlists, subtitles, embedded metadata and...</sub><br/><br/>
 <img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/talos?style=flat-square&color=26a641" alt="Stars" /><br/>
-<sub>Updated 6 Dec 2026</sub>
-</td>
-<td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/tukangkilat">tukangkilat</a></b><br/>
-<sub>Aplikasi Android native untuk memesan teknisi rumah terverifikasi (listrik, pipa, servi...</sub><br/><br/>
-<img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logoColor=white&logo=kotlin" alt="Kotlin" /> <img src="https://img.shields.io/github/stars/nekonaru/tukangkilat?style=flat-square&color=26a641" alt="Stars" /><br/>
-<sub>Updated 6 Dec 2026</sub>
-</td>
-<td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/swara">swara</a></b><br/>
-<sub>Play your music collection offline with automatic metadata, synced lyrics, playlists, a...</sub><br/><br/>
-<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/swara?style=flat-square&color=26a641" alt="Stars" /><br/>
 <sub>Updated 6 Dec 2026</sub>
 </td>
 </tr>
