@@ -20,22 +20,22 @@
 <table>
 <tr>
 <td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/talos">talos</a></b><br/>
-<sub>Download videos and audio from the web with playlists, subtitles, embedded metadata and...</sub><br/><br/>
-<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/talos?style=flat-square&color=26a641" alt="Stars" /><br/>
-<sub>Updated 7 Dec 2026</sub>
-</td>
-<td align="center" width="33%">
 <b><a href="https://github.com/nekonaru/lekas">lekas</a></b><br/>
 <sub>Track student tasks and deadlines offline-first, capture them from chat in 5 seconds, f...</sub><br/><br/>
 <img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/lekas?style=flat-square&color=26a641" alt="Stars" /><br/>
-<sub>Updated 7 Dec 2026</sub>
+<sub>Updated 8 Dec 2026</sub>
 </td>
 <td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/pedeef">pedeef</a></b><br/>
-<sub>All your PDF tools in one free app. Everything runs on your phone, your files stay in D...</sub><br/><br/>
-<img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logoColor=white&logo=kotlin" alt="Kotlin" /> <img src="https://img.shields.io/github/stars/nekonaru/pedeef?style=flat-square&color=26a641" alt="Stars" /><br/>
-<sub>Updated 7 Dec 2026</sub>
+<b><a href="https://github.com/nekonaru/talos">talos</a></b><br/>
+<sub>Download videos and audio from the web with playlists, subtitles, embedded metadata and...</sub><br/><br/>
+<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/talos?style=flat-square&color=26a641" alt="Stars" /><br/>
+<sub>Updated 8 Dec 2026</sub>
+</td>
+<td align="center" width="33%">
+<b><a href="https://github.com/nekonaru/niusic">niusic</a></b><br/>
+<sub>Play local and online music on Android and Windows with library, queue, playlists, YouT...</sub><br/><br/>
+<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/niusic?style=flat-square&color=26a641" alt="Stars" /><br/>
+<sub>Updated 8 Dec 2026</sub>
 </td>
 </tr>
 </table>
