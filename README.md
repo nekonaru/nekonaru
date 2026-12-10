@@ -20,22 +20,22 @@
 <table>
 <tr>
 <td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/tukangkilat">tukangkilat</a></b><br/>
-<sub>Aplikasi Android native untuk memesan teknisi rumah terverifikasi (listrik, pipa, servi...</sub><br/><br/>
-<img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logoColor=white&logo=kotlin" alt="Kotlin" /> <img src="https://img.shields.io/github/stars/nekonaru/tukangkilat?style=flat-square&color=26a641" alt="Stars" /><br/>
-<sub>Updated 9 Dec 2026</sub>
+<b><a href="https://github.com/nekonaru/pedeef">pedeef</a></b><br/>
+<sub>All your PDF tools in one free app. Everything runs on your phone, your files stay in D...</sub><br/><br/>
+<img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logoColor=white&logo=kotlin" alt="Kotlin" /> <img src="https://img.shields.io/github/stars/nekonaru/pedeef?style=flat-square&color=26a641" alt="Stars" /><br/>
+<sub>Updated 10 Dec 2026</sub>
 </td>
 <td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/talos">talos</a></b><br/>
-<sub>Download videos and audio from the web with playlists, subtitles, embedded metadata and...</sub><br/><br/>
-<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/talos?style=flat-square&color=26a641" alt="Stars" /><br/>
-<sub>Updated 9 Dec 2026</sub>
+<b><a href="https://github.com/nekonaru/swara">swara</a></b><br/>
+<sub>Play your music collection offline with automatic metadata, synced lyrics, playlists, a...</sub><br/><br/>
+<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/swara?style=flat-square&color=26a641" alt="Stars" /><br/>
+<sub>Updated 10 Dec 2026</sub>
 </td>
 <td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/boredom">boredom</a></b><br/>
-<sub>Turn boredom into real-world missions with XP, levels, streaks, quest chains, and achie...</sub><br/><br/>
-<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/boredom?style=flat-square&color=26a641" alt="Stars" /><br/>
-<sub>Updated 9 Dec 2026</sub>
+<b><a href="https://github.com/nekonaru/lekas">lekas</a></b><br/>
+<sub>Track student tasks and deadlines offline-first, capture them from chat in 5 seconds, f...</sub><br/><br/>
+<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/lekas?style=flat-square&color=26a641" alt="Stars" /><br/>
+<sub>Updated 10 Dec 2026</sub>
 </td>
 </tr>
 </table>
