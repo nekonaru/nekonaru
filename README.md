@@ -47,8 +47,7 @@
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=cs,dart,ts,js,python,kotlin,php,cpp,rust,c,go,lua,java,swift,julia,ruby,haskell,zig,bash,powershell&theme=dark&perline=10" alt="Programming languages" />
-<img src="./assets/gdscript.svg" width="48" height="48" alt="GDScript" /><img src="https://skillicons.dev/icons?i=godot,unity,astro&theme=dark&perline=3" alt="Godot, Unity, Astro" />
+<img src="https://skillicons.dev/icons?i=cs,dart,ts,js,python,kotlin,php,cpp,rust,c,go,lua,java,swift,julia,ruby,haskell,zig,bash,powershell,godot,unity&theme=dark&perline=11" alt="Programming languages, Godot and Unity" />
 
 </div>
 
