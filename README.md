@@ -49,6 +49,8 @@
 
 <img src="https://skillicons.dev/icons?i=cs,dart,ts,js,python,kotlin,php,cpp,rust,c,go,lua,java,swift,julia,ruby,haskell,zig,bash,powershell&theme=dark&perline=10" alt="Programming languages" />
 
+![GDScript](https://img.shields.io/badge/GDScript-478Cbf?style=for-the-badge&logo=godot&logoColor=white) ![Godot](https://img.shields.io/badge/Godot-478Cbf?style=for-the-badge&logo=godot&logoColor=white) ![Unity](https://img.shields.io/badge/Unity-FFFFFF?style=for-the-badge&logo=unity&logoColor=black) ![Astro](https://img.shields.io/badge/Astro-BC52FE?style=for-the-badge&logo=astro&logoColor=white)
+
 </div>
 
 ---
