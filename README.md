@@ -20,21 +20,21 @@
 <table>
 <tr>
 <td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/nocxur">nocxur</a></b><br/>
-<sub>Survive a ten minute night of escalating waves, fuse elemental skills, and grow...</sub><br/><br/>
-<img src="https://img.shields.io/badge/C%23-512BD4?style=flat-square&logoColor=white&logo=csharp" alt="C#" /> <img src="https://img.shields.io/github/stars/nekonaru/nocxur?style=flat-square&color=26a641" alt="Stars" /><br/>
+<b><a href="https://github.com/nekonaru/lekas">lekas</a></b><br/>
+<sub>Track student tasks and deadlines offline-first, capture them from chat in 5 seconds...</sub><br/><br/>
+<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/lekas?style=flat-square&color=26a641" alt="Stars" /><br/>
 <sub>Updated 12 Dec 2026</sub>
 </td>
 <td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/swara">swara</a></b><br/>
-<sub>Play your music collection offline with automatic metadata, synced lyrics, playlists...</sub><br/><br/>
-<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/swara?style=flat-square&color=26a641" alt="Stars" /><br/>
+<b><a href="https://github.com/nekonaru/tukangkilat">tukangkilat</a></b><br/>
+<sub>Aplikasi Android native untuk memesan teknisi rumah terverifikasi (listrik, pipa...</sub><br/><br/>
+<img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logoColor=white&logo=kotlin" alt="Kotlin" /> <img src="https://img.shields.io/github/stars/nekonaru/tukangkilat?style=flat-square&color=26a641" alt="Stars" /><br/>
 <sub>Updated 12 Dec 2026</sub>
 </td>
 <td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/getta">getta</a></b><br/>
-<sub>Fetch media and files from across the web into your own folders with a resumable queue...</sub><br/><br/>
-<img src="https://img.shields.io/badge/Rust-dea584?style=flat-square&logoColor=white&logo=rust" alt="Rust" /> <img src="https://img.shields.io/github/stars/nekonaru/getta?style=flat-square&color=26a641" alt="Stars" /><br/>
+<b><a href="https://github.com/nekonaru/boredom">boredom</a></b><br/>
+<sub>Turn boredom into real-world missions with XP, levels, streaks, quest chains, and...</sub><br/><br/>
+<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/boredom?style=flat-square&color=26a641" alt="Stars" /><br/>
 <sub>Updated 12 Dec 2026</sub>
 </td>
 </tr>
