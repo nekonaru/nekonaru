@@ -20,9 +20,9 @@
 <table>
 <tr>
 <td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/lekas">lekas</a></b><br/>
-<sub>Track student tasks and deadlines offline-first, capture them from chat in 5 seconds...</sub><br/><br/>
-<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/lekas?style=flat-square&color=26a641" alt="Stars" /><br/>
+<b><a href="https://github.com/nekonaru/morfa">morfa</a></b><br/>
+<sub>A free, open-source file converter you use by dragging: hold a key and drop files on a...</sub><br/><br/>
+<img src="https://img.shields.io/badge/C%23-512BD4?style=flat-square&logoColor=white&logo=csharp" alt="C#" /> <img src="https://img.shields.io/github/stars/nekonaru/morfa?style=flat-square&color=26a641" alt="Stars" /><br/>
 <sub>Updated 12 Dec 2026</sub>
 </td>
 <td align="center" width="33%">
@@ -32,9 +32,9 @@
 <sub>Updated 12 Dec 2026</sub>
 </td>
 <td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/boredom">boredom</a></b><br/>
-<sub>Turn boredom into real-world missions with XP, levels, streaks, quest chains, and...</sub><br/><br/>
-<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/boredom?style=flat-square&color=26a641" alt="Stars" /><br/>
+<b><a href="https://github.com/nekonaru/gimdeks">gimdeks</a></b><br/>
+<sub>Track a game collection across every drive with automatic capacity totals, storage...</sub><br/><br/>
+<img src="https://img.shields.io/badge/C%23-512BD4?style=flat-square&logoColor=white&logo=csharp" alt="C#" /> <img src="https://img.shields.io/github/stars/nekonaru/gimdeks?style=flat-square&color=26a641" alt="Stars" /><br/>
 <sub>Updated 12 Dec 2026</sub>
 </td>
 </tr>
