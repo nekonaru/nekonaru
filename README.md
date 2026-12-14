@@ -6,7 +6,7 @@
 
 <br/><br/>
 
-![Profile Views](https://komarev.com/ghpvc/?username=nekonaru&style=flat-square&color=ff9e64&label=Profile+Views) ![Followers](https://img.shields.io/github/followers/nekonaru?style=flat-square&color=26a641&logo=github&logoColor=ffffff&label=Followers) <!--START_SECTION:reposcount-->![Repos](https://img.shields.io/badge/Repos-37-58a6ff?style=flat-square&logo=github&logoColor=ffffff)<!--END_SECTION:reposcount--> ![Joined](https://img.shields.io/badge/Joined-Sep%202025-d29922?style=flat-square&logo=github&logoColor=1a1b27) <!--START_SECTION:toplang-->![Top Language](https://img.shields.io/badge/Top%20Lang-C%23-512BD4?style=flat-square&logoColor=white&logo=csharp)<!--END_SECTION:toplang-->
+![Profile Views](https://komarev.com/ghpvc/?username=nekonaru&style=flat-square&color=ff9e64&label=Profile+Views) ![Followers](https://img.shields.io/github/followers/nekonaru?style=flat-square&color=26a641&logo=github&logoColor=ffffff&label=Followers) <!--START_SECTION:reposcount-->![Repos](https://img.shields.io/badge/Repos-39-58a6ff?style=flat-square&logo=github&logoColor=ffffff)<!--END_SECTION:reposcount--> ![Joined](https://img.shields.io/badge/Joined-Sep%202025-d29922?style=flat-square&logo=github&logoColor=1a1b27) <!--START_SECTION:toplang-->![Top Language](https://img.shields.io/badge/Top%20Lang-C%23-512BD4?style=flat-square&logoColor=white&logo=csharp)<!--END_SECTION:toplang-->
 
 </div>
 
@@ -20,22 +20,22 @@
 <table>
 <tr>
 <td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/gimdeks">gimdeks</a></b><br/>
-<sub>Track a game collection across every drive with automatic capacity totals, storage...</sub><br/><br/>
-<img src="https://img.shields.io/badge/C%23-512BD4?style=flat-square&logoColor=white&logo=csharp" alt="C#" /> <img src="https://img.shields.io/github/stars/nekonaru/gimdeks?style=flat-square&color=26a641" alt="Stars" /><br/>
-<sub>Updated 13 Dec 2026</sub>
-</td>
-<td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/kikoe">kikoe</a></b><br/>
-<sub>Transcribe audio and video into text and subtitles entirely on your device. Free...</sub><br/><br/>
-<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/kikoe?style=flat-square&color=26a641" alt="Stars" /><br/>
-<sub>Updated 13 Dec 2026</sub>
-</td>
-<td align="center" width="33%">
 <b><a href="https://github.com/nekonaru/tukangkilat">tukangkilat</a></b><br/>
 <sub>Aplikasi Android native untuk memesan teknisi rumah terverifikasi (listrik, pipa...</sub><br/><br/>
 <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logoColor=white&logo=kotlin" alt="Kotlin" /> <img src="https://img.shields.io/github/stars/nekonaru/tukangkilat?style=flat-square&color=26a641" alt="Stars" /><br/>
-<sub>Updated 13 Dec 2026</sub>
+<sub>Updated 14 Dec 2026</sub>
+</td>
+<td align="center" width="33%">
+<b><a href="https://github.com/nekonaru/nocxur">nocxur</a></b><br/>
+<sub>Survive a ten minute night of escalating waves, fuse elemental skills, and grow...</sub><br/><br/>
+<img src="https://img.shields.io/badge/C%23-512BD4?style=flat-square&logoColor=white&logo=csharp" alt="C#" /> <img src="https://img.shields.io/github/stars/nekonaru/nocxur?style=flat-square&color=26a641" alt="Stars" /><br/>
+<sub>Updated 14 Dec 2026</sub>
+</td>
+<td align="center" width="33%">
+<b><a href="https://github.com/nekonaru/niusic">niusic</a></b><br/>
+<sub>Play local and online music on Android and Windows with library, queue, playlists...</sub><br/><br/>
+<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/niusic?style=flat-square&color=26a641" alt="Stars" /><br/>
+<sub>Updated 14 Dec 2026</sub>
 </td>
 </tr>
 </table>
