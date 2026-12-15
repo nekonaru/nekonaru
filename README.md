@@ -6,7 +6,7 @@
 
 <br/><br/>
 
-![Profile Views](https://komarev.com/ghpvc/?username=nekonaru&style=flat-square&color=ff9e64&label=Profile+Views) ![Followers](https://img.shields.io/github/followers/nekonaru?style=flat-square&color=26a641&logo=github&logoColor=ffffff&label=Followers) <!--START_SECTION:reposcount-->![Repos](https://img.shields.io/badge/Repos-39-58a6ff?style=flat-square&logo=github&logoColor=ffffff)<!--END_SECTION:reposcount--> ![Joined](https://img.shields.io/badge/Joined-Sep%202025-d29922?style=flat-square&logo=github&logoColor=1a1b27) <!--START_SECTION:toplang-->![Top Language](https://img.shields.io/badge/Top%20Lang-C%23-512BD4?style=flat-square&logoColor=white&logo=csharp)<!--END_SECTION:toplang-->
+![Profile Views](https://komarev.com/ghpvc/?username=nekonaru&style=flat-square&color=ff9e64&label=Profile+Views) ![Followers](https://img.shields.io/github/followers/nekonaru?style=flat-square&color=26a641&logo=github&logoColor=ffffff&label=Followers) <!--START_SECTION:reposcount-->![Repos](https://img.shields.io/badge/Repos-41-58a6ff?style=flat-square&logo=github&logoColor=ffffff)<!--END_SECTION:reposcount--> ![Joined](https://img.shields.io/badge/Joined-Sep%202025-d29922?style=flat-square&logo=github&logoColor=1a1b27) <!--START_SECTION:toplang-->![Top Language](https://img.shields.io/badge/Top%20Lang-C%23-512BD4?style=flat-square&logoColor=white&logo=csharp)<!--END_SECTION:toplang-->
 
 </div>
 
@@ -23,19 +23,19 @@
 <b><a href="https://github.com/nekonaru/tukangkilat">tukangkilat</a></b><br/>
 <sub>Aplikasi Android native untuk memesan teknisi rumah terverifikasi (listrik, pipa...</sub><br/><br/>
 <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logoColor=white&logo=kotlin" alt="Kotlin" /> <img src="https://img.shields.io/github/stars/nekonaru/tukangkilat?style=flat-square&color=26a641" alt="Stars" /><br/>
-<sub>Updated 14 Dec 2026</sub>
+<sub>Updated 15 Dec 2026</sub>
 </td>
 <td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/nocxur">nocxur</a></b><br/>
-<sub>Survive a ten minute night of escalating waves, fuse elemental skills, and grow...</sub><br/><br/>
-<img src="https://img.shields.io/badge/C%23-512BD4?style=flat-square&logoColor=white&logo=csharp" alt="C#" /> <img src="https://img.shields.io/github/stars/nekonaru/nocxur?style=flat-square&color=26a641" alt="Stars" /><br/>
-<sub>Updated 14 Dec 2026</sub>
+<b><a href="https://github.com/nekonaru/talos">talos</a></b><br/>
+<sub>Download videos and audio from the web with playlists, subtitles, embedded metadata...</sub><br/><br/>
+<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/talos?style=flat-square&color=26a641" alt="Stars" /><br/>
+<sub>Updated 15 Dec 2026</sub>
 </td>
 <td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/niusic">niusic</a></b><br/>
-<sub>Play local and online music on Android and Windows with library, queue, playlists...</sub><br/><br/>
-<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/niusic?style=flat-square&color=26a641" alt="Stars" /><br/>
-<sub>Updated 14 Dec 2026</sub>
+<b><a href="https://github.com/nekonaru/gametech26">gametech26</a></b><br/>
+<sub>Asap yang Tak Padam, game horor naratif psikologis 3D berlatar desa Indonesia...</sub><br/><br/>
+<img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logoColor=white&logo=typescript" alt="TypeScript" /> <img src="https://img.shields.io/github/stars/nekonaru/gametech26?style=flat-square&color=26a641" alt="Stars" /><br/>
+<sub>Updated 15 Dec 2026</sub>
 </td>
 </tr>
 </table>
