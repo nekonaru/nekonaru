@@ -308,15 +308,12 @@ async function avatarLevels(theme) {
     .raw()
     .toBuffer({ resolveWithObject: true });
   const levels = [];
-  let min = 255;
-  let max = 0;
+  const sorted = [...data].sort((a, b) => a - b);
+  const lo = sorted[Math.floor(sorted.length * 0.1)];
+  const hi = sorted[Math.floor(sorted.length * 0.9)];
+  const range = Math.max(1, hi - lo);
   for (let i = 0; i < 1600; i++) {
-    min = Math.min(min, data[i]);
-    max = Math.max(max, data[i]);
-  }
-  const range = Math.max(1, max - min);
-  for (let i = 0; i < 1600; i++) {
-    const normalized = (data[i] - min) / range;
+    const normalized = Math.min(1, Math.max(0, (data[i] - lo) / range));
     levels.push(theme.name === 'dark' ? Math.round(normalized * 4) : Math.round((1 - normalized) * 4));
   }
   return levels;
@@ -348,7 +345,7 @@ function headerCard(theme, avatar) {
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < cols; x++) {
       const r = seeded(x * 3 + 11, y * 7 + 5);
-      const level = r < 0.58 ? 0 : r < 0.78 ? 1 : r < 0.92 ? 2 : 3;
+      const level = r < 0.58 ? 0 : r < 0.8 ? 1 : 2;
       parts.push(square(nx + x * (nCell + nGap), ny + y * (nCell + nGap), nCell, theme.squares[level], 0, 'rand'));
     }
   }
