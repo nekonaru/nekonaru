@@ -246,14 +246,14 @@ function animationCss() {
 .sweep{animation:sweep var(--dur,12s) ease-in-out infinite both}
 .pulse{animation:pulseOpacity var(--dur,12s) ease-in-out infinite both}
 .tile{transform-box:fill-box;transform-origin:center;animation:tileIn var(--dur,12s) cubic-bezier(.22,1,.36,1) infinite both}
-@keyframes pop{0%{opacity:.14;transform:scale(.45)}12%,86%{opacity:1;transform:scale(1)}97%,100%{opacity:.14;transform:scale(.45)}}
+@keyframes pop{0%{opacity:0;transform:scale(.55)}10%{opacity:1;transform:scale(1.08)}16%,86%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(.55)}}
 @keyframes randFade{0%,10%{opacity:.45}26%,86%{opacity:.04}97%,100%{opacity:.45}}
-@keyframes fadeUp{0%{opacity:0;transform:translateY(10px)}12%,86%{opacity:1;transform:translateY(0)}97%,100%{opacity:0;transform:translateY(10px)}}
-@keyframes dropIn{0%{opacity:0;transform:translateY(-30px)}12%,86%{opacity:1;transform:translateY(0)}97%,100%{opacity:0;transform:translateY(-30px)}}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(14px)}12%,86%{opacity:1;transform:translateY(0)}97%,100%{opacity:0;transform:translateY(14px)}}
+@keyframes dropIn{0%{opacity:0;transform:translateY(-34px)}12%,86%{opacity:1;transform:translateY(0)}97%,100%{opacity:0;transform:translateY(-34px)}}
 @keyframes drawY{0%{transform:scaleY(0)}18%,88%{transform:scaleY(1)}97%,100%{transform:scaleY(0)}}
 @keyframes sweep{0%{transform:translateX(-190px);opacity:0}24%,60%{opacity:.16}86%,100%{transform:translateX(760px);opacity:0}}
 @keyframes pulseOpacity{0%,100%{opacity:.45}50%{opacity:1}}
-@keyframes tileIn{0%{opacity:0;transform:rotateX(72deg) scale(.82)}13%,86%{opacity:1;transform:rotateX(0deg) scale(1)}97%,100%{opacity:0;transform:rotateX(72deg) scale(.82)}}
+@keyframes tileIn{0%{opacity:0;transform:rotateX(68deg) scale(.86)}12%{opacity:1;transform:rotateX(-6deg) scale(1.03)}17%,86%{opacity:1;transform:rotateX(0deg) scale(1)}97%,100%{opacity:0;transform:rotateX(68deg) scale(.86)}}
 @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 `;
@@ -272,8 +272,9 @@ function heading(theme, text, x = 48, y = 58, sample = false) {
   return out;
 }
 
-function square(x, y, size, fill, delay = 0, cls = 'pop', opacity = 1) {
-  return `<rect class="${cls}" x="${x}" y="${y}" width="${size}" height="${size}" rx="${Math.max(2, size * 0.22)}" fill="${fill}" opacity="${opacity}" style="animation-delay:${delay.toFixed(2)}s"/>`;
+function square(x, y, size, fill, delay = 0, cls = 'pop', opacity = 1, stroke = 'none') {
+  const strokeAttrs = stroke === 'none' ? '' : ` stroke="${stroke}" stroke-width="1"`;
+  return `<rect class="${cls}" x="${x}" y="${y}" width="${size}" height="${size}" rx="${Math.max(2, size * 0.22)}" fill="${fill}" opacity="${opacity}"${strokeAttrs} style="animation-delay:${delay.toFixed(2)}s"/>`;
 }
 
 function iconColor(icon, theme) {
@@ -286,6 +287,9 @@ function iconColor(icon, theme) {
 }
 
 function iconFragment(name, x, y, size, theme) {
+  if (name === 'C#') {
+    return `<g transform="translate(${x}, ${y})"><rect width="${size}" height="${size}" rx="${size * 0.22}" fill="#512BD4"/><text x="${size / 2}" y="${size * 0.68}" font-family="'ProfileMono',monospace" font-size="${size * 0.46}" font-weight="700" fill="#FFFFFF" text-anchor="middle">C#</text></g>`;
+  }
   if (name === 'VS Code') {
     return `<g transform="translate(${x}, ${y})" fill="none" stroke="#58A6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L3 12 L9 19"/><path d="M15 5 L21 12 L15 19"/></g>`;
   }
@@ -393,22 +397,19 @@ function aboutCard(theme) {
 }
 
 function stackCard(theme) {
-  const tools = config.stack.slice(0, 16);
-  const cols = 8;
-  const tile = 132;
-  const gap = 16;
-  const x0 = (1280 - (cols * tile + (cols - 1) * gap)) / 2;
-  const y0 = 72;
+  const tools = config.stack.slice(0, 11);
+  const tile = 100;
+  const gap = 12;
+  const x0 = (1280 - (tools.length * tile + (tools.length - 1) * gap)) / 2;
+  const y0 = 88;
   const parts = [heading(theme, 'STACK')];
   tools.forEach((tool, i) => {
-    const col = i % cols;
-    const row = Math.floor(i / cols);
-    const x = x0 + col * (tile + gap);
-    const y = y0 + row * (tile + gap);
+    const x = x0 + i * (tile + gap);
+    const y = y0;
     const delay = 0.08 + i * 0.07;
-    parts.push(`<g class="tile" style="animation-delay:${delay}s"><rect x="${x}" y="${y}" width="${tile}" height="${tile}" rx="20" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="2"/>${iconFragment(tool, x + 44, y + 24, 44, theme)}<text x="${x + tile / 2}" y="${y + 104}" font-size="14" fill="${theme.text}" text-anchor="middle">${esc(tool)}</text></g>`);
+    parts.push(`<g class="tile" style="animation-delay:${delay}s"><rect x="${x}" y="${y}" width="${tile}" height="132" rx="18" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="2"/>${iconFragment(tool, x + tile / 2 - 22, y + 24, 44, theme)}<text x="${x + tile / 2}" y="${y + 106}" font-size="13" fill="${theme.text}" text-anchor="middle">${esc(tool)}</text></g>`);
   });
-  return { width: 1280, height: 360, title: 'Stack', body: parts.join('') };
+  return { width: 1280, height: 252, title: 'Stack', body: parts.join('') };
 }
 
 function tower(theme, x, baseline, value, label, metricIndex, maxValue) {
@@ -480,12 +481,14 @@ function streakCard(theme, data) {
   const days = data.calendar.days;
   const computed = streaksFor(days);
   const max = Math.max(...days.map((day) => day.contributionCount), 1);
-  const levelFor = (count) => count === 0 ? 0 : Math.min(4, Math.max(1, Math.ceil((count / max) * 4)));
+  const levelFor = (count) => count === 0 ? 0 : Math.min(4, Math.max(1, Math.ceil((Math.log10(count + 1) / Math.log10(max + 1)) * 4)));
   const parts = [heading(theme, 'STREAK', 44, 54, data.sample)];
   const cell = 12;
   const gap = 3;
   const x0 = 44;
-  const y0 = 110;
+  const y0 = 118;
+  const rowStep = cell + 10;
+  const startIndex = computed.longest.start ? days.findIndex((day) => day.date === computed.longest.start) : -1;
   const weeks = [];
   for (let i = 0; i < days.length; i += 7) weeks.push(days.slice(i, i + 7));
   const monthSeen = new Set();
@@ -500,13 +503,16 @@ function streakCard(theme, data) {
     }
     week.forEach((day, di) => {
       const inStreak = computed.inLongest(day.date);
-      const cls = inStreak ? 'pop pulse' : 'pop';
-      const delay = inStreak ? 0.5 + (wi * 7 + di) * 0.0015 : (wi * 7 + di) * 0.0015;
-      parts.push(square(x0 + wi * (cell + gap), y0 + di * (cell + gap), cell, theme.squares[levelFor(day.contributionCount)], delay, cls));
+      const globalIndex = wi * 7 + di;
+      const level = levelFor(day.contributionCount);
+      const fill = inStreak ? theme.squares[4] : theme.squares[level];
+      const delay = inStreak ? 0.35 + Math.max(0, globalIndex - startIndex) * 0.025 : globalIndex * 0.0015;
+      const stroke = level === 0 && !inStreak ? theme.border : 'none';
+      parts.push(square(x0 + wi * (cell + gap), y0 + di * rowStep, cell, fill, delay, 'pop', 1, stroke));
     });
   });
   const sx = 892;
-  parts.push(`<line x1="862" y1="96" x2="862" y2="330" stroke="${theme.border}" stroke-width="2"/>`);
+  parts.push(`<line x1="862" y1="104" x2="862" y2="330" stroke="${theme.border}" stroke-width="2"/>`);
   const rows = [
     ['Total contributions', data.calendar.totalContributions.toLocaleString('en-US'), `${fmtDate(days[0]?.date || '')} - Present`],
     ['Current streak', `${computed.current.length} days`, `${computed.current.start ? fmtDate(computed.current.start) : '-'} - ${computed.current.end ? fmtDate(computed.current.end) : '-'}`],

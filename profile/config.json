@@ -19,14 +19,9 @@
     "Kotlin",
     "Rust",
     "Go",
-    "PHP",
-    "Lua",
     "Flutter",
     "Godot",
-    "Unity",
-    "Git",
-    "Docker",
-    "VS Code"
+    "Unity"
   ],
   "projects": [
     {
