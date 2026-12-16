@@ -618,24 +618,38 @@ function aiOrbitCard(theme) {
   const ring = 150;
   const tools = ['OpenCode', 'Claude', 'GPT', 'Gemini', 'Hermes', 'DeepSeek'];
   const parts = [heading(theme, 'AI TOOL', 44, 54)];
+  for (let gx = 30; gx < 1280; gx += 26) {
+    for (let gy = 110; gy < 424; gy += 26) {
+      const nearOrbit = Math.abs(Math.hypot(gx - cx, gy - cy) - ring) < 62;
+      const nearCenter = Math.hypot(gx - cx, gy - cy) < 130;
+      if (nearOrbit || nearCenter) continue;
+      if ((gx < 180 || gx > 1100) && gy > 110) continue;
+      parts.push(`<rect x="${gx}" y="${gy}" width="2.5" height="2.5" fill="${theme.squares[1]}" opacity="0.6"/>`);
+    }
+  }
   const mosaic = (x0, y0, cols, rows, step, seed, mirror = false) => {
     const out = [];
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
         const v = seeded(seed + c, seed + r);
-        if (v < 0.28) continue;
-        const level = v < 0.55 ? 1 : v < 0.8 ? 2 : v < 0.94 ? 3 : 4;
+        if (v < 0.22) continue;
+        const level = v < 0.5 ? 1 : v < 0.76 ? 2 : v < 0.92 ? 3 : 4;
         const x = mirror ? x0 - c * step : x0 + c * step;
-        out.push(square(x, y0 + r * step, 10, theme.squares[level], 0));
+        out.push(square(x, y0 + r * step, 12, theme.squares[level], 0));
       }
     }
     return out.join('');
   };
-  parts.push(mosaic(44, 140, 3, 10, 16, 3));
-  parts.push(mosaic(1236, 140, 3, 10, 16, 9, true));
-  for (let i = 0; i < 18; i++) {
-    const angle = (i / 18) * Math.PI * 2;
-    const r = 86;
+  parts.push(mosaic(40, 118, 4, 12, 18, 3));
+  parts.push(mosaic(1240, 118, 4, 12, 18, 9, true));
+  parts.push(mosaic(40, 322, 3, 4, 18, 17));
+  parts.push(mosaic(1240, 322, 3, 4, 18, 23, true));
+  for (const [bx, by, dx, dy] of [[36, 96, 1, 1], [1244, 96, -1, 1], [36, 424, 1, -1], [1244, 424, -1, -1]]) {
+    parts.push(`<path d="M${bx} ${by + 24 * dy} L${bx} ${by} L${bx + 24 * dx} ${by}" stroke="${theme.border}" stroke-width="2" fill="none"/>`);
+  }
+  for (let i = 0; i < 22; i++) {
+    const angle = (i / 22) * Math.PI * 2;
+    const r = 88;
     const level = i % 5 === 0 ? 3 : i % 3 === 0 ? 2 : 1;
     parts.push(square(cx + r * Math.cos(angle) - 4, cy + r * Math.sin(angle) - 4, 8, theme.squares[level], 0));
   }
