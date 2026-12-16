@@ -5,10 +5,12 @@
   "role": "Bisnis Digital student building offline-first media and web tools",
   "location": "Indonesia",
   "about": [
-    { "message": "shipping nocxur, serantau and everyday offline tools", "date": "Dec 2026" },
-    { "message": "learning GDScript, Godot and game loops", "date": "Nov 2026" },
-    { "message": "shipped morfa, getta and talos download tools", "date": "Nov 2026" },
-    { "message": "started building in the open on GitHub", "date": "Sep 2025" }
+    { "prefix": "ship", "message": "nocxur, mortmure, pigmara and tolist, learning GDScript with serantau", "date": "Dec 2026" },
+    { "prefix": "ship", "message": "morfa, getta, talos, niusic and a day of Julia, Haskell, Zig, Ruby", "date": "Nov 2026" },
+    { "prefix": "explore", "message": "web and browser games: gametech26, websitekwu, webfrontkwu", "date": "Oct 2026" },
+    { "prefix": "build", "message": "media tools: wattpdl, swara, lumenfetch and boredom", "date": "Aug 2026" },
+    { "prefix": "build", "message": "first public repo, rynnbot, a WhatsApp bot", "date": "Jun 2026" },
+    { "prefix": "start", "message": "joined GitHub, learning before the first repo (ASSUMED)", "date": "Sep 2025" }
   ],
   "stack": [
     "C#",

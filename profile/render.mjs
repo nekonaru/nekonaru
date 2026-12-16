@@ -9,6 +9,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..');
 const cardsDir = path.join(here, 'cards');
 const config = JSON.parse(await fs.readFile(path.join(here, 'config.json'), 'utf8'));
+const quotes = JSON.parse(await fs.readFile(path.join(here, 'quotes.json'), 'utf8'));
 
 const FONT_URLS = {
   regular: 'https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKxjPQ.ttf',
@@ -128,6 +129,35 @@ function seeded(x, y) {
   return value - Math.floor(value);
 }
 
+function seededShuffle(items, seedText) {
+  let seed = 0;
+  for (const char of seedText) seed = (Math.imul(seed, 31) + char.codePointAt(0)) >>> 0;
+  const next = () => {
+    seed = (seed + 0x6d2b79f5) >>> 0;
+    let t = seed;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(next() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+function quoteCss(count, slot = 8) {
+  const total = count * slot;
+  const unit = 100 / count;
+  const hold = Number((unit - 3).toFixed(4));
+  const end = Number(unit.toFixed(4));
+  return (
+    `.q{opacity:0;animation:quote ${total}s linear infinite}` +
+    `@keyframes quote{0%{opacity:0}3%{opacity:1}${hold}%{opacity:1}${end}%{opacity:0}100%{opacity:0}}`
+  );
+}
+
 function fmtDate(iso) {
   const date = new Date(`${iso}T00:00:00Z`);
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
@@ -243,7 +273,7 @@ async function fontCss(bodyText) {
   );
 }
 
-function animationCss() {
+function animationCss(extra = '') {
   return `
 *{font-family:'ProfileMono',monospace}
 .pop{transform-box:fill-box;transform-origin:center;animation:pop var(--dur,12s) cubic-bezier(.22,1,.36,1) infinite both}
@@ -264,19 +294,19 @@ function animationCss() {
 @keyframes pulseOpacity{0%,100%{opacity:.45}50%{opacity:1}}
 @keyframes tileIn{0%{opacity:0;transform:rotateX(68deg) scale(.86)}12%{opacity:1;transform:rotateX(-6deg) scale(1.03)}17%,86%{opacity:1;transform:rotateX(0deg) scale(1)}97%,100%{opacity:0;transform:rotateX(68deg) scale(.86)}}
 @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+${extra}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.q{opacity:0}.q0{opacity:1}}
 `;
 }
 
-async function makeCard(theme, width, height, title, body, extraText = '', duration = 12) {
+async function makeCard(theme, width, height, title, body, extraText = '', duration = 12, extraCss = '') {
   const textNodes = [...body.matchAll(/>([^<]+)</g)].map((match) => decodeEntities(match[1])).join(' ');
-  const css = (await fontCss(`${title} ${textNodes} ${extraText}`)) + animationCss();
+  const css = (await fontCss(`${title} ${textNodes} ${extraText}`)) + animationCss(extraCss);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}" style="--dur:${duration}s"><title>${esc(title)}</title><style>${css}</style><rect width="${width}" height="${height}" rx="18" fill="${theme.bg}" stroke="${theme.border}" stroke-width="2"/>${body}</svg>\n`;
 }
 
 function heading(theme, text, x = 48, y = 58, sample = false) {
   let out = `<text x="${x}" y="${y}" font-size="18" font-weight="700" letter-spacing="3" fill="${theme.text}">${esc(text)}</text>`;
-  out += `<circle cx="${x + 8}" cy="${y + 22}" r="3" fill="${theme.accent}"/>`;
   if (sample) out += `<text x="1232" y="${y}" font-size="12" fill="${theme.secondary}" text-anchor="end">Sample data</text>`;
   return out;
 }
@@ -414,13 +444,20 @@ function headerCard(theme, avatar) {
   }
   parts.push(`<clipPath id="nameClip"><rect x="${nx}" y="${ny}" width="${cols * (nCell + nGap)}" height="${rows * (nCell + nGap)}"/></clipPath>`);
   parts.push(`<rect class="sweep" x="${nx}" y="${ny}" width="76" height="${rows * (nCell + nGap)}" fill="${theme.text}" opacity="0.07" clip-path="url(#nameClip)"/>`);
-  let ry = 252;
-  for (const line of wrap(config.role, 48)) {
-    parts.push(`<text class="fade" x="470" y="${ry}" font-size="19" fill="${theme.text}" style="animation-delay:0.55s">${esc(line)}</text>`);
-    ry += 28;
-  }
-  parts.push(`<text class="fade" x="470" y="${ry + 18}" font-size="15" fill="${theme.secondary}" style="animation-delay:0.7s">${esc(config.location)} // @${esc(config.username)}</text>`);
-  return { width, height, title: `${config.headerName} profile header`, body: parts.join('') };
+  const today = new Date().toISOString().slice(0, 10);
+  const orderedQuotes = seededShuffle(quotes, today);
+  orderedQuotes.forEach((quote, i) => {
+    const lines = wrap(quote.text, 46);
+    if (lines.length > 2) throw new Error(`Quote needs more than 2 lines, shorten it: "${quote.text}"`);
+    parts.push(`<g class="q q${i}" style="animation-delay:${i * 8}s">`);
+    lines.forEach((line, li) => {
+      parts.push(`<text x="470" y="${252 + li * 28}" font-size="19" fill="${theme.text}">${esc(line)}</text>`);
+    });
+    parts.push(`<text x="470" y="314" font-size="15" fill="${theme.secondary}">- ${esc(quote.author)}</text>`);
+    parts.push('</g>');
+  });
+  parts.push(`<text class="fade" x="470" y="358" font-size="15" fill="${theme.secondary}" style="animation-delay:0.7s">${esc(config.location)} // ${esc(config.fullName)}</text>`);
+  return { width, height, title: `${config.headerName} profile header`, body: parts.join(''), extraCss: quoteCss(orderedQuotes.length) };
 }
 
 function nameCard(theme, card) {
@@ -428,21 +465,24 @@ function nameCard(theme, card) {
 }
 
 function aboutCard(theme) {
+  const entries = config.about;
   const parts = [heading(theme, 'ABOUT')];
   const xLine = 92;
   const y0 = 92;
-  const step = 52;
-  parts.push(`<path class="draw" d="M${xLine} ${y0 - 12} V${y0 + step * (config.about.length - 1) + 10}" stroke="${theme.accent}" stroke-width="3" fill="none"/>`);
-  config.about.forEach((item, i) => {
+  const step = 46;
+  const prefixBase = { learn: '#6CB6FF', explore: '#B58CFF', build: '#5FD38D', ship: theme.accent, start: theme.secondary };
+  parts.push(`<path class="draw" d="M${xLine} ${y0 - 12} V${y0 + step * (entries.length - 1) + 10}" stroke="${theme.accent}" stroke-width="3" fill="none"/>`);
+  entries.forEach((item, i) => {
     const y = y0 + i * step;
-    const delay = 0.1 + i * 0.22;
-    parts.push(`<circle class="fade" cx="${xLine}" cy="${y}" r="7" fill="${theme.bg}" stroke="${theme.accent}" stroke-width="3" style="animation-delay:${delay}s"/>`);
-    parts.push(`<text class="fade" x="124" y="${y + 6}" font-size="17" fill="${theme.accent}" style="animation-delay:${delay}s">${hash(item.message)}</text>`);
+    const delay = 0.1 + i * 0.2;
+    const prefixColor = ensureContrast(prefixBase[item.prefix] || theme.secondary, theme.bg, 4.5);
     const suffix = i === 0 ? ' (HEAD -> main)' : '';
-    parts.push(`<text class="fade" x="222" y="${y + 6}" font-size="17" fill="${theme.text}" style="animation-delay:${delay}s">${esc(item.message)}${suffix}</text>`);
-    parts.push(`<text class="fade" x="1232" y="${y + 6}" font-size="14" fill="${theme.secondary}" text-anchor="end" style="animation-delay:${delay}s">${esc(item.date)}</text>`);
+    parts.push(`<circle class="fade" cx="${xLine}" cy="${y}" r="7" fill="${theme.bg}" stroke="${theme.accent}" stroke-width="3" style="animation-delay:${delay}s"/>`);
+    parts.push(`<text class="fade" x="124" y="${y + 5}" font-size="17" fill="${theme.accent}" style="animation-delay:${delay}s">${hash(item.message)}</text>`);
+    parts.push(`<text class="fade" x="222" y="${y + 5}" font-size="17" fill="${theme.text}" style="animation-delay:${delay}s"><tspan fill="${prefixColor}">${esc(item.prefix)}:</tspan> ${esc(item.message)}${suffix}</text>`);
+    parts.push(`<text class="fade" x="1232" y="${y + 5}" font-size="14" fill="${theme.secondary}" text-anchor="end" style="animation-delay:${delay}s">${esc(item.date)}</text>`);
   });
-  return { width: 1280, height: 300, title: 'About', body: parts.join('') };
+  return { width: 1280, height: y0 + step * (entries.length - 1) + 40, title: 'About', body: parts.join('') };
 }
 
 function stackCard(theme) {
@@ -499,35 +539,29 @@ function statsCard(theme, data) {
 }
 
 function languagesCard(theme, data) {
-  const languages = data.languages || [];
-  const total = languages.reduce((sum, lang) => sum + lang.size, 0) || 1;
-  const counts = languages.map((lang) => Math.round((lang.size / total) * 100));
-  const difference = 100 - counts.reduce((a, b) => a + b, 0);
-  if (counts.length) counts[0] += difference;
-  const cells = [];
-  languages.forEach((lang, li) => {
-    const color = lang.color || LANGUAGE_COLORS[lang.name] || theme.accent;
-    for (let i = 0; i < counts[li]; i++) cells.push(color);
-  });
-  while (cells.length < 100) cells.push(theme.squares[0]);
+  const sorted = [...(data.languages || [])].sort((a, b) => b.size - a.size);
+  const total = sorted.reduce((sum, lang) => sum + lang.size, 0) || 1;
+  const rows = sorted.slice(0, 6);
+  const rest = sorted.slice(6);
+  if (rest.length) rows.push({ name: 'Other', size: rest.reduce((sum, lang) => sum + lang.size, 0), color: theme.secondary });
   const parts = [heading(theme, 'LANGUAGES', 32, 54, data.sample)];
-  const size = 22;
-  const gap = 5;
-  for (let i = 0; i < 100; i++) {
-    const x = 32 + (i % 10) * (size + gap);
-    const y = 78 + Math.floor(i / 10) * (size + gap);
-    parts.push(square(x, y, size, cells[i], i * 0.006));
-  }
-  let ly = 100;
-  for (const lang of languages.slice(0, 6)) {
-    const pct = ((lang.size / total) * 100).toFixed(1).replace(/\.0$/, '');
-    const color = lang.color || LANGUAGE_COLORS[lang.name] || theme.accent;
-    parts.push(`<rect x="330" y="${ly - 12}" width="12" height="12" rx="3" fill="${color}"/>`);
-    parts.push(`<text x="352" y="${ly}" font-size="14" fill="${theme.text}">${esc(lang.name)}</text>`);
-    parts.push(`<text x="596" y="${ly}" font-size="14" fill="${theme.secondary}" text-anchor="end">${pct}%</text>`);
-    ly += 34;
-  }
-  return { width: 630, height: 360, title: 'Languages', body: parts.join('') };
+  const meterX = 170;
+  const meterSize = 10;
+  const meterGap = 3;
+  rows.forEach((lang, ri) => {
+    const y = 92 + ri * 40;
+    const pct = (lang.size / total) * 100;
+    const pctText = pct.toFixed(1).replace(/\.0$/, '');
+    const color = ensureContrast(lang.color || LANGUAGE_COLORS[lang.name] || theme.accent, theme.bg, 3);
+    const filled = Math.max(pct > 0 ? 1 : 0, Math.round((pct / 100) * 25));
+    parts.push(`<text x="32" y="${y}" font-size="14" fill="${theme.text}">${esc(lang.name)}</text>`);
+    for (let i = 0; i < 25; i++) {
+      const on = i < filled;
+      parts.push(square(meterX + i * (meterSize + meterGap), y - 11, meterSize, on ? color : theme.squares[0], (ri * 25 + i) * 0.006, 'pop', 1, on ? 'none' : theme.border));
+    }
+    parts.push(`<text x="598" y="${y}" font-size="14" fill="${theme.secondary}" text-anchor="end">${pctText}%</text>`);
+  });
+  return { width: 630, height: statsCard(theme, data).height, title: 'Languages', body: parts.join('') };
 }
 
 function streakCard(theme, data) {
@@ -544,16 +578,34 @@ function streakCard(theme, data) {
   const startIndex = computed.longest.start ? days.findIndex((day) => day.date === computed.longest.start) : -1;
   const weeks = [];
   for (let i = 0; i < days.length; i += 7) weeks.push(days.slice(i, i + 7));
-  const monthSeen = new Set();
+  const months = [];
+  const currentMonth = new Date().toISOString().slice(0, 7);
   weeks.forEach((week, wi) => {
     const first = week[0];
-    if (first) {
-      const month = new Date(`${first.date}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
-      if (!monthSeen.has(month)) {
-        monthSeen.add(month);
-        parts.push(`<text x="${x0 + wi * (cell + gap)}" y="94" font-size="11" fill="${theme.secondary}">${month}</text>`);
-      }
+    if (!first) return;
+    const key = first.date.slice(0, 7);
+    let month = months.find((entry) => entry.key === key);
+    if (!month) {
+      month = {
+        key,
+        label: new Date(`${first.date}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }),
+        firstWeek: wi,
+        weeks: 0,
+        count: 0
+      };
+      months.push(month);
     }
+    month.weeks += 1;
+    month.count += week.reduce((sum, day) => sum + day.contributionCount, 0);
+  });
+  months.forEach((month, mi) => {
+    if (mi === 0 && month.weeks < 3) return;
+    const lx = x0 + month.firstWeek * (cell + gap);
+    const isCurrent = month.key === currentMonth;
+    parts.push(`<text x="${lx}" y="94" font-size="11" fill="${theme.secondary}">${month.label}</text>`);
+    parts.push(`<circle cx="${lx + 3}" cy="104" r="2.5" fill="${isCurrent ? theme.accent : theme.secondary}" opacity="${isCurrent ? 1 : 0.45}"/>`);
+  });
+  weeks.forEach((week, wi) => {
     week.forEach((day, di) => {
       const inStreak = computed.inLongest(day.date);
       const globalIndex = wi * 7 + di;
@@ -564,6 +616,20 @@ function streakCard(theme, data) {
       parts.push(square(x0 + wi * (cell + gap), y0 + di * rowStep, cell, fill, delay, 'pop', 1, stroke));
     });
   });
+  const baseline = 348;
+  const maxBar = 44;
+  const maxCount = Math.max(...months.map((month) => month.count), 1);
+  months.forEach((month, mi) => {
+    const w = month.weeks * (cell + gap) - 3;
+    const h = month.count === 0 ? 2 : Math.max(2, Math.round((month.count / maxCount) * maxBar));
+    const isCurrent = month.key === currentMonth;
+    const bx = x0 + month.firstWeek * (cell + gap);
+    parts.push(`<rect class="pop" x="${bx}" y="${baseline - h}" width="${w}" height="${h}" rx="3" fill="${isCurrent ? theme.accent : theme.squares[3]}" style="animation-delay:${(mi * 0.08).toFixed(2)}s"/>`);
+    if (w >= 24) parts.push(`<text x="${bx + w / 2}" y="${baseline - h - 6}" font-size="11" fill="${theme.secondary}" text-anchor="middle">${month.count}</text>`);
+  });
+  parts.push(`<text x="709" y="364" font-size="12" fill="${theme.secondary}" text-anchor="end">Less</text>`);
+  for (let i = 0; i < 5; i++) parts.push(square(717 + i * 14, 355, 10, theme.squares[i]));
+  parts.push(`<text x="820" y="364" font-size="12" fill="${theme.secondary}" text-anchor="end">More</text>`);
   const sx = 892;
   parts.push(`<line x1="862" y1="104" x2="862" y2="330" stroke="${theme.border}" stroke-width="2"/>`);
   const rows = [
@@ -704,7 +770,7 @@ async function main() {
       let duration = durations[name];
       if (!duration && name.startsWith('project-')) duration = 11 + (parseInt(hash(name), 16) % 4);
       if (!duration && name.startsWith('link-')) duration = 10 + Number(name.slice(5));
-      const svg = await makeCard(theme, card.width, card.height, card.title, card.body, '', duration || 12);
+      const svg = await makeCard(theme, card.width, card.height, card.title, card.body, '', duration || 12, card.extraCss || '');
       await fs.writeFile(path.join(cardsDir, theme.name, `${name}.svg`), svg);
     }
   }
