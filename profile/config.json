@@ -69,6 +69,7 @@
   "links": [
     { "label": "Email", "href": "mailto:nicolasdwidharma@gmail.com", "icon": "Gmail" },
     { "label": "Instagram", "href": "https://instagram.com/nekonaruuu", "icon": "Instagram" },
+    { "label": "TikTok", "href": "https://www.tiktok.com/@nekonaruuu", "icon": "TikTok" },
     { "label": "GitHub", "href": "https://github.com/nekonaru", "icon": "GitHub" },
     { "label": "Support", "href": "https://sociabuzz.com/nekonaru/donate", "icon": "Buymeacoffee" }
   ]

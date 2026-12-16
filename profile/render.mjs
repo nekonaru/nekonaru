@@ -64,6 +64,7 @@ const SIMPLE_ICONS = {
   Docker: icons.siDocker,
   Email: icons.siGmail,
   Instagram: icons.siInstagram,
+  TikTok: icons.siTiktok,
   GitHub: icons.siGithub,
   Support: icons.siBuymeacoffee,
   VSCode: null
@@ -647,25 +648,29 @@ function streakCard(theme, data) {
   return { width: 1280, height: 380, title: 'Streak', body: parts.join('') };
 }
 
+const PROJECT_DESC_LINES = Math.min(3, Math.max(1, ...config.projects.slice(0, 4).map((project) => wrap(project.description, 60).length)));
+
 function projectCard(theme, project) {
   const parts = [];
-  parts.push(`<text x="36" y="58" font-size="25" font-weight="700" fill="${theme.text}">${esc(project.name)}</text>`);
-  const color = LANGUAGE_COLORS[project.language] || theme.accent;
-  parts.push(`<circle cx="44" cy="88" r="7" fill="${color}"/>`);
-  parts.push(`<text x="60" y="94" font-size="14" fill="${theme.secondary}">${esc(project.language)}</text>`);
-  let y = 132;
-  for (const line of wrap(project.description, 52).slice(0, 3)) {
+  parts.push(`<text x="36" y="54" font-size="26" font-weight="700" fill="${theme.text}">${esc(project.name)}</text>`);
+  const color = ensureContrast(LANGUAGE_COLORS[project.language] || theme.accent, theme.bg, 3);
+  parts.push(`<circle cx="44" cy="86" r="7" fill="${color}"/>`);
+  parts.push(`<text x="60" y="92" font-size="14" fill="${theme.secondary}">${esc(project.language)}</text>`);
+  const lines = wrap(project.description, 60).slice(0, PROJECT_DESC_LINES);
+  let y = 128;
+  for (const line of lines) {
     parts.push(`<text x="36" y="${y}" font-size="15" fill="${theme.text}">${esc(line)}</text>`);
-    y += 24;
+    y += 26;
   }
+  const tagsY = 128 + PROJECT_DESC_LINES * 26 + 8;
   let x = 36;
   for (const tag of project.tags.slice(0, 3)) {
-    const w = 28 + tag.length * 8;
-    parts.push(`<rect x="${x}" y="164" width="${w}" height="26" rx="13" fill="${theme.squares[0]}" stroke="${theme.border}"/>`);
-    parts.push(`<text x="${x + w / 2}" y="181" font-size="12" fill="${theme.secondary}" text-anchor="middle">${esc(tag)}</text>`);
+    const w = 30 + tag.length * 8;
+    parts.push(`<rect x="${x}" y="${tagsY}" width="${w}" height="26" rx="13" fill="${theme.squares[0]}" stroke="${theme.border}"/>`);
+    parts.push(`<text x="${x + w / 2}" y="${tagsY + 17}" font-size="12" fill="${theme.secondary}" text-anchor="middle">${esc(tag)}</text>`);
     x += w + 10;
   }
-  return { width: 630, height: 210, title: `Project ${project.name}`, body: parts.join('') };
+  return { width: 630, height: tagsY + 26 + 20, title: `Project ${project.name}`, body: parts.join('') };
 }
 
 function projectsHeading(theme) {
@@ -681,7 +686,8 @@ function linkCard(theme, link) {
   const parts = [];
   parts.push(`<rect x="8" y="8" width="284" height="94" rx="18" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="2"/>`);
   if (icon) {
-    const color = link.label === 'GitHub' ? theme.text : `#${icon.hex}`;
+    const raw = link.label === 'GitHub' || icon.hex === '000000' ? theme.text : `#${icon.hex}`;
+    const color = ensureContrast(raw, theme.squares[0], 3);
     parts.push(`<g transform="translate(36, 36) scale(1.58)" fill="${color}"><path d="${icon.path}"/></g>`);
   }
   parts.push(`<text x="96" y="68" font-size="21" font-weight="700" fill="${theme.text}">${esc(link.label)}</text>`);
@@ -706,7 +712,8 @@ function picture(name, width, alt) {
 function readme() {
   const projects = config.projects.slice(0, 4);
   const projectPictures = projects.map((project) => `<a href="${project.url}">${picture(`project-${project.name}`, 49, `${project.name}: ${project.description}`)}</a>`);
-  const links = config.links.slice(0, 4).map((link, i) => `<a href="${link.href}">${picture(`link-${i}`, 23, `${link.label}: ${link.href}`)}</a>`).join(' ');
+  const linkWidth = Math.min(23, Math.floor(100 / config.links.length) - 1);
+  const links = config.links.map((link, i) => `<a href="${link.href}">${picture(`link-${i}`, linkWidth, `${link.label}: ${link.href}`)}</a>`).join(' ');
   return `${picture('header', 100, `${config.fullName} profile header`)}
 
 ${picture('about', 100, 'About me as a git log')}
@@ -730,7 +737,12 @@ ${picture('footer', 100, 'Everything up-to-date')}
 }
 
 function previewHtml() {
-  const names = ['header', 'about', 'stack', 'stats', 'languages', 'streak', 'projects-heading', 'project-swara', 'project-talos', 'project-morfa', 'project-nocxur', 'link-0', 'link-1', 'link-2', 'link-3', 'footer'];
+  const names = [
+    'header', 'about', 'stack', 'stats', 'languages', 'streak', 'projects-heading',
+    ...config.projects.slice(0, 4).map((project) => `project-${project.name}`),
+    ...config.links.map((_, i) => `link-${i}`),
+    'footer'
+  ];
   const section = (theme) => names.map((name) => `<img src="./cards/${theme}/${name}.svg" alt="${name}">`).join('\n');
   return `<!doctype html>
 <html lang="en">
@@ -762,7 +774,7 @@ async function main() {
       ['streak', streakCard(theme, data)],
       ['projects-heading', projectsHeading(theme)],
       ...config.projects.slice(0, 4).map((project) => [`project-${project.name}`, projectCard(theme, project)]),
-      ...config.links.slice(0, 4).map((link, i) => [`link-${i}`, linkCard(theme, link)]),
+      ...config.links.map((link, i) => [`link-${i}`, linkCard(theme, link)]),
       ['footer', footerCard(theme)]
     ];
     const durations = { header: 12, about: 11, stack: 13, stats: 10, languages: 14, streak: 12, 'projects-heading': 10, footer: 12 };
