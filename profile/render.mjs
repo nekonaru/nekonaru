@@ -11,13 +11,31 @@ const cardsDir = path.join(here, 'cards');
 const config = JSON.parse(await fs.readFile(path.join(here, 'config.json'), 'utf8'));
 const quotes = JSON.parse(await fs.readFile(path.join(here, 'quotes.json'), 'utf8'));
 
-const LOCAL_ICON_FILES = { 'C#': 'csharp', Java: 'java', GPT: 'openai' };
+const LOCAL_ICON_FILES = {
+  'C#': { file: 'csharp.svg', type: 'svg' },
+  Java: { file: 'java.svg', type: 'svg' },
+  GPT: { file: 'openai.svg', type: 'svg' },
+  C: { file: 'c.svg', type: 'svg' },
+  Hermes: { file: 'hermes', type: 'png-theme' }
+};
 const localIcons = {};
-for (const file of Object.values(LOCAL_ICON_FILES)) {
-  try {
-    localIcons[file] = await fs.readFile(path.join(here, 'icons', `${file}.svg`), 'utf8');
-  } catch {
-    localIcons[file] = null;
+for (const [key, entry] of Object.entries(LOCAL_ICON_FILES)) {
+  if (entry.type === 'png-theme') {
+    const themes = {};
+    for (const themeName of ['light', 'dark']) {
+      try {
+        themes[themeName] = (await fs.readFile(path.join(here, 'icons', `${entry.file}-${themeName}.png`))).toString('base64');
+      } catch {
+        themes[themeName] = null;
+      }
+    }
+    localIcons[key] = themes;
+  } else {
+    try {
+      localIcons[key] = await fs.readFile(path.join(here, 'icons', entry.file), 'utf8');
+    } catch {
+      localIcons[key] = null;
+    }
   }
 }
 
@@ -163,7 +181,7 @@ function seededShuffle(items, seedText) {
   return out;
 }
 
-function quoteCss(count, slot = 8) {
+function quoteCss(count, slot = 12) {
   const total = count * slot;
   const unit = 100 / count;
   const hold = Number((unit - 3).toFixed(4));
@@ -297,7 +315,7 @@ function animationCss(extra = '') {
 *{font-family:'ProfileMono',monospace}
 .pop{transform-box:fill-box;transform-origin:center;animation:pop var(--dur,12s) cubic-bezier(.22,1,.36,1) infinite both}
 .rand{animation:randFade var(--dur,12s) ease-in-out infinite both}
-.spin{transform-box:fill-box;transform-origin:center;animation:spin 16s linear infinite}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 36s linear infinite}
 .fade{animation:fadeUp var(--dur,12s) cubic-bezier(.22,1,.36,1) infinite both}
 .drop{animation:dropIn var(--dur,12s) cubic-bezier(.22,1,.36,1) infinite both}
 .draw{transform-box:fill-box;transform-origin:top center;animation:drawY var(--dur,12s) ease-in-out infinite both}
@@ -382,8 +400,15 @@ function iconColor(icon, theme) {
 }
 
 function localIconFragment(name, x, y, size, theme) {
-  const asset = localIcons[LOCAL_ICON_FILES[name]];
-  if (!asset) return null;
+  const entry = LOCAL_ICON_FILES[name];
+  const asset = entry ? localIcons[name] : null;
+  if (!entry || !asset) return null;
+  if (entry.type === 'png-theme') {
+    const data = asset[theme.name === 'dark' ? 'dark' : 'light'];
+    if (!data) return null;
+    const w = size * 0.69;
+    return `<image href="data:image/png;base64,${data}" x="${(x + (size - w) / 2).toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${size}"/>`;
+  }
   const box = (asset.match(/viewBox="([\d.\s-]+)"/)?.[1] || '0 0 24 24').trim().split(/\s+/).map(Number);
   const scale = size / Math.max(box[2], box[3]);
   let inner = asset.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
@@ -481,7 +506,7 @@ function headerCard(theme, avatar) {
   orderedQuotes.forEach((quote, i) => {
     const lines = wrap(quote.text, 46);
     if (lines.length > 2) throw new Error(`Quote needs more than 2 lines, shorten it: "${quote.text}"`);
-    parts.push(`<g class="q q${i}" style="animation-delay:${i * 8}s">`);
+    parts.push(`<g class="q q${i}" style="animation-delay:${i * 12}s">`);
     lines.forEach((line, li) => {
       parts.push(`<text x="470" y="${252 + li * 28}" font-size="19" fill="${theme.text}">${esc(line)}</text>`);
     });
@@ -506,13 +531,12 @@ function aboutCard(theme) {
   parts.push(`<path class="draw" d="M${xLine} ${y0 - 12} V${y0 + step * (entries.length - 1) + 10}" stroke="${theme.accent}" stroke-width="3" fill="none"/>`);
   entries.forEach((item, i) => {
     const y = y0 + i * step;
-    const delay = 0.1 + i * 0.2;
     const prefixColor = ensureContrast(prefixBase[item.prefix] || theme.secondary, theme.bg, 4.5);
     const suffix = i === 0 ? ' (HEAD -> main)' : '';
-    parts.push(`<circle class="fade" cx="${xLine}" cy="${y}" r="7" fill="${theme.bg}" stroke="${theme.accent}" stroke-width="3" style="animation-delay:${delay}s"/>`);
-    parts.push(`<text class="fade" x="124" y="${y + 5}" font-size="17" fill="${theme.accent}" style="animation-delay:${delay}s">${hash(item.message)}</text>`);
-    parts.push(`<text class="fade" x="222" y="${y + 5}" font-size="17" fill="${theme.text}" style="animation-delay:${delay}s"><tspan fill="${prefixColor}">${esc(item.prefix)}:</tspan> ${esc(item.message)}${suffix}</text>`);
-    parts.push(`<text class="fade" x="1232" y="${y + 5}" font-size="14" fill="${theme.secondary}" text-anchor="end" style="animation-delay:${delay}s">${esc(item.date)}</text>`);
+    parts.push(`<circle class="fade" cx="${xLine}" cy="${y}" r="7" fill="${theme.bg}" stroke="${theme.accent}" stroke-width="3"/>`);
+    parts.push(`<text class="fade" x="124" y="${y + 5}" font-size="17" fill="${theme.accent}">${hash(item.message)}</text>`);
+    parts.push(`<text class="fade" x="222" y="${y + 5}" font-size="17" fill="${theme.text}"><tspan fill="${prefixColor}">${esc(item.prefix)}:</tspan> ${esc(item.message)}${suffix}</text>`);
+    parts.push(`<text class="fade" x="1232" y="${y + 5}" font-size="14" fill="${theme.secondary}" text-anchor="end">${esc(item.date)}</text>`);
   });
   return { width: 1280, height: y0 + step * (entries.length - 1) + 40, title: 'About', body: parts.join('') };
 }
@@ -528,7 +552,7 @@ function stackCard(theme) {
   const parts = [heading(theme, 'STACK')];
   rows.forEach((row, ri) => {
     const y = y0 + ri * (tileH + gap);
-    const items = [...row, row[0]];
+    const items = row;
     parts.push(`<clipPath id="stackClip${ri}"><rect x="0" y="${y}" width="1280" height="${tileH}"/></clipPath>`);
     parts.push(`<g clip-path="url(#stackClip${ri})"><g class="marquee${ri}">`);
     for (let copy = 0; copy < 3; copy++) {
@@ -544,7 +568,7 @@ function stackCard(theme) {
     height: 318,
     title: 'Stack',
     body: parts.join(''),
-    extraCss: `.marquee0{animation:marqueeRight 46s linear infinite}.marquee1{animation:marqueeLeft 52s linear infinite}@keyframes marqueeRight{from{transform:translateX(-${period}px)}to{transform:translateX(0)}}@keyframes marqueeLeft{from{transform:translateX(0)}to{transform:translateX(-${period}px)}}`
+    extraCss: `.marquee0{animation:marqueeRight 36s linear infinite}.marquee1{animation:marqueeLeft 36s linear infinite}@keyframes marqueeRight{from{transform:translateX(-${period}px)}to{transform:translateX(0)}}@keyframes marqueeLeft{from{transform:translateX(0)}to{transform:translateX(-${period}px)}}`
   };
 }
 
@@ -595,6 +619,28 @@ function aiOrbitCard(theme) {
   const tools = ['OpenCode', 'Claude', 'GPT', 'Gemini', 'Hermes', 'DeepSeek'];
   const parts = [heading(theme, 'AI TOOLBOX', 44, 54)];
   parts.push(`<text x="44" y="78" font-size="12" fill="${theme.secondary}">agents, automation, open models</text>`);
+  const mosaic = (x0, y0, cols, rows, step, seed, mirror = false) => {
+    const out = [];
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const v = seeded(seed + c, seed + r);
+        if (v < 0.28) continue;
+        const level = v < 0.55 ? 1 : v < 0.8 ? 2 : v < 0.94 ? 3 : 4;
+        const x = mirror ? x0 - c * step : x0 + c * step;
+        out.push(square(x, y0 + r * step, 10, theme.squares[level], 0));
+      }
+    }
+    return out.join('');
+  };
+  parts.push(mosaic(44, 140, 3, 10, 16, 3));
+  parts.push(mosaic(1236, 140, 3, 10, 16, 9, true));
+  for (let i = 0; i < 18; i++) {
+    const angle = (i / 18) * Math.PI * 2;
+    const r = 86;
+    const level = i % 5 === 0 ? 3 : i % 3 === 0 ? 2 : 1;
+    parts.push(square(cx + r * Math.cos(angle) - 4, cy + r * Math.sin(angle) - 4, 8, theme.squares[level], 0));
+  }
+  parts.push(`<text x="44" y="408" font-size="12" fill="${theme.secondary}">six tools, one ring, always in motion</text>`);
   parts.push(`<circle class="spin" cx="${cx}" cy="${cy}" r="${ring}" fill="none" stroke="${theme.border}" stroke-width="2" stroke-dasharray="4 8"/>`);
   parts.push(`<circle class="pop" cx="${cx}" cy="${cy}" r="${ring - 36}" fill="none" stroke="${theme.border}" stroke-width="1" stroke-dasharray="2 6"/>`);
   parts.push(`<g class="pop"><circle cx="${cx}" cy="${cy}" r="64" fill="${theme.squares[1]}" stroke="${theme.accent}" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="52" fill="none" stroke="${theme.accent}" stroke-width="1" opacity="0.5"/><text x="${cx}" y="${cy + 13}" font-size="42" font-weight="700" fill="${theme.text}" text-anchor="middle" letter-spacing="2">AI</text></g>`);
@@ -616,7 +662,7 @@ function aiOrbitCard(theme) {
 }
 
 function tower(theme, x, baseline, value, label, metricIndex, maxValue) {
-  const height = 26 + (Math.log10(value + 1) / Math.log10(maxValue + 1)) * 150;
+  const height = 26 + (Math.log10(value + 1) / Math.log10(maxValue + 1)) * 140;
   const blockH = 18;
   const gap = 5;
   const count = value === 0 ? 0 : Math.max(1, Math.round(height / (blockH + gap)));
@@ -624,7 +670,7 @@ function tower(theme, x, baseline, value, label, metricIndex, maxValue) {
   parts.push(`<text x="${x}" y="${baseline - count * (blockH + gap) - 22}" font-size="22" font-weight="700" fill="${theme.text}" text-anchor="middle">${value.toLocaleString('en-US')}</text>`);
   for (let i = 0; i < count; i++) {
     const level = Math.min(4, 1 + i);
-    parts.push(square(x - 22, baseline - (i + 1) * blockH - i * gap, 44, theme.squares[level], metricIndex * 0.18 + i * 0.045, 'pop'));
+    parts.push(square(x - 22, baseline - (i + 1) * blockH - i * gap, 44, theme.squares[level], 0, 'pop'));
   }
   parts.push(`<text x="${x}" y="${baseline + 34}" font-size="12" letter-spacing="0.5" fill="${theme.secondary}" text-anchor="middle">${esc(label)}</text>`);
   return parts.join('');
@@ -642,9 +688,9 @@ function statsCard(theme, data) {
   const maxValue = Math.max(...metrics.map(([, value]) => value), 1);
   const parts = [heading(theme, 'STATS', 44, 54, data.sample, 586)];
   metrics.forEach(([label, value], i) => {
-    parts.push(tower(theme, 92 + i * 110, 286, value, label, i, maxValue));
+    parts.push(tower(theme, 92 + i * 110, 300, value, label, i, maxValue));
   });
-  parts.push(`<line x1="44" y1="286" x2="586" y2="286" stroke="${theme.border}" stroke-width="2" stroke-linecap="round"/>`);
+  parts.push(`<line x1="44" y1="300" x2="586" y2="300" stroke="${theme.border}" stroke-width="2" stroke-linecap="round"/>`);
   return { width: 630, height: 360, title: 'GitHub stats', body: parts.join('') };
 }
 
@@ -667,7 +713,7 @@ function languagesCard(theme, data) {
     parts.push(`<text x="32" y="${y}" font-size="14" fill="${theme.text}">${esc(lang.name)}</text>`);
     for (let i = 0; i < 25; i++) {
       const on = i < filled;
-      parts.push(square(meterX + i * (meterSize + meterGap), y - 11, meterSize, on ? color : theme.squares[0], (ri * 25 + i) * 0.006, 'pop', 1, on ? 'none' : theme.border));
+      parts.push(square(meterX + i * (meterSize + meterGap), y - 11, meterSize, on ? color : theme.squares[0], 0, 'pop', 1, on ? 'none' : theme.border));
     }
     parts.push(`<text x="598" y="${y}" font-size="14" fill="${theme.secondary}" text-anchor="end">${pctText}%</text>`);
   });
@@ -683,9 +729,8 @@ function streakCard(theme, data) {
   const cell = 12;
   const gap = 3;
   const x0 = 44;
-  const y0 = 118;
+  const y0 = 112;
   const rowStep = cell + 10;
-  const startIndex = computed.longest.start ? days.findIndex((day) => day.date === computed.longest.start) : -1;
   const weeks = [];
   for (let i = 0; i < days.length; i += 7) weeks.push(days.slice(i, i + 7));
   const months = [];
@@ -712,21 +757,19 @@ function streakCard(theme, data) {
     if (mi === 0 && month.weeks < 3) return;
     const lx = x0 + month.firstWeek * (cell + gap);
     const isCurrent = month.key === currentMonth;
-    parts.push(`<text x="${lx}" y="94" font-size="11" fill="${theme.secondary}">${month.label}</text>`);
-    parts.push(`<circle cx="${lx + 3}" cy="104" r="2.5" fill="${isCurrent ? theme.accent : theme.secondary}" opacity="${isCurrent ? 1 : 0.45}"/>`);
+    parts.push(`<text x="${lx}" y="90" font-size="11" fill="${theme.secondary}">${month.label}</text>`);
+    parts.push(`<circle cx="${lx + 3}" cy="100" r="2.5" fill="${isCurrent ? theme.accent : theme.secondary}" opacity="${isCurrent ? 1 : 0.45}"/>`);
   });
   weeks.forEach((week, wi) => {
     week.forEach((day, di) => {
       const inStreak = computed.inLongest(day.date);
-      const globalIndex = wi * 7 + di;
       const level = levelFor(day.contributionCount);
       const fill = inStreak ? theme.squares[4] : theme.squares[level];
-      const delay = inStreak ? 0.35 + Math.max(0, globalIndex - startIndex) * 0.025 : globalIndex * 0.0015;
       const stroke = level === 0 && !inStreak ? theme.border : 'none';
-      parts.push(square(x0 + wi * (cell + gap), y0 + di * rowStep, cell, fill, delay, 'pop', 1, stroke));
+      parts.push(square(x0 + wi * (cell + gap), y0 + di * rowStep, cell, fill, 0, 'pop', 1, stroke));
     });
   });
-  const baseline = 348;
+  const baseline = 320;
   const maxBar = 48;
   const maxCount = Math.max(...months.map((month) => month.count), 1);
   parts.push(`<line x1="44" y1="${baseline}" x2="839" y2="${baseline}" stroke="${theme.border}" stroke-width="2" stroke-linecap="round"/>`);
@@ -735,28 +778,28 @@ function streakCard(theme, data) {
     const h = month.count === 0 ? 2 : Math.max(2, Math.round((month.count / maxCount) * maxBar));
     const isCurrent = month.key === currentMonth;
     const bx = x0 + month.firstWeek * (cell + gap);
-    parts.push(`<rect class="pop" x="${bx}" y="${baseline - h}" width="${w}" height="${h}" rx="4" fill="${isCurrent ? theme.accent : theme.squares[3]}" style="animation-delay:${(mi * 0.08).toFixed(2)}s"/>`);
+    parts.push(`<rect class="pop" x="${bx}" y="${baseline - h}" width="${w}" height="${h}" rx="4" fill="${isCurrent ? theme.accent : theme.squares[3]}"/>`);
     if (w >= 24) parts.push(`<text x="${bx + w / 2}" y="${baseline - h - 6}" font-size="11" fill="${theme.secondary}" text-anchor="middle">${month.count}</text>`);
   });
-  parts.push(`<text x="709" y="364" font-size="12" fill="${theme.secondary}" text-anchor="end">Less</text>`);
-  for (let i = 0; i < 5; i++) parts.push(square(717 + i * 14, 355, 10, theme.squares[i]));
-  parts.push(`<text x="820" y="364" font-size="12" fill="${theme.secondary}" text-anchor="end">More</text>`);
+  parts.push(`<text x="709" y="348" font-size="12" fill="${theme.secondary}" text-anchor="end">Less</text>`);
+  for (let i = 0; i < 5; i++) parts.push(square(717 + i * 14, 339, 10, theme.squares[i]));
+  parts.push(`<text x="820" y="348" font-size="12" fill="${theme.secondary}" text-anchor="end">More</text>`);
   const sx = 892;
-  parts.push(`<line x1="862" y1="104" x2="862" y2="330" stroke="${theme.border}" stroke-width="2"/>`);
+  parts.push(`<line x1="862" y1="96" x2="862" y2="340" stroke="${theme.border}" stroke-width="2"/>`);
   const rows = [
     ['Total contributions', data.calendar.totalContributions.toLocaleString('en-US'), `${fmtDate(days[0]?.date || '')} - Present`],
     ['Current streak', `${computed.current.length} days`, `${computed.current.start ? fmtDate(computed.current.start) : '-'} - ${computed.current.end ? fmtDate(computed.current.end) : '-'}`],
     ['Longest streak', `${computed.longest.length} days`, `${computed.longest.start ? fmtDate(computed.longest.start) : '-'} - ${computed.longest.end ? fmtDate(computed.longest.end) : '-'}`]
   ];
-  let y = 128;
+  let y = 110;
   for (const [label, value, range] of rows) {
-    if (y > 128) parts.push(`<line x1="892" y1="${y - 30}" x2="1232" y2="${y - 30}" stroke="${theme.border}" stroke-width="1" opacity="0.6"/>`);
+    if (y > 110) parts.push(`<line x1="892" y1="${y - 30}" x2="1232" y2="${y - 30}" stroke="${theme.border}" stroke-width="1" opacity="0.6"/>`);
     parts.push(`<text x="${sx}" y="${y}" font-size="13" fill="${theme.secondary}">${esc(label)}</text>`);
     parts.push(`<text x="${sx}" y="${y + 34}" font-size="30" font-weight="700" fill="${theme.text}">${esc(value)}</text>`);
-    parts.push(`<text x="${sx}" y="${y + 58}" font-size="12" fill="${theme.secondary}">${esc(range)}</text>`);
-    y += 92;
+    parts.push(`<text x="${sx}" y="${y + 62}" font-size="12" fill="${theme.secondary}">${esc(range)}</text>`);
+    y += 96;
   }
-  return { width: 1280, height: 380, title: 'Streak', body: parts.join('') };
+  return { width: 1280, height: 372, title: 'Streak', body: parts.join('') };
 }
 
 const PROJECT_DESC_LINES = Math.min(3, Math.max(1, ...config.projects.slice(0, 4).map((project) => wrap(project.description, 60).length)));
@@ -787,7 +830,7 @@ function projectCard(theme, project) {
 function projectsHeading(theme) {
   const parts = [heading(theme, 'PROJECTS')];
   for (let i = 0; i < 18; i++) {
-    parts.push(square(900 + i * 18, 38, 11, theme.squares[1 + (i % 4)], i * 0.03));
+    parts.push(square(900 + i * 18, 38, 11, theme.squares[1 + (i % 4)], 0));
   }
   return { width: 1280, height: 90, title: 'Projects heading', body: parts.join('') };
 }
@@ -810,9 +853,9 @@ function footerCard(theme) {
   const parts = [];
   parts.push(`<text x="48" y="62" font-size="21" fill="${theme.text}">$ git push origin main</text>`);
   for (let i = 0; i < 24; i++) {
-    parts.push(square(48 + i * 38, 82, 26, theme.squares[Math.min(4, 1 + Math.floor(i / 6))], 0.1 + i * 0.04));
+    parts.push(square(48 + i * 38, 82, 26, theme.squares[Math.min(4, 1 + Math.floor(i / 6))], 0));
   }
-  parts.push(`<text class="fade" x="980" y="104" font-size="18" fill="${theme.accent}" style="animation-delay:1.3s">Everything up-to-date</text>`);
+  parts.push(`<text class="fade" x="980" y="104" font-size="18" fill="${theme.accent}">Everything up-to-date</text>`);
   return { width: 1280, height: 150, title: 'Footer', body: parts.join('') };
 }
 
@@ -894,12 +937,8 @@ async function main() {
       ...config.links.map((link, i) => [`link-${i}`, linkCard(theme, link)]),
       ['footer', footerCard(theme)]
     ];
-    const durations = { header: 12, meta: 10, about: 11, stack: 13, 'ai-orbit': 12, stats: 10, languages: 14, streak: 12, 'projects-heading': 10, footer: 12 };
     for (const [name, card] of cards) {
-      let duration = durations[name];
-      if (!duration && name.startsWith('project-')) duration = 11 + (parseInt(hash(name), 16) % 4);
-      if (!duration && name.startsWith('link-')) duration = 10 + Number(name.slice(5));
-      const svg = await makeCard(theme, card.width, card.height, card.title, card.body, '', duration || 12, card.extraCss || '');
+      const svg = await makeCard(theme, card.width, card.height, card.title, card.body, '', 12, card.extraCss || '');
       await fs.writeFile(path.join(cardsDir, theme.name, `${name}.svg`), svg);
     }
   }
