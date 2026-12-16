@@ -286,13 +286,50 @@ function square(x, y, size, fill, delay = 0, cls = 'pop', opacity = 1, stroke = 
   return `<rect class="${cls}" x="${x}" y="${y}" width="${size}" height="${size}" rx="${Math.max(2, size * 0.22)}" fill="${fill}" opacity="${opacity}"${strokeAttrs} style="animation-delay:${delay.toFixed(2)}s"/>`;
 }
 
+function hexLuminance(hex) {
+  const channel = (value) => {
+    const c = value / 255;
+    return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  };
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+}
+
+function contrastRatio(a, b) {
+  const l1 = hexLuminance(a);
+  const l2 = hexLuminance(b);
+  const hi = Math.max(l1, l2);
+  const lo = Math.min(l1, l2);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+function mixHex(a, b, t) {
+  const channel = (i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t);
+  return `#${[1, 3, 5].map((i) => channel(i).toString(16).padStart(2, '0')).join('')}`;
+}
+
+function ensureContrast(color, background, minimum = 3) {
+  if (contrastRatio(color, background) >= minimum) return color;
+  const target = hexLuminance(background) < 0.18 ? '#FFFFFF' : '#000000';
+  let best = color;
+  for (let t = 0.05; t <= 1.0001; t += 0.05) {
+    best = mixHex(color, target, t);
+    if (contrastRatio(best, background) >= minimum) return best;
+  }
+  return best;
+}
+
 function iconColor(icon, theme) {
   const title = icon?.title || '';
-  if (title === 'GitHub') return theme.text;
-  if (title === 'Rust') return '#DEA584';
-  if (title === 'Unity' && theme.name === 'light') return '#111111';
-  if (icon?.hex && icon.hex !== '000000') return `#${icon.hex}`;
-  return theme.text;
+  let color;
+  if (title === 'GitHub') color = theme.text;
+  else if (title === 'Rust') color = '#DEA584';
+  else if (title === 'Unity' && theme.name === 'light') color = '#111111';
+  else if (icon?.hex && icon.hex !== '000000') color = `#${icon.hex}`;
+  else color = theme.text;
+  return ensureContrast(color, theme.squares[0]);
 }
 
 function iconFragment(name, x, y, size, theme) {
