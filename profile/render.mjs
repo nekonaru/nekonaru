@@ -517,10 +517,6 @@ function headerCard(theme, avatar) {
   return { width, height, title: `${config.headerName} profile header`, body: parts.join(''), extraCss: quoteCss(orderedQuotes.length) };
 }
 
-function nameCard(theme, card) {
-  return card;
-}
-
 function aboutCard(theme) {
   const entries = config.about;
   const parts = [heading(theme, 'ABOUT')];
@@ -713,13 +709,19 @@ function languagesCard(theme, data) {
   const rows = sorted.slice(0, 6);
   const rest = sorted.slice(6);
   if (rest.length) rows.push({ name: 'Other', size: rest.reduce((sum, lang) => sum + lang.size, 0), color: theme.secondary });
+  const percentages = rows.map((lang) => Math.round((lang.size / total) * 1000) / 10);
+  const residual = Math.round((100 - percentages.reduce((sum, pct) => sum + pct, 0)) * 10) / 10;
+  if (percentages.length) {
+    const largest = percentages.indexOf(Math.max(...percentages));
+    percentages[largest] = Math.round((percentages[largest] + residual) * 10) / 10;
+  }
   const parts = [heading(theme, 'LANGUAGES', 32, 54, data.sample)];
   const meterX = 170;
   const meterSize = 10;
   const meterGap = 3;
   rows.forEach((lang, ri) => {
     const y = 92 + ri * 40;
-    const pct = (lang.size / total) * 100;
+    const pct = percentages[ri];
     const pctText = pct.toFixed(1).replace(/\.0$/, '');
     const color = ensureContrast(lang.color || LANGUAGE_COLORS[lang.name] || theme.accent, theme.bg, 3);
     const filled = Math.max(pct > 0 ? 1 : 0, Math.round((pct / 100) * 25));
