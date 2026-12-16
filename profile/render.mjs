@@ -184,11 +184,12 @@ function seededShuffle(items, seedText) {
 function quoteCss(count, slot = 12) {
   const total = count * slot;
   const unit = 100 / count;
-  const hold = Number((unit - 3).toFixed(4));
+  const fade = Number(((1.4 / total) * 100).toFixed(4));
+  const hold = Number((unit - fade).toFixed(4));
   const end = Number(unit.toFixed(4));
   return (
     `.q{opacity:0;animation:quote ${total}s linear infinite}` +
-    `@keyframes quote{0%{opacity:0}3%{opacity:1}${hold}%{opacity:1}${end}%{opacity:0}100%{opacity:0}}`
+    `@keyframes quote{0%{opacity:0}${fade}%{opacity:1}${hold}%{opacity:1}${end}%{opacity:0}100%{opacity:0}}`
   );
 }
 
@@ -514,6 +515,12 @@ function headerCard(theme, avatar) {
     parts.push('</g>');
   });
   parts.push(`<text class="fade" x="470" y="358" font-size="15" fill="${theme.secondary}">${esc(config.location)} // ${esc(config.fullName)}</text>`);
+  for (let i = 0; i < 26; i++) {
+    const v = seeded(i * 5 + 2, 11);
+    if (v < 0.3) continue;
+    const level = v < 0.6 ? 1 : v < 0.85 ? 2 : 3;
+    parts.push(square(470 + i * 15, 392, 9, theme.squares[level], 0));
+  }
   return { width, height, title: `${config.headerName} profile header`, body: parts.join(''), extraCss: quoteCss(orderedQuotes.length) };
 }
 
