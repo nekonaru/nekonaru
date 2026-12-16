@@ -237,17 +237,17 @@ async function fontCss(bodyText) {
 function animationCss() {
   return `
 *{font-family:'ProfileMono',monospace}
-.pop{transform-box:fill-box;transform-origin:center;animation:pop 12s cubic-bezier(.22,1,.36,1) both}
-.rand{animation:randFade 12s ease both}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop var(--dur,12s) cubic-bezier(.22,1,.36,1) both}
+.rand{animation:randFade var(--dur,12s) ease both}
 .spin{transform-box:fill-box;transform-origin:center;animation:spin 16s linear infinite}
-.fade{animation:fadeUp 12s cubic-bezier(.22,1,.36,1) both}
-.drop{animation:dropIn 12s cubic-bezier(.22,1,.36,1) both}
-.draw{transform-box:fill-box;transform-origin:top center;animation:drawY 12s ease both}
-.sweep{animation:sweep 12s ease-in-out both}
-.pulse{animation:pulseOpacity 12s ease both}
-.tile{transform-box:fill-box;transform-origin:center;animation:tileIn 12s cubic-bezier(.22,1,.36,1) both}
+.fade{animation:fadeUp var(--dur,12s) cubic-bezier(.22,1,.36,1) both}
+.drop{animation:dropIn var(--dur,12s) cubic-bezier(.22,1,.36,1) both}
+.draw{transform-box:fill-box;transform-origin:top center;animation:drawY var(--dur,12s) ease both}
+.sweep{animation:sweep var(--dur,12s) ease-in-out both}
+.pulse{animation:pulseOpacity var(--dur,12s) ease both}
+.tile{transform-box:fill-box;transform-origin:center;animation:tileIn var(--dur,12s) cubic-bezier(.22,1,.36,1) both}
 @keyframes pop{0%{opacity:.14;transform:scale(.45)}9%,88%{opacity:1;transform:scale(1)}96%,100%{opacity:.14;transform:scale(.6)}}
-@keyframes randFade{0%,10%{opacity:.5}24%,88%{opacity:.08}96%,100%{opacity:.5}}
+@keyframes randFade{0%,10%{opacity:.45}24%,88%{opacity:.04}96%,100%{opacity:.45}}
 @keyframes fadeUp{0%{opacity:0;transform:translateY(10px)}9%,88%{opacity:1;transform:translateY(0)}96%,100%{opacity:0;transform:translateY(6px)}}
 @keyframes dropIn{0%{opacity:0;transform:translateY(-30px)}10%,88%{opacity:1;transform:translateY(0)}96%,100%{opacity:0;transform:translateY(10px)}}
 @keyframes drawY{0%{transform:scaleY(0)}16%,88%{transform:scaleY(1)}96%,100%{transform:scaleY(0)}}
@@ -259,10 +259,10 @@ function animationCss() {
 `;
 }
 
-async function makeCard(theme, width, height, title, body, extraText = '') {
+async function makeCard(theme, width, height, title, body, extraText = '', duration = 12) {
   const textNodes = [...body.matchAll(/>([^<]+)</g)].map((match) => decodeEntities(match[1])).join(' ');
   const css = (await fontCss(`${title} ${textNodes} ${extraText}`)) + animationCss();
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}"><title>${esc(title)}</title><style>${css}</style><rect width="${width}" height="${height}" rx="18" fill="${theme.bg}" stroke="${theme.border}" stroke-width="2"/>${body}</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}" style="--dur:${duration}s"><title>${esc(title)}</title><style>${css}</style><rect width="${width}" height="${height}" rx="18" fill="${theme.bg}" stroke="${theme.border}" stroke-width="2"/>${body}</svg>\n`;
 }
 
 function heading(theme, text, x = 48, y = 58, sample = false) {
@@ -298,7 +298,7 @@ function iconFragment(name, x, y, size, theme) {
 async function avatarLevels(theme) {
   const avatarPath = path.join(here, 'avatar.jpg');
   const meta = await sharp(avatarPath).metadata();
-  const side = Math.floor(Math.min(meta.width, meta.height) * 0.82);
+  const side = Math.floor(Math.min(meta.width, meta.height) * 0.68);
   const left = Math.round((meta.width - side) / 2);
   const top = Math.round((meta.height - side) / 2);
   const { data } = await sharp(avatarPath)
@@ -309,8 +309,8 @@ async function avatarLevels(theme) {
     .toBuffer({ resolveWithObject: true });
   const levels = [];
   const sorted = [...data].sort((a, b) => a - b);
-  const lo = sorted[Math.floor(sorted.length * 0.1)];
-  const hi = sorted[Math.floor(sorted.length * 0.9)];
+  const lo = sorted[Math.floor(sorted.length * 0.05)];
+  const hi = sorted[Math.floor(sorted.length * 0.95)];
   const range = Math.max(1, hi - lo);
   for (let i = 0; i < 1600; i++) {
     const normalized = Math.min(1, Math.max(0, (data[i] - lo) / range));
@@ -360,7 +360,7 @@ function headerCard(theme, avatar) {
     }
   }
   parts.push(`<clipPath id="nameClip"><rect x="${nx}" y="${ny}" width="${cols * (nCell + nGap)}" height="${rows * (nCell + nGap)}"/></clipPath>`);
-  parts.push(`<rect class="sweep" x="${nx}" y="${ny}" width="120" height="${rows * (nCell + nGap)}" fill="${theme.text}" opacity="0.16" clip-path="url(#nameClip)"/>`);
+  parts.push(`<rect class="sweep" x="${nx}" y="${ny}" width="76" height="${rows * (nCell + nGap)}" fill="${theme.text}" opacity="0.07" clip-path="url(#nameClip)"/>`);
   let ry = 252;
   for (const line of wrap(config.role, 48)) {
     parts.push(`<text class="fade" x="470" y="${ry}" font-size="19" fill="${theme.text}" style="animation-delay:0.55s">${esc(line)}</text>`);
@@ -415,7 +415,7 @@ function tower(theme, x, baseline, value, label, metricIndex, maxValue) {
   const height = 26 + (Math.log10(value + 1) / Math.log10(maxValue + 1)) * 150;
   const blockH = 18;
   const gap = 5;
-  const count = Math.max(1, Math.round(height / (blockH + gap)));
+  const count = value === 0 ? 0 : Math.max(1, Math.round(height / (blockH + gap)));
   const parts = [];
   parts.push(`<text x="${x}" y="${baseline - count * (blockH + gap) - 22}" font-size="24" font-weight="700" fill="${theme.text}" text-anchor="middle">${value.toLocaleString('en-US')}</text>`);
   for (let i = 0; i < count; i++) {
@@ -485,7 +485,7 @@ function streakCard(theme, data) {
   const cell = 12;
   const gap = 3;
   const x0 = 44;
-  const y0 = 96;
+  const y0 = 110;
   const weeks = [];
   for (let i = 0; i < days.length; i += 7) weeks.push(days.slice(i, i + 7));
   const monthSeen = new Set();
@@ -495,7 +495,7 @@ function streakCard(theme, data) {
       const month = new Date(`${first.date}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
       if (!monthSeen.has(month)) {
         monthSeen.add(month);
-        parts.push(`<text x="${x0 + wi * (cell + gap)}" y="82" font-size="11" fill="${theme.secondary}">${month}</text>`);
+        parts.push(`<text x="${x0 + wi * (cell + gap)}" y="94" font-size="11" fill="${theme.secondary}">${month}</text>`);
       }
     }
     week.forEach((day, di) => {
@@ -506,7 +506,7 @@ function streakCard(theme, data) {
     });
   });
   const sx = 892;
-  parts.push(`<line x1="862" y1="84" x2="862" y2="330" stroke="${theme.border}" stroke-width="2"/>`);
+  parts.push(`<line x1="862" y1="96" x2="862" y2="330" stroke="${theme.border}" stroke-width="2"/>`);
   const rows = [
     ['Total contributions', data.calendar.totalContributions.toLocaleString('en-US'), `${fmtDate(days[0]?.date || '')} - Present`],
     ['Current streak', `${computed.current.length} days`, `${computed.current.start ? fmtDate(computed.current.start) : '-'} - ${computed.current.end ? fmtDate(computed.current.end) : '-'}`],
@@ -582,9 +582,7 @@ function readme() {
   const projects = config.projects.slice(0, 4);
   const projectPictures = projects.map((project) => `<a href="${project.url}">${picture(`project-${project.name}`, 49, `${project.name}: ${project.description}`)}</a>`);
   const links = config.links.slice(0, 4).map((link, i) => `<a href="${link.href}">${picture(`link-${i}`, 23, `${link.label}: ${link.href}`)}</a>`).join(' ');
-  return `# @${config.username}
-
-${picture('header', 100, `${config.fullName} profile header`)}
+  return `${picture('header', 100, `${config.fullName} profile header`)}
 
 ${picture('about', 100, 'About me as a git log')}
 
@@ -642,8 +640,12 @@ async function main() {
       ...config.links.slice(0, 4).map((link, i) => [`link-${i}`, linkCard(theme, link)]),
       ['footer', footerCard(theme)]
     ];
+    const durations = { header: 12, about: 11, stack: 13, stats: 10, languages: 14, streak: 12, 'projects-heading': 10, footer: 12 };
     for (const [name, card] of cards) {
-      const svg = await makeCard(theme, card.width, card.height, card.title, card.body);
+      let duration = durations[name];
+      if (!duration && name.startsWith('project-')) duration = 11 + (parseInt(hash(name), 16) % 4);
+      if (!duration && name.startsWith('link-')) duration = 10 + Number(name.slice(5));
+      const svg = await makeCard(theme, card.width, card.height, card.title, card.body, '', duration || 12);
       await fs.writeFile(path.join(cardsDir, theme.name, `${name}.svg`), svg);
     }
   }

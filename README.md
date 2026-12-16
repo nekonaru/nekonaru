@@ -1,5 +1,3 @@
-# @nekonaru
-
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/header.svg"><img src="./profile/cards/light/header.svg" width="100%" alt="Nicolas Dwi Dharma profile header"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/about.svg"><img src="./profile/cards/light/about.svg" width="100%" alt="About me as a git log"></picture>
