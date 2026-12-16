@@ -547,7 +547,7 @@ function stackCard(theme) {
   const tile = 100;
   const tileH = 108;
   const gap = 12;
-  const period = 12 * (tile + gap);
+  const period = rows[0].length * (tile + gap);
   const y0 = 76;
   const parts = [heading(theme, 'STACK')];
   rows.forEach((row, ri) => {
@@ -729,7 +729,7 @@ function streakCard(theme, data) {
   const cell = 12;
   const gap = 3;
   const x0 = 44;
-  const y0 = 112;
+  const y0 = 110;
   const rowStep = cell + 10;
   const weeks = [];
   for (let i = 0; i < days.length; i += 7) weeks.push(days.slice(i, i + 7));
@@ -757,8 +757,8 @@ function streakCard(theme, data) {
     if (mi === 0 && month.weeks < 3) return;
     const lx = x0 + month.firstWeek * (cell + gap);
     const isCurrent = month.key === currentMonth;
-    parts.push(`<text x="${lx}" y="90" font-size="11" fill="${theme.secondary}">${month.label}</text>`);
-    parts.push(`<circle cx="${lx + 3}" cy="100" r="2.5" fill="${isCurrent ? theme.accent : theme.secondary}" opacity="${isCurrent ? 1 : 0.45}"/>`);
+    parts.push(`<text x="${lx}" y="88" font-size="11" fill="${theme.secondary}">${month.label}</text>`);
+    parts.push(`<circle cx="${lx + 3}" cy="98" r="2.5" fill="${isCurrent ? theme.accent : theme.secondary}" opacity="${isCurrent ? 1 : 0.45}"/>`);
   });
   weeks.forEach((week, wi) => {
     week.forEach((day, di) => {
@@ -769,8 +769,8 @@ function streakCard(theme, data) {
       parts.push(square(x0 + wi * (cell + gap), y0 + di * rowStep, cell, fill, 0, 'pop', 1, stroke));
     });
   });
-  const baseline = 320;
-  const maxBar = 48;
+  const baseline = 336;
+  const maxBar = 44;
   const maxCount = Math.max(...months.map((month) => month.count), 1);
   parts.push(`<line x1="44" y1="${baseline}" x2="839" y2="${baseline}" stroke="${theme.border}" stroke-width="2" stroke-linecap="round"/>`);
   months.forEach((month, mi) => {
@@ -781,25 +781,25 @@ function streakCard(theme, data) {
     parts.push(`<rect class="pop" x="${bx}" y="${baseline - h}" width="${w}" height="${h}" rx="4" fill="${isCurrent ? theme.accent : theme.squares[3]}"/>`);
     if (w >= 24) parts.push(`<text x="${bx + w / 2}" y="${baseline - h - 6}" font-size="11" fill="${theme.secondary}" text-anchor="middle">${month.count}</text>`);
   });
-  parts.push(`<text x="709" y="348" font-size="12" fill="${theme.secondary}" text-anchor="end">Less</text>`);
-  for (let i = 0; i < 5; i++) parts.push(square(717 + i * 14, 339, 10, theme.squares[i]));
-  parts.push(`<text x="820" y="348" font-size="12" fill="${theme.secondary}" text-anchor="end">More</text>`);
+  parts.push(`<text x="709" y="368" font-size="12" fill="${theme.secondary}" text-anchor="end">Less</text>`);
+  for (let i = 0; i < 5; i++) parts.push(square(717 + i * 14, 359, 10, theme.squares[i]));
+  parts.push(`<text x="820" y="368" font-size="12" fill="${theme.secondary}" text-anchor="end">More</text>`);
   const sx = 892;
-  parts.push(`<line x1="862" y1="96" x2="862" y2="340" stroke="${theme.border}" stroke-width="2"/>`);
+  parts.push(`<line x1="862" y1="92" x2="862" y2="376" stroke="${theme.border}" stroke-width="2"/>`);
   const rows = [
     ['Total contributions', data.calendar.totalContributions.toLocaleString('en-US'), `${fmtDate(days[0]?.date || '')} - Present`],
     ['Current streak', `${computed.current.length} days`, `${computed.current.start ? fmtDate(computed.current.start) : '-'} - ${computed.current.end ? fmtDate(computed.current.end) : '-'}`],
     ['Longest streak', `${computed.longest.length} days`, `${computed.longest.start ? fmtDate(computed.longest.start) : '-'} - ${computed.longest.end ? fmtDate(computed.longest.end) : '-'}`]
   ];
-  let y = 110;
+  let y = 106;
   for (const [label, value, range] of rows) {
     if (y > 110) parts.push(`<line x1="892" y1="${y - 30}" x2="1232" y2="${y - 30}" stroke="${theme.border}" stroke-width="1" opacity="0.6"/>`);
     parts.push(`<text x="${sx}" y="${y}" font-size="13" fill="${theme.secondary}">${esc(label)}</text>`);
     parts.push(`<text x="${sx}" y="${y + 34}" font-size="30" font-weight="700" fill="${theme.text}">${esc(value)}</text>`);
     parts.push(`<text x="${sx}" y="${y + 62}" font-size="12" fill="${theme.secondary}">${esc(range)}</text>`);
-    y += 96;
+    y += 100;
   }
-  return { width: 1280, height: 372, title: 'Streak', body: parts.join('') };
+  return { width: 1280, height: 396, title: 'Streak', body: parts.join('') };
 }
 
 const PROJECT_DESC_LINES = Math.min(3, Math.max(1, ...config.projects.slice(0, 4).map((project) => wrap(project.description, 60).length)));
