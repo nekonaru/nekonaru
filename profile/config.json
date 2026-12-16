@@ -1,0 +1,73 @@
+{
+  "username": "nekonaru",
+  "fullName": "Nicolas Dwi Dharma",
+  "headerName": "NEKONARU",
+  "role": "Bisnis Digital student building offline-first media and web tools",
+  "location": "Indonesia",
+  "about": [
+    { "message": "shipping nocxur, serantau and everyday offline tools", "date": "Dec 2026" },
+    { "message": "learning GDScript, Godot and game loops", "date": "Nov 2026" },
+    { "message": "shipped morfa, getta and talos download tools", "date": "Nov 2026" },
+    { "message": "started building in the open on GitHub", "date": "Sep 2025" }
+  ],
+  "stack": [
+    "C#",
+    "Dart",
+    "JavaScript",
+    "Kotlin",
+    "TypeScript",
+    "Python",
+    "PHP",
+    "Rust",
+    "C++",
+    "Julia",
+    "Lua",
+    "Go",
+    "Ruby",
+    "Haskell",
+    "Zig",
+    "C",
+    "Java",
+    "Swift",
+    "Godot",
+    "Unity",
+    "Bash",
+    "PowerShell"
+  ],
+  "projects": [
+    {
+      "name": "swara",
+      "url": "https://github.com/nekonaru/swara",
+      "description": "Play your music collection offline with automatic metadata, synced lyrics, playlists and listening analytics.",
+      "language": "Dart",
+      "tags": ["Flutter", "offline", "music"]
+    },
+    {
+      "name": "talos",
+      "url": "https://github.com/nekonaru/talos",
+      "description": "Download videos and audio from the web with playlists, subtitles and embedded metadata.",
+      "language": "Dart",
+      "tags": ["Flutter", "yt-dlp", "offline"]
+    },
+    {
+      "name": "morfa",
+      "url": "https://github.com/nekonaru/morfa",
+      "description": "Convert files locally by dragging them onto a format at your cursor, with no upload.",
+      "language": "C#",
+      "tags": ["Desktop", "offline", "converter"]
+    },
+    {
+      "name": "nocxur",
+      "url": "https://github.com/nekonaru/nocxur",
+      "description": "Survive a ten-minute night of escalating waves, fuse elemental skills and grow permanent power between runs.",
+      "language": "C#",
+      "tags": ["Game", "offline", "roguelite"]
+    }
+  ],
+  "links": [
+    { "label": "Email", "href": "mailto:nicolasdwidharma@gmail.com", "icon": "Gmail" },
+    { "label": "Instagram", "href": "https://instagram.com/nekonaruuu", "icon": "Instagram" },
+    { "label": "GitHub", "href": "https://github.com/nekonaru", "icon": "GitHub" },
+    { "label": "Support", "href": "https://sociabuzz.com/nekonaru/donate", "icon": "Buymeacoffee" }
+  ]
+}

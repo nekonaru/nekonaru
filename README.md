@@ -1,83 +1,19 @@
-<div align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/header.svg"><img src="./profile/cards/light/header.svg" width="100%" alt="Nicolas Dwi Dharma profile header"></picture>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:161b22,50:323a45,100:848d97&height=200&section=header&text=Nicolas%20Dwi%20Dharma&fontSize=44&fontColor=f0f3f6&fontAlignY=38&animation=twinkling&desc=nekonaru&descSize=20&descAlignY=60&descColor=9da7b3" alt="Nicolas Dwi Dharma" />
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/about.svg"><img src="./profile/cards/light/about.svg" width="100%" alt="About me as a git log"></picture>
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&pause=1100&color=C9D1D9&center=true&vCenter=true&width=760&lines=Bisnis+Digital+student%2C+still+learning;Open+source+enjoyer;Random+projects+to+explore+new+things;nekonaru" alt="Typing SVG" />
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/stack.svg"><img src="./profile/cards/light/stack.svg" width="100%" alt="Tech stack"></picture>
 
-<br/><br/>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/stats.svg"><img src="./profile/cards/light/stats.svg" width="49%" alt="GitHub stats"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/languages.svg"><img src="./profile/cards/light/languages.svg" width="49%" alt="Languages"></picture></p>
 
-![Profile Views](https://komarev.com/ghpvc/?username=nekonaru&style=flat-square&color=ff9e64&label=Profile+Views) ![Followers](https://img.shields.io/github/followers/nekonaru?style=flat-square&color=26a641&logo=github&logoColor=ffffff&label=Followers) <!--START_SECTION:reposcount-->![Repos](https://img.shields.io/badge/Repos-41-58a6ff?style=flat-square&logo=github&logoColor=ffffff)<!--END_SECTION:reposcount--> ![Joined](https://img.shields.io/badge/Joined-Sep%202025-d29922?style=flat-square&logo=github&logoColor=1a1b27) <!--START_SECTION:toplang-->![Top Language](https://img.shields.io/badge/Top%20Lang-C%23-512BD4?style=flat-square&logoColor=white&logo=csharp)<!--END_SECTION:toplang-->
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/streak.svg"><img src="./profile/cards/light/streak.svg" width="100%" alt="Contribution streak"></picture>
 
-</div>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/projects-heading.svg"><img src="./profile/cards/light/projects-heading.svg" width="100%" alt="Projects"></picture>
 
----
+<p align="center"><a href="https://github.com/nekonaru/swara"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/project-swara.svg"><img src="./profile/cards/light/project-swara.svg" width="49%" alt="swara: Play your music collection offline with automatic metadata, synced lyrics, playlists and listening analytics."></picture></a> <a href="https://github.com/nekonaru/talos"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/project-talos.svg"><img src="./profile/cards/light/project-talos.svg" width="49%" alt="talos: Download videos and audio from the web with playlists, subtitles and embedded metadata."></picture></a></p>
 
-## Latest Projects
+<p align="center"><a href="https://github.com/nekonaru/morfa"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/project-morfa.svg"><img src="./profile/cards/light/project-morfa.svg" width="49%" alt="morfa: Convert files locally by dragging them onto a format at your cursor, with no upload."></picture></a> <a href="https://github.com/nekonaru/nocxur"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/project-nocxur.svg"><img src="./profile/cards/light/project-nocxur.svg" width="49%" alt="nocxur: Survive a ten-minute night of escalating waves, fuse elemental skills and grow permanent power between runs."></picture></a></p>
 
-> Auto-updated every 6 hours by GitHub Actions, based on the repos I last pushed.
+<p align="center"><a href="mailto:nicolasdwidharma@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/link-0.svg"><img src="./profile/cards/light/link-0.svg" width="23%" alt="Email: mailto:nicolasdwidharma@gmail.com"></picture></a> <a href="https://instagram.com/nekonaruuu"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/link-1.svg"><img src="./profile/cards/light/link-1.svg" width="23%" alt="Instagram: https://instagram.com/nekonaruuu"></picture></a> <a href="https://github.com/nekonaru"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/link-2.svg"><img src="./profile/cards/light/link-2.svg" width="23%" alt="GitHub: https://github.com/nekonaru"></picture></a> <a href="https://sociabuzz.com/nekonaru/donate"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/link-3.svg"><img src="./profile/cards/light/link-3.svg" width="23%" alt="Support: https://sociabuzz.com/nekonaru/donate"></picture></a></p>
 
-<!--START_SECTION:repos-->
-<table>
-<tr>
-<td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/talos">talos</a></b><br/>
-<sub>Download videos and audio from the web with playlists, subtitles, embedded metadata...</sub><br/><br/>
-<img src="https://img.shields.io/badge/Dart-0175C2?style=flat-square&logoColor=white&logo=dart" alt="Dart" /> <img src="https://img.shields.io/github/stars/nekonaru/talos?style=flat-square&color=26a641" alt="Stars" /><br/>
-<sub>Updated 15 Dec 2026</sub>
-</td>
-<td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/pedeef">pedeef</a></b><br/>
-<sub>All your PDF tools in one free app. Everything runs on your phone, your files stay in...</sub><br/><br/>
-<img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logoColor=white&logo=kotlin" alt="Kotlin" /> <img src="https://img.shields.io/github/stars/nekonaru/pedeef?style=flat-square&color=26a641" alt="Stars" /><br/>
-<sub>Updated 15 Dec 2026</sub>
-</td>
-<td align="center" width="33%">
-<b><a href="https://github.com/nekonaru/gametech26">gametech26</a></b><br/>
-<sub>Asap yang Tak Padam, game horor naratif psikologis 3D berlatar desa Indonesia...</sub><br/><br/>
-<img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logoColor=white&logo=typescript" alt="TypeScript" /> <img src="https://img.shields.io/github/stars/nekonaru/gametech26?style=flat-square&color=26a641" alt="Stars" /><br/>
-<sub>Updated 15 Dec 2026</sub>
-</td>
-</tr>
-</table>
-<!--END_SECTION:repos-->
-
----
-
-## Tech Stack
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=cs,dart,js,kotlin,ts,python,php,rust,cpp,julia,lua,go,ruby,haskell,zig,c,java,swift,bash,powershell,godot,unity&theme=dark&perline=11" alt="Tech stack" />
-
-</div>
-
----
-
-## GitHub Stats
-
-<div align="center">
-
-<img src="./profile/streak.svg" alt="Streak" />
-
-<img src="./profile-3d-contrib/profile-night-rainbow.svg" alt="3D Contribution Calendar" width="90%" />
-
-</div>
-
----
-
-## Connect
-
-<div align="center">
-
-[![Email](https://img.shields.io/badge/Email-21262d?style=flat-square&logo=gmail&logoColor=EA4335)](mailto:nicolasdwidharma@gmail.com)
-[![Instagram](https://img.shields.io/badge/Instagram-21262d?style=flat-square&logo=instagram&logoColor=E4405F)](https://instagram.com/nekonaruuu)
-[![TikTok](https://img.shields.io/badge/TikTok-21262d?style=flat-square&logo=tiktok&logoColor=ffffff)](https://www.tiktok.com/@nekonaruuu)
-[![Support](https://img.shields.io/badge/Support-21262d?style=flat-square&logo=buymeacoffee&logoColor=e6edf3)](https://sociabuzz.com/nekonaru/donate)
-
-</div>
-
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:848d97,50:323a45,100:161b22&height=100&section=footer&animation=twinkling" alt="Footer" />
-
-</div>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/footer.svg"><img src="./profile/cards/light/footer.svg" width="100%" alt="Everything up-to-date"></picture>
