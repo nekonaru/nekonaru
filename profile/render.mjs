@@ -237,23 +237,23 @@ async function fontCss(bodyText) {
 function animationCss() {
   return `
 *{font-family:'ProfileMono',monospace}
-.pop{transform-box:fill-box;transform-origin:center;animation:pop var(--dur,12s) cubic-bezier(.22,1,.36,1) both}
-.rand{animation:randFade var(--dur,12s) ease both}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop var(--dur,12s) cubic-bezier(.22,1,.36,1) infinite both}
+.rand{animation:randFade var(--dur,12s) ease-in-out infinite both}
 .spin{transform-box:fill-box;transform-origin:center;animation:spin 16s linear infinite}
-.fade{animation:fadeUp var(--dur,12s) cubic-bezier(.22,1,.36,1) both}
-.drop{animation:dropIn var(--dur,12s) cubic-bezier(.22,1,.36,1) both}
-.draw{transform-box:fill-box;transform-origin:top center;animation:drawY var(--dur,12s) ease both}
-.sweep{animation:sweep var(--dur,12s) ease-in-out both}
-.pulse{animation:pulseOpacity var(--dur,12s) ease both}
-.tile{transform-box:fill-box;transform-origin:center;animation:tileIn var(--dur,12s) cubic-bezier(.22,1,.36,1) both}
-@keyframes pop{0%{opacity:.14;transform:scale(.45)}9%,88%{opacity:1;transform:scale(1)}96%,100%{opacity:.14;transform:scale(.6)}}
-@keyframes randFade{0%,10%{opacity:.45}24%,88%{opacity:.04}96%,100%{opacity:.45}}
-@keyframes fadeUp{0%{opacity:0;transform:translateY(10px)}9%,88%{opacity:1;transform:translateY(0)}96%,100%{opacity:0;transform:translateY(6px)}}
-@keyframes dropIn{0%{opacity:0;transform:translateY(-30px)}10%,88%{opacity:1;transform:translateY(0)}96%,100%{opacity:0;transform:translateY(10px)}}
-@keyframes drawY{0%{transform:scaleY(0)}16%,88%{transform:scaleY(1)}96%,100%{transform:scaleY(0)}}
-@keyframes sweep{0%{transform:translateX(-190px);opacity:0}22%,58%{opacity:.5}82%,100%{transform:translateX(760px);opacity:0}}
+.fade{animation:fadeUp var(--dur,12s) cubic-bezier(.22,1,.36,1) infinite both}
+.drop{animation:dropIn var(--dur,12s) cubic-bezier(.22,1,.36,1) infinite both}
+.draw{transform-box:fill-box;transform-origin:top center;animation:drawY var(--dur,12s) ease-in-out infinite both}
+.sweep{animation:sweep var(--dur,12s) ease-in-out infinite both}
+.pulse{animation:pulseOpacity var(--dur,12s) ease-in-out infinite both}
+.tile{transform-box:fill-box;transform-origin:center;animation:tileIn var(--dur,12s) cubic-bezier(.22,1,.36,1) infinite both}
+@keyframes pop{0%{opacity:.14;transform:scale(.45)}12%,86%{opacity:1;transform:scale(1)}97%,100%{opacity:.14;transform:scale(.45)}}
+@keyframes randFade{0%,10%{opacity:.45}26%,86%{opacity:.04}97%,100%{opacity:.45}}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(10px)}12%,86%{opacity:1;transform:translateY(0)}97%,100%{opacity:0;transform:translateY(10px)}}
+@keyframes dropIn{0%{opacity:0;transform:translateY(-30px)}12%,86%{opacity:1;transform:translateY(0)}97%,100%{opacity:0;transform:translateY(-30px)}}
+@keyframes drawY{0%{transform:scaleY(0)}18%,88%{transform:scaleY(1)}97%,100%{transform:scaleY(0)}}
+@keyframes sweep{0%{transform:translateX(-190px);opacity:0}24%,60%{opacity:.16}86%,100%{transform:translateX(760px);opacity:0}}
 @keyframes pulseOpacity{0%,100%{opacity:.45}50%{opacity:1}}
-@keyframes tileIn{0%{opacity:0;transform:rotateX(72deg) scale(.82)}10%,88%{opacity:1;transform:rotateX(0deg) scale(1)}96%,100%{opacity:0;transform:rotateX(40deg) scale(.9)}}
+@keyframes tileIn{0%{opacity:0;transform:rotateX(72deg) scale(.82)}13%,86%{opacity:1;transform:rotateX(0deg) scale(1)}97%,100%{opacity:0;transform:rotateX(72deg) scale(.82)}}
 @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 `;
