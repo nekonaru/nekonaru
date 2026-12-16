@@ -53,6 +53,19 @@ query ($login: String!) {
   }
 }`;
 
+async function fetchProfileViews(username) {
+  try {
+    const url = `https://komarev.com/ghpvc/?username=${encodeURIComponent(username)}&style=flat-square&color=82aaff&label=Profile+Views`;
+    const res = await fetch(url, { headers: { 'User-Agent': 'nekonaru-profile-cards' } });
+    if (!res.ok) return null;
+    const text = await res.text();
+    const match = text.match(/>([\d,]+)</);
+    return match ? Number(match[1].replaceAll(',', '')) : null;
+  } catch {
+    return null;
+  }
+}
+
 const response = await fetch('https://api.github.com/graphql', {
   method: 'POST',
   headers: {
@@ -110,6 +123,7 @@ const data = {
     repos: user.repositories.totalCount || repos.length
   },
   languages: [...languageMap.values()].sort((a, b) => b.size - a.size),
+  profileViews: await fetchProfileViews(config.username),
   calendar: {
     totalContributions: user.contributionsCollection?.contributionCalendar?.totalContributions || 0,
     days: calendar

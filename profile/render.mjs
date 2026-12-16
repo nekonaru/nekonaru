@@ -67,6 +67,11 @@ const SIMPLE_ICONS = {
   TikTok: icons.siTiktok,
   GitHub: icons.siGithub,
   Support: icons.siBuymeacoffee,
+  OpenCode: icons.siOpencode,
+  Claude: icons.siClaude,
+  Gemini: icons.siGooglegemini,
+  Hermes: icons.siHermes,
+  DeepSeek: icons.siDeepseek,
   VSCode: null
 };
 
@@ -220,6 +225,9 @@ function sampleData() {
   }
   return {
     sample: true,
+    createdAt: '2025-09-28T07:20:10Z',
+    followers: 3,
+    profileViews: 474,
     stats: { commits: 4280, pullRequests: 214, issues: 96, stars: 50, repos: 37 },
     languages: [
       { name: 'C#', size: 9121, color: '#178600' },
@@ -306,9 +314,9 @@ async function makeCard(theme, width, height, title, body, extraText = '', durat
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}" style="--dur:${duration}s"><title>${esc(title)}</title><style>${css}</style><rect width="${width}" height="${height}" rx="18" fill="${theme.bg}" stroke="${theme.border}" stroke-width="2"/>${body}</svg>\n`;
 }
 
-function heading(theme, text, x = 48, y = 58, sample = false) {
+function heading(theme, text, x = 48, y = 58, sample = false, right = 1232) {
   let out = `<text x="${x}" y="${y}" font-size="18" font-weight="700" letter-spacing="3" fill="${theme.text}">${esc(text)}</text>`;
-  if (sample) out += `<text x="1232" y="${y}" font-size="12" fill="${theme.secondary}" text-anchor="end">Sample data</text>`;
+  if (sample) out += `<text x="${right}" y="${y}" font-size="12" fill="${theme.secondary}" text-anchor="end">Sample data</text>`;
   return out;
 }
 
@@ -367,6 +375,9 @@ function iconFragment(name, x, y, size, theme) {
   if (name === 'C#') {
     return `<g transform="translate(${x}, ${y})"><rect width="${size}" height="${size}" rx="${size * 0.22}" fill="#512BD4"/><text x="${size / 2}" y="${size * 0.68}" font-family="'ProfileMono',monospace" font-size="${size * 0.46}" font-weight="700" fill="#FFFFFF" text-anchor="middle">C#</text></g>`;
   }
+  if (name === 'GPT') {
+    return `<g transform="translate(${x}, ${y})"><rect width="${size}" height="${size}" rx="${size * 0.22}" fill="#10A37F"/><text x="${size / 2}" y="${size * 0.64}" font-family="'ProfileMono',monospace" font-size="${size * 0.32}" font-weight="700" fill="#FFFFFF" text-anchor="middle">GPT</text></g>`;
+  }
   if (name === 'PowerShell') {
     return `<g transform="translate(${x}, ${y})"><rect width="${size}" height="${size}" rx="${size * 0.22}" fill="#5391FE"/><text x="${size / 2}" y="${size * 0.68}" font-family="'ProfileMono',monospace" font-size="${size * 0.44}" font-weight="700" fill="#FFFFFF" text-anchor="middle">&gt;_</text></g>`;
   }
@@ -414,8 +425,7 @@ function headerCard(theme, avatar) {
   for (let y = 0; y < 40; y++) {
     for (let x = 0; x < 40; x++) {
       const level = avatar[y * 40 + x];
-      const delay = ((x + y) / 78) * 0.7;
-      parts.push(square(ax + x * (cell + gap), ay + y * (cell + gap), cell, theme.squares[level], delay));
+      parts.push(square(ax + x * (cell + gap), ay + y * (cell + gap), cell, theme.squares[level], 0));
     }
   }
   parts.push(`<line x1="430" y1="42" x2="430" y2="378" stroke="${theme.border}" stroke-width="2"/>`);
@@ -439,7 +449,7 @@ function headerCard(theme, avatar) {
       for (let x = 0; x < 5; x++) {
         if (glyph[y][x] !== '1') continue;
         const gx = i * 6 + x;
-        parts.push(square(nx + gx * (nCell + nGap), ny + y * (nCell + nGap), nCell, theme.squares[4], gx * 0.08 + y * 0.01));
+        parts.push(square(nx + gx * (nCell + nGap), ny + y * (nCell + nGap), nCell, theme.squares[4], 0));
       }
     }
   }
@@ -457,7 +467,7 @@ function headerCard(theme, avatar) {
     parts.push(`<text x="470" y="314" font-size="15" fill="${theme.secondary}">- ${esc(quote.author)}</text>`);
     parts.push('</g>');
   });
-  parts.push(`<text class="fade" x="470" y="358" font-size="15" fill="${theme.secondary}" style="animation-delay:0.7s">${esc(config.location)} // ${esc(config.fullName)}</text>`);
+  parts.push(`<text class="fade" x="470" y="358" font-size="15" fill="${theme.secondary}">${esc(config.location)} // ${esc(config.fullName)}</text>`);
   return { width, height, title: `${config.headerName} profile header`, body: parts.join(''), extraCss: quoteCss(orderedQuotes.length) };
 }
 
@@ -506,18 +516,68 @@ function stackCard(theme) {
   return { width: 1280, height: 318, title: 'Stack', body: parts.join('') };
 }
 
+function metaCard(theme, data) {
+  const top = [...(data.languages || [])].sort((a, b) => b.size - a.size)[0]?.name || '-';
+  const joined = data.createdAt
+    ? new Date(data.createdAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })
+    : '-';
+  const chips = [
+    ['Profile Views', Number.isFinite(data.profileViews) ? data.profileViews.toLocaleString('en-US') : '-'],
+    ['Followers', data.followers ?? '-'],
+    ['Repos', data.stats?.repos ?? '-'],
+    ['Joined', joined],
+    ['Top Lang', top]
+  ].map(([label, value]) => [label, String(value)]);
+  const charW = 13 * 0.6;
+  const chipWidths = chips.map(([label, value]) => 22 + 8 + 8 + label.length * charW + 10 + value.length * charW + 22);
+  const gap = 14;
+  const total = chipWidths.reduce((sum, w) => sum + w, 0) + gap * (chips.length - 1);
+  const y = 30;
+  const parts = [];
+  let x = (1280 - total) / 2;
+  chips.forEach(([label, value], i) => {
+    const w = chipWidths[i];
+    parts.push(`<rect x="${x}" y="${y}" width="${w}" height="36" rx="18" fill="${theme.squares[0]}" stroke="${theme.border}"/>`);
+    parts.push(`<rect x="${x + 14}" y="${y + 14}" width="8" height="8" rx="2" fill="${theme.accent}"/>`);
+    parts.push(`<text x="${x + 30}" y="${y + 23}" font-size="13" fill="${theme.secondary}">${esc(label)}</text>`);
+    parts.push(`<text x="${x + 30 + 8 + label.length * charW + 10}" y="${y + 23}" font-size="13" font-weight="700" fill="${theme.text}">${esc(value)}</text>`);
+    x += w + gap;
+  });
+  return { width: 1280, height: 96, title: 'Profile overview', body: parts.join('') };
+}
+
+function aiOrbitCard(theme) {
+  const cx = 640;
+  const cy = 215;
+  const ring = 150;
+  const tools = ['OpenCode', 'Claude', 'GPT', 'Gemini', 'Hermes', 'DeepSeek'];
+  const parts = [heading(theme, 'AI TOOLBOX', 44, 54)];
+  parts.push(`<text x="44" y="78" font-size="12" fill="${theme.secondary}">agents, automation, open models</text>`);
+  parts.push(`<circle class="spin" cx="${cx}" cy="${cy}" r="${ring}" fill="none" stroke="${theme.border}" stroke-width="2" stroke-dasharray="4 8"/>`);
+  parts.push(`<circle class="pop" cx="${cx}" cy="${cy}" r="${ring - 36}" fill="none" stroke="${theme.border}" stroke-width="1" stroke-dasharray="2 6"/>`);
+  parts.push(`<g class="pop"><rect x="${cx - 65}" y="${cy - 65}" width="130" height="130" rx="30" fill="${theme.squares[1]}" stroke="${theme.accent}" stroke-width="2"/><text x="${cx}" y="${cy + 12}" font-size="40" font-weight="700" fill="${theme.text}" text-anchor="middle">AI</text></g>`);
+  tools.forEach((tool, i) => {
+    const angle = ((-90 + i * 60) * Math.PI) / 180;
+    const x = cx + ring * Math.cos(angle);
+    const y = cy + ring * Math.sin(angle);
+    const delay = (0.08 + i * 0.07).toFixed(2);
+    parts.push(`<g class="tile" style="animation-delay:${delay}s"><rect x="${x - 50}" y="${y - 50}" width="100" height="100" rx="20" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="2"/>${iconFragment(tool, x - 20, y - 34, 40, theme)}<text x="${x}" y="${y + 30}" font-size="11" fill="${theme.text}" text-anchor="middle">${esc(tool)}</text></g>`);
+  });
+  return { width: 1280, height: 430, title: 'AI toolbox', body: parts.join('') };
+}
+
 function tower(theme, x, baseline, value, label, metricIndex, maxValue) {
   const height = 26 + (Math.log10(value + 1) / Math.log10(maxValue + 1)) * 150;
   const blockH = 18;
   const gap = 5;
   const count = value === 0 ? 0 : Math.max(1, Math.round(height / (blockH + gap)));
   const parts = [];
-  parts.push(`<text x="${x}" y="${baseline - count * (blockH + gap) - 22}" font-size="24" font-weight="700" fill="${theme.text}" text-anchor="middle">${value.toLocaleString('en-US')}</text>`);
+  parts.push(`<text x="${x}" y="${baseline - count * (blockH + gap) - 22}" font-size="22" font-weight="700" fill="${theme.text}" text-anchor="middle">${value.toLocaleString('en-US')}</text>`);
   for (let i = 0; i < count; i++) {
     const level = Math.min(4, 1 + i);
-    parts.push(square(x - 24, baseline - (i + 1) * blockH - i * gap, 48, theme.squares[level], metricIndex * 0.18 + i * 0.045, 'pop'));
+    parts.push(square(x - 22, baseline - (i + 1) * blockH - i * gap, 44, theme.squares[level], metricIndex * 0.18 + i * 0.045, 'pop'));
   }
-  parts.push(`<text x="${x}" y="${baseline + 34}" font-size="13" fill="${theme.secondary}" text-anchor="middle">${esc(label)}</text>`);
+  parts.push(`<text x="${x}" y="${baseline + 34}" font-size="12" letter-spacing="0.5" fill="${theme.secondary}" text-anchor="middle">${esc(label)}</text>`);
   return parts.join('');
 }
 
@@ -531,11 +591,11 @@ function statsCard(theme, data) {
     ['Repos', stats.repos]
   ];
   const maxValue = Math.max(...metrics.map(([, value]) => value), 1);
-  const parts = [heading(theme, 'STATS', 44, 54, data.sample)];
+  const parts = [heading(theme, 'STATS', 44, 54, data.sample, 586)];
   metrics.forEach(([label, value], i) => {
-    parts.push(tower(theme, 92 + i * 112, 286, value, label, i, maxValue));
+    parts.push(tower(theme, 92 + i * 110, 286, value, label, i, maxValue));
   });
-  parts.push(`<line x1="44" y1="286" x2="586" y2="286" stroke="${theme.border}" stroke-width="2"/>`);
+  parts.push(`<line x1="44" y1="286" x2="586" y2="286" stroke="${theme.border}" stroke-width="2" stroke-linecap="round"/>`);
   return { width: 630, height: 360, title: 'GitHub stats', body: parts.join('') };
 }
 
@@ -618,14 +678,15 @@ function streakCard(theme, data) {
     });
   });
   const baseline = 348;
-  const maxBar = 44;
+  const maxBar = 48;
   const maxCount = Math.max(...months.map((month) => month.count), 1);
+  parts.push(`<line x1="44" y1="${baseline}" x2="839" y2="${baseline}" stroke="${theme.border}" stroke-width="2" stroke-linecap="round"/>`);
   months.forEach((month, mi) => {
     const w = month.weeks * (cell + gap) - 3;
     const h = month.count === 0 ? 2 : Math.max(2, Math.round((month.count / maxCount) * maxBar));
     const isCurrent = month.key === currentMonth;
     const bx = x0 + month.firstWeek * (cell + gap);
-    parts.push(`<rect class="pop" x="${bx}" y="${baseline - h}" width="${w}" height="${h}" rx="3" fill="${isCurrent ? theme.accent : theme.squares[3]}" style="animation-delay:${(mi * 0.08).toFixed(2)}s"/>`);
+    parts.push(`<rect class="pop" x="${bx}" y="${baseline - h}" width="${w}" height="${h}" rx="4" fill="${isCurrent ? theme.accent : theme.squares[3]}" style="animation-delay:${(mi * 0.08).toFixed(2)}s"/>`);
     if (w >= 24) parts.push(`<text x="${bx + w / 2}" y="${baseline - h - 6}" font-size="11" fill="${theme.secondary}" text-anchor="middle">${month.count}</text>`);
   });
   parts.push(`<text x="709" y="364" font-size="12" fill="${theme.secondary}" text-anchor="end">Less</text>`);
@@ -640,6 +701,7 @@ function streakCard(theme, data) {
   ];
   let y = 128;
   for (const [label, value, range] of rows) {
+    if (y > 128) parts.push(`<line x1="892" y1="${y - 30}" x2="1232" y2="${y - 30}" stroke="${theme.border}" stroke-width="1" opacity="0.6"/>`);
     parts.push(`<text x="${sx}" y="${y}" font-size="13" fill="${theme.secondary}">${esc(label)}</text>`);
     parts.push(`<text x="${sx}" y="${y + 34}" font-size="30" font-weight="700" fill="${theme.text}">${esc(value)}</text>`);
     parts.push(`<text x="${sx}" y="${y + 58}" font-size="12" fill="${theme.secondary}">${esc(range)}</text>`);
@@ -716,9 +778,13 @@ function readme() {
   const links = config.links.map((link, i) => `<a href="${link.href}">${picture(`link-${i}`, linkWidth, `${link.label}: ${link.href}`)}</a>`).join(' ');
   return `${picture('header', 100, `${config.fullName} profile header`)}
 
+${picture('meta', 100, 'Profile views, followers, repos, joined and top language')}
+
 ${picture('about', 100, 'About me as a git log')}
 
 ${picture('stack', 100, 'Tech stack')}
+
+${picture('ai-orbit', 100, 'AI toolbox')}
 
 <p align="center">${picture('stats', 49, 'GitHub stats')} ${picture('languages', 49, 'Languages')}</p>
 
@@ -738,7 +804,7 @@ ${picture('footer', 100, 'Everything up-to-date')}
 
 function previewHtml() {
   const names = [
-    'header', 'about', 'stack', 'stats', 'languages', 'streak', 'projects-heading',
+    'header', 'meta', 'about', 'stack', 'ai-orbit', 'stats', 'languages', 'streak', 'projects-heading',
     ...config.projects.slice(0, 4).map((project) => `project-${project.name}`),
     ...config.links.map((_, i) => `link-${i}`),
     'footer'
@@ -767,8 +833,10 @@ async function main() {
   for (const theme of Object.values(THEMES)) {
     const cards = [
       ['header', headerCard(theme, avatarByTheme[theme.name])],
+      ['meta', metaCard(theme, data)],
       ['about', aboutCard(theme)],
       ['stack', stackCard(theme)],
+      ['ai-orbit', aiOrbitCard(theme)],
       ['stats', statsCard(theme, data)],
       ['languages', languagesCard(theme, data)],
       ['streak', streakCard(theme, data)],
@@ -777,7 +845,7 @@ async function main() {
       ...config.links.map((link, i) => [`link-${i}`, linkCard(theme, link)]),
       ['footer', footerCard(theme)]
     ];
-    const durations = { header: 12, about: 11, stack: 13, stats: 10, languages: 14, streak: 12, 'projects-heading': 10, footer: 12 };
+    const durations = { header: 12, meta: 10, about: 11, stack: 13, 'ai-orbit': 12, stats: 10, languages: 14, streak: 12, 'projects-heading': 10, footer: 12 };
     for (const [name, card] of cards) {
       let duration = durations[name];
       if (!duration && name.startsWith('project-')) duration = 11 + (parseInt(hash(name), 16) % 4);

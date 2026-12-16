@@ -10,7 +10,7 @@
     { "prefix": "explore", "message": "web and browser games: gametech26, websitekwu, webfrontkwu", "date": "Oct 2026" },
     { "prefix": "build", "message": "media tools: wattpdl, swara, lumenfetch and boredom", "date": "Aug 2026" },
     { "prefix": "build", "message": "first public repo, rynnbot, a WhatsApp bot", "date": "Jun 2026" },
-    { "prefix": "start", "message": "joined GitHub, learning before the first repo (ASSUMED)", "date": "Sep 2025" }
+    { "prefix": "start", "message": "joined GitHub, learning before the first repo", "date": "Sep 2025" }
   ],
   "stack": [
     "C#",
