@@ -617,8 +617,7 @@ function aiOrbitCard(theme) {
   const cy = 215;
   const ring = 150;
   const tools = ['OpenCode', 'Claude', 'GPT', 'Gemini', 'Hermes', 'DeepSeek'];
-  const parts = [heading(theme, 'AI TOOLBOX', 44, 54)];
-  parts.push(`<text x="44" y="78" font-size="12" fill="${theme.secondary}">agents, automation, open models</text>`);
+  const parts = [heading(theme, 'AI TOOL', 44, 54)];
   const mosaic = (x0, y0, cols, rows, step, seed, mirror = false) => {
     const out = [];
     for (let r = 0; r < rows; r++) {
@@ -640,7 +639,7 @@ function aiOrbitCard(theme) {
     const level = i % 5 === 0 ? 3 : i % 3 === 0 ? 2 : 1;
     parts.push(square(cx + r * Math.cos(angle) - 4, cy + r * Math.sin(angle) - 4, 8, theme.squares[level], 0));
   }
-  parts.push(`<text x="44" y="408" font-size="12" fill="${theme.secondary}">six tools, one ring, always in motion</text>`);
+  parts.push(`<text x="44" y="408" font-size="12" fill="${theme.secondary}">agents, automation, open models</text>`);
   parts.push(`<circle class="spin" cx="${cx}" cy="${cy}" r="${ring}" fill="none" stroke="${theme.border}" stroke-width="2" stroke-dasharray="4 8"/>`);
   parts.push(`<circle class="pop" cx="${cx}" cy="${cy}" r="${ring - 36}" fill="none" stroke="${theme.border}" stroke-width="1" stroke-dasharray="2 6"/>`);
   parts.push(`<g class="pop"><circle cx="${cx}" cy="${cy}" r="64" fill="${theme.squares[1]}" stroke="${theme.accent}" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="52" fill="none" stroke="${theme.accent}" stroke-width="1" opacity="0.5"/><text x="${cx}" y="${cy + 13}" font-size="42" font-weight="700" fill="${theme.text}" text-anchor="middle" letter-spacing="2">AI</text></g>`);
@@ -655,7 +654,7 @@ function aiOrbitCard(theme) {
   return {
     width: 1280,
     height: 430,
-    title: 'AI toolbox',
+    title: 'AI tool',
     body: parts.join(''),
     extraCss: '.orbit{transform-origin:640px 215px;animation:orbitSpin 36s linear infinite}.sat{transform-box:fill-box;transform-origin:center;animation:orbitSpin 36s linear infinite reverse}@keyframes orbitSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}'
   };
@@ -876,7 +875,7 @@ ${picture('about', 100, 'About me as a git log')}
 
 ${picture('stack', 100, 'Tech stack')}
 
-${picture('ai-orbit', 100, 'AI toolbox')}
+${picture('ai-orbit', 100, 'AI tool')}
 
 <p align="center">${picture('stats', 49, 'GitHub stats')} ${picture('languages', 49, 'Languages')}</p>
 
