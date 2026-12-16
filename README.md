@@ -6,7 +6,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/stack.svg"><img src="./profile/cards/light/stack.svg" width="100%" alt="Tech stack"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/ai-orbit.svg"><img src="./profile/cards/light/ai-orbit.svg" width="100%" alt="AI toolbox"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/ai-orbit.svg"><img src="./profile/cards/light/ai-orbit.svg" width="100%" alt="AI tool"></picture>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/stats.svg"><img src="./profile/cards/light/stats.svg" width="49%" alt="GitHub stats"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/languages.svg"><img src="./profile/cards/light/languages.svg" width="49%" alt="Languages"></picture></p>
 
