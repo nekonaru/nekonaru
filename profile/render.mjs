@@ -412,10 +412,10 @@ function stackCard(theme) {
   const tools = config.stack.slice(0, 22);
   const cols = 11;
   const tile = 100;
-  const tileH = 132;
+  const tileH = 108;
   const gap = 12;
   const x0 = (1280 - (cols * tile + (cols - 1) * gap)) / 2;
-  const y0 = 88;
+  const y0 = 76;
   const parts = [heading(theme, 'STACK')];
   tools.forEach((tool, i) => {
     const col = i % cols;
@@ -423,9 +423,9 @@ function stackCard(theme) {
     const x = x0 + col * (tile + gap);
     const y = y0 + row * (tileH + gap);
     const delay = 0.08 + i * 0.05;
-    parts.push(`<g class="tile" style="animation-delay:${delay}s"><rect x="${x}" y="${y}" width="${tile}" height="${tileH}" rx="18" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="2"/>${iconFragment(tool, x + tile / 2 - 22, y + 24, 44, theme)}<text x="${x + tile / 2}" y="${y + 106}" font-size="13" fill="${theme.text}" text-anchor="middle">${esc(tool)}</text></g>`);
+    parts.push(`<g class="tile" style="animation-delay:${delay}s"><rect x="${x}" y="${y}" width="${tile}" height="${tileH}" rx="18" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="2"/>${iconFragment(tool, x + tile / 2 - 22, y + 16, 44, theme)}<text x="${x + tile / 2}" y="${y + 90}" font-size="13" fill="${theme.text}" text-anchor="middle">${esc(tool)}</text></g>`);
   });
-  return { width: 1280, height: 392, title: 'Stack', body: parts.join('') };
+  return { width: 1280, height: 318, title: 'Stack', body: parts.join('') };
 }
 
 function tower(theme, x, baseline, value, label, metricIndex, maxValue) {

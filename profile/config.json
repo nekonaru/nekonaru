@@ -29,10 +29,10 @@
     "C",
     "Java",
     "Swift",
-    "Bash",
-    "PowerShell",
     "Godot",
-    "Unity"
+    "Unity",
+    "Bash",
+    "PowerShell"
   ],
   "projects": [
     {
