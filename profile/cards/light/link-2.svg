@@ -2,7 +2,7 @@
 *{font-family:'ProfileMono',monospace}
 .pop{transform-box:fill-box;transform-origin:center;animation:pop var(--dur,12s) cubic-bezier(.22,1,.36,1) infinite both}
 .rand{animation:randFade var(--dur,12s) ease-in-out infinite both}
-.spin{transform-box:fill-box;transform-origin:center;animation:spin 16s linear infinite}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 36s linear infinite}
 .fade{animation:fadeUp var(--dur,12s) cubic-bezier(.22,1,.36,1) infinite both}
 .drop{animation:dropIn var(--dur,12s) cubic-bezier(.22,1,.36,1) infinite both}
 .draw{transform-box:fill-box;transform-origin:top center;animation:drawY var(--dur,12s) ease-in-out infinite both}
