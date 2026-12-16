@@ -18,5 +18,6 @@
 @keyframes pulseOpacity{0%,100%{opacity:.45}50%{opacity:1}}
 @keyframes tileIn{0%{opacity:0;transform:rotateX(68deg) scale(.86)}12%{opacity:1;transform:rotateX(-6deg) scale(1.03)}17%,86%{opacity:1;transform:rotateX(0deg) scale(1)}97%,100%{opacity:0;transform:rotateX(68deg) scale(.86)}}
 @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.q{opacity:0}.q0{opacity:1}}
 </style><rect width="630" height="210" rx="18" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="2"/><text x="36" y="58" font-size="25" font-weight="700" fill="#1E0B0C">talos</text><circle cx="44" cy="88" r="7" fill="#00B4AB"/><text x="60" y="94" font-size="14" fill="#7A5E5A">Dart</text><text x="36" y="132" font-size="15" fill="#1E0B0C">Download videos and audio from the web with</text><text x="36" y="156" font-size="15" fill="#1E0B0C">playlists, subtitles and embedded metadata.</text><rect x="36" y="164" width="84" height="26" rx="13" fill="#F1E2DD" stroke="#EAD3CC"/><text x="78" y="181" font-size="12" fill="#7A5E5A" text-anchor="middle">Flutter</text><rect x="130" y="164" width="76" height="26" rx="13" fill="#F1E2DD" stroke="#EAD3CC"/><text x="168" y="181" font-size="12" fill="#7A5E5A" text-anchor="middle">yt-dlp</text><rect x="216" y="164" width="84" height="26" rx="13" fill="#F1E2DD" stroke="#EAD3CC"/><text x="258" y="181" font-size="12" fill="#7A5E5A" text-anchor="middle">offline</text></svg>
