@@ -53,6 +53,34 @@ query ($login: String!) {
   }
 }`;
 
+async function fetchActivityHours(username, token) {
+  const headers = { 'User-Agent': 'nekonaru-profile-cards', Accept: 'application/vnd.github+json' };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const cutoff = Date.now() - 90 * 24 * 60 * 60 * 1000;
+  const hours = Array(24).fill(0);
+  let events = 0;
+  try {
+    for (let page = 1; page <= 3; page++) {
+      const res = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}/events/public?per_page=100&page=${page}`, { headers });
+      if (!res.ok) break;
+      const list = await res.json();
+      if (!Array.isArray(list) || list.length === 0) break;
+      let inWindow = 0;
+      for (const event of list) {
+        const at = Date.parse(event.created_at);
+        if (!at || at < cutoff) continue;
+        inWindow += 1;
+        hours[(new Date(at).getUTCHours() + 7) % 24] += 1;
+      }
+      events += inWindow;
+      if (inWindow === 0) break;
+    }
+  } catch {
+    return { windowDays: 90, events: 0, hours };
+  }
+  return { windowDays: 90, events, hours };
+}
+
 async function fetchProfileViews(username) {
   try {
     const url = `https://komarev.com/ghpvc/?username=${encodeURIComponent(username)}&style=flat-square&color=82aaff&label=Profile+Views`;
@@ -124,6 +152,7 @@ const data = {
   },
   languages: [...languageMap.values()].sort((a, b) => b.size - a.size),
   profileViews: await fetchProfileViews(config.username),
+  activity: await fetchActivityHours(config.username, token),
   calendar: {
     totalContributions: user.contributionsCollection?.contributionCalendar?.totalContributions || 0,
     days: calendar

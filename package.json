@@ -6,7 +6,8 @@
   "scripts": {
     "fetch": "node profile/fetch.mjs",
     "render": "node profile/render.mjs",
-    "build": "node profile/fetch.mjs && node profile/render.mjs"
+    "build": "node profile/fetch.mjs && node profile/render.mjs",
+    "test": "python scripts/check_cards.py"
   },
   "dependencies": {
     "sharp": "0.35.6",

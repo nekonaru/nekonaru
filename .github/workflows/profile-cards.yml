@@ -10,6 +10,7 @@ on:
       - "profile/**"
       - "!profile/cards/**"
       - "!profile/data/**"
+      - "scripts/check_cards.py"
       - ".github/workflows/profile-cards.yml"
 
 permissions:
@@ -37,6 +38,11 @@ jobs:
         run: npm run fetch
       - name: Render profile cards
         run: npm run render
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check cards
+        run: npm test
       - name: Commit generated cards
         run: |
           git config user.name "github-actions[bot]"

@@ -269,6 +269,11 @@ function sampleData() {
     calendar: {
       totalContributions: days.reduce((sum, day) => sum + day.contributionCount, 0),
       days
+    },
+    activity: {
+      windowDays: 90,
+      events: 168,
+      hours: Array.from({ length: 24 }, (_, hour) => 2 + Math.round(seeded(hour, 21) * 14))
     }
   };
 }
@@ -824,6 +829,81 @@ function streakCard(theme, data) {
   return { width: 1280, height: 396, title: 'Streak', body: parts.join('') };
 }
 
+const WEEKDAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+function rhythmCard(theme, data) {
+  const days = data.calendar.days;
+  const months = [];
+  for (const day of days) {
+    const key = day.date.slice(0, 7);
+    let month = months.find((entry) => entry.key === key);
+    if (!month) {
+      month = {
+        key,
+        label: new Date(`${key}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }),
+        weekdays: Array(7).fill(0),
+        count: 0
+      };
+      months.push(month);
+    }
+    const weekday = (new Date(`${day.date}T00:00:00Z`).getUTCDay() + 6) % 7;
+    month.weekdays[weekday] += day.contributionCount;
+    month.count += day.contributionCount;
+  }
+  const parts = [heading(theme, 'RHYTHM', 44, 54, data.sample)];
+  const cell = 26;
+  const step = 34;
+  const x0 = 104;
+  const y0 = 118;
+  const maxCell = Math.max(1, ...months.flatMap((month) => month.weekdays));
+  const levelFor = (value) => value === 0 ? 0 : Math.min(4, Math.max(1, Math.ceil((Math.log10(value + 1) / Math.log10(maxCell + 1)) * 4)));
+  months.forEach((month, mi) => {
+    parts.push(`<text x="${x0 + mi * step + cell / 2}" y="102" font-size="10" fill="${theme.secondary}" text-anchor="middle">${month.label}</text>`);
+  });
+  WEEKDAY_LABELS.forEach((label, wi) => {
+    parts.push(`<text x="${x0 - 12}" y="${y0 + wi * step + 18}" font-size="12" fill="${theme.secondary}" text-anchor="end">${label}</text>`);
+    months.forEach((month, mi) => {
+      const value = month.weekdays[wi];
+      const level = levelFor(value);
+      parts.push(square(x0 + mi * step, y0 + wi * step, cell, theme.squares[level], 0, 'pop', 1, level === 0 ? theme.border : 'none'));
+    });
+  });
+  const busiestDay = WEEKDAY_LABELS[WEEKDAY_LABELS.map((_, wi) => months.reduce((sum, month) => sum + month.weekdays[wi], 0)).indexOf(Math.max(...WEEKDAY_LABELS.map((_, wi) => months.reduce((sum, month) => sum + month.weekdays[wi], 0))))];
+  const topMonth = months.reduce((best, month) => month.count > best.count ? month : best, months[0] || { label: '-', count: 0 });
+  parts.push(`<text x="44" y="378" font-size="12" fill="${theme.secondary}">Busiest ${esc(busiestDay)} // Top month ${esc(topMonth.label)}</text>`);
+
+  parts.push(`<line x1="600" y1="92" x2="600" y2="356" stroke="${theme.border}" stroke-width="2"/>`);
+  const activity = data.activity || { windowDays: 90, events: 0, hours: Array(24).fill(0) };
+  const hours = activity.hours.length === 24 ? activity.hours : Array(24).fill(0);
+  const maxHour = Math.max(1, ...hours);
+  const peak = hours.indexOf(Math.max(...hours));
+  const base = 320;
+  const maxBar = 160;
+  const slot = 25;
+  parts.push(`<text x="632" y="96" font-size="11" fill="${theme.secondary}">RECENT ACTIVITY // ${activity.windowDays} DAYS // WIB</text>`);
+  hours.forEach((count, hour) => {
+    const h = count === 0 ? 2 : Math.max(4, Math.round((count / maxHour) * maxBar));
+    const x = 632 + hour * slot + 5;
+    const fill = hour === peak && count > 0 ? theme.accent : theme.squares[count === 0 ? 0 : 3];
+    parts.push(`<rect class="grow" x="${x}" y="${base - h}" width="15" height="${h}" rx="4" fill="${fill}"/>`);
+  });
+  if (hours[peak] > 0) {
+    const h = Math.max(4, Math.round((hours[peak] / maxHour) * maxBar));
+    parts.push(`<text x="${632 + peak * slot + 12}" y="${base - h - 8}" font-size="12" font-weight="700" fill="${theme.accent}" text-anchor="middle">${hours[peak]}</text>`);
+  }
+  for (const hour of [0, 6, 12, 18, 23]) {
+    parts.push(`<text x="${632 + hour * slot + 12}" y="342" font-size="10" fill="${theme.secondary}" text-anchor="middle">${String(hour).padStart(2, '0')}</text>`);
+  }
+  parts.push(`<text x="1232" y="378" font-size="12" fill="${theme.secondary}" text-anchor="end">Peak ${String(peak).padStart(2, '0')}:00 // ${activity.events} events</text>`);
+  return {
+    width: 1280,
+    height: 400,
+    title: 'Rhythm',
+    body: parts.join(''),
+    extraCss: '.grow{transform-box:fill-box;transform-origin:bottom center;animation:growY var(--dur,12s) cubic-bezier(.22,1,.36,1) infinite both}@keyframes growY{0%{transform:scaleY(0)}18%,88%{transform:scaleY(1)}97%,100%{transform:scaleY(0)}}'
+  };
+}
+
 const PROJECT_DESC_LINES = Math.min(3, Math.max(1, ...config.projects.slice(0, 4).map((project) => wrap(project.description, 60).length)));
 
 function projectCard(theme, project) {
@@ -904,6 +984,8 @@ ${picture('ai-orbit', 100, 'AI tool')}
 
 ${picture('streak', 100, 'Contribution streak')}
 
+${picture('rhythm', 100, 'Contribution rhythm: weekdays by month and hours of the day')}
+
 ${picture('projects-heading', 100, 'Projects')}
 
 <p align="center">${projectPictures[0]} ${projectPictures[1]}</p>
@@ -918,7 +1000,7 @@ ${picture('footer', 100, 'Everything up-to-date')}
 
 function previewHtml() {
   const names = [
-    'header', 'meta', 'about', 'stack', 'ai-orbit', 'stats', 'languages', 'streak', 'projects-heading',
+    'header', 'meta', 'about', 'stack', 'ai-orbit', 'stats', 'languages', 'streak', 'rhythm', 'projects-heading',
     ...config.projects.slice(0, 4).map((project) => `project-${project.name}`),
     ...config.links.map((_, i) => `link-${i}`),
     'footer'
@@ -954,6 +1036,7 @@ async function main() {
       ['stats', statsCard(theme, data)],
       ['languages', languagesCard(theme, data)],
       ['streak', streakCard(theme, data)],
+      ['rhythm', rhythmCard(theme, data)],
       ['projects-heading', projectsHeading(theme)],
       ...config.projects.slice(0, 4).map((project) => [`project-${project.name}`, projectCard(theme, project)]),
       ...config.links.map((link, i) => [`link-${i}`, linkCard(theme, link)]),
