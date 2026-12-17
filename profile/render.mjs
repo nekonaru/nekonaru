@@ -703,7 +703,7 @@ function statsCard(theme, data) {
       parts.push(square(404 + j * 15, y - 8, 12, on ? prefixColor : theme.squares[0], 0, 'pop', 1, on ? 'none' : theme.border));
     }
   });
-  parts.push(`<text x="32" y="340" font-size="12" fill="${theme.secondary}">$ git shortlog -sn --no-merges</text>`);
+  parts.push(`<text x="32" y="340" font-size="12" fill="${theme.secondary}"><tspan fill="${theme.accent}">$</tspan> git shortlog -sn --no-merges</text>`);
   return { width: 630, height: 360, title: 'GitHub stats', body: parts.join('') };
 }
 
@@ -720,6 +720,7 @@ function languagesCard(theme, data) {
     percentages[largest] = Math.round((percentages[largest] + residual) * 10) / 10;
   }
   const parts = [heading(theme, 'LANGUAGES', 32, 54, data.sample)];
+  if (!data.sample) parts.push(`<text x="598" y="54" font-size="12" fill="${theme.secondary}" text-anchor="end">${sorted.length} tracked</text>`);
   const meterX = 170;
   const meterSize = 10;
   const meterGap = 3;
@@ -729,7 +730,8 @@ function languagesCard(theme, data) {
     const pctText = pct.toFixed(1).replace(/\.0$/, '');
     const color = ensureContrast(lang.color || LANGUAGE_COLORS[lang.name] || theme.accent, theme.bg, 3);
     const filled = Math.max(pct > 0 ? 1 : 0, Math.round((pct / 100) * 25));
-    parts.push(`<text x="32" y="${y}" font-size="14" fill="${theme.text}">${esc(lang.name)}</text>`);
+    parts.push(`<circle cx="36" cy="${y - 5}" r="5" fill="${color}"/>`);
+    parts.push(`<text x="48" y="${y}" font-size="14" font-weight="${ri === 0 ? 700 : 400}" fill="${theme.text}">${esc(lang.name)}</text>`);
     for (let i = 0; i < 25; i++) {
       const on = i < filled;
       parts.push(square(meterX + i * (meterSize + meterGap), y - 11, meterSize, on ? color : theme.squares[0], 0, 'pop', 1, on ? 'none' : theme.border));
@@ -865,18 +867,20 @@ function linkCard(theme, link) {
     const color = ensureContrast(raw, theme.squares[0], 3);
     parts.push(`<g transform="translate(36, 36) scale(1.58)" fill="${color}"><path d="${icon.path}"/></g>`);
   }
-  parts.push(`<text x="96" y="68" font-size="21" font-weight="700" fill="${theme.text}">${esc(link.label)}</text>`);
-  parts.push(`<text x="252" y="68" font-size="20" fill="${theme.secondary}">-&gt;</text>`);
+  parts.push(`<text x="96" y="60" font-size="21" font-weight="700" fill="${theme.text}">${esc(link.label)}</text>`);
+  parts.push(`<text x="96" y="84" font-size="11" fill="${theme.secondary}">${esc(link.handle || link.href)}</text>`);
+  parts.push(`<text x="252" y="68" font-size="20" fill="${theme.accent}">-&gt;</text>`);
   return { width: 300, height: 110, title: `${link.label} link`, body: parts.join('') };
 }
 
 function footerCard(theme) {
   const parts = [];
-  parts.push(`<text x="48" y="62" font-size="21" fill="${theme.text}">$ git push origin main</text>`);
-  for (let i = 0; i < 24; i++) {
-    parts.push(square(48 + i * 38, 82, 26, theme.squares[Math.min(4, 1 + Math.floor(i / 6))], 0));
+  parts.push(`<text x="48" y="62" font-size="21" fill="${theme.text}"><tspan fill="${theme.accent}">$</tspan> git push origin main</text>`);
+  parts.push(`<rect x="318" y="43" width="12" height="22" rx="2" fill="${theme.accent}"/>`);
+  parts.push(`<text class="fade" x="1232" y="62" font-size="16" fill="${theme.accent}" text-anchor="end"><tspan fill="${theme.secondary}">${hash('footer')}</tspan> Everything up-to-date</text>`);
+  for (let i = 0; i < 31; i++) {
+    parts.push(square(48 + i * 38, 90, 26, theme.squares[Math.min(4, 1 + Math.floor(i / 6))], 0));
   }
-  parts.push(`<text class="fade" x="980" y="104" font-size="18" fill="${theme.accent}">Everything up-to-date</text>`);
   return { width: 1280, height: 150, title: 'Footer', body: parts.join('') };
 }
 

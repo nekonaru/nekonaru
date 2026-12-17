@@ -67,10 +67,10 @@
     }
   ],
   "links": [
-    { "label": "Email", "href": "mailto:nicolasdwidharma@gmail.com", "icon": "Gmail" },
-    { "label": "Instagram", "href": "https://instagram.com/nekonaruuu", "icon": "Instagram" },
-    { "label": "TikTok", "href": "https://www.tiktok.com/@nekonaruuu", "icon": "TikTok" },
-    { "label": "GitHub", "href": "https://github.com/nekonaru", "icon": "GitHub" },
-    { "label": "Support", "href": "https://sociabuzz.com/nekonaru/donate", "icon": "Buymeacoffee" }
+    { "label": "Email", "href": "mailto:nicolasdwidharma@gmail.com", "icon": "Gmail", "handle": "nicolasdwidharma@gmail.com" },
+    { "label": "Instagram", "href": "https://instagram.com/nekonaruuu", "icon": "Instagram", "handle": "@nekonaruuu" },
+    { "label": "TikTok", "href": "https://www.tiktok.com/@nekonaruuu", "icon": "TikTok", "handle": "@nekonaruuu" },
+    { "label": "GitHub", "href": "https://github.com/nekonaru", "icon": "GitHub", "handle": "@nekonaru" },
+    { "label": "Support", "href": "https://sociabuzz.com/nekonaru/donate", "icon": "Buymeacoffee", "handle": "sociabuzz.com/nekonaru" }
   ]
 }
