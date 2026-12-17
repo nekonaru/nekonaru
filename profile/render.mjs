@@ -873,17 +873,28 @@ function linkCard(theme, link) {
   return { width: 300, height: 110, title: `${link.label} link`, body: parts.join('') };
 }
 
-function footerCard(theme) {
+function footerCard(theme, data) {
   const parts = [];
   parts.push(`<text x="48" y="50" font-size="21" fill="${theme.text}"><tspan fill="${theme.accent}">$</tspan> git push origin main</text>`);
-  parts.push(`<rect x="318" y="31" width="12" height="22" rx="2" fill="${theme.accent}"/>`);
+  parts.push(`<rect class="blink" x="318" y="31" width="12" height="22" rx="2" fill="${theme.accent}"/>`);
   parts.push(`<text class="fade" x="48" y="80" font-size="14" fill="${theme.accent}"><tspan fill="${theme.secondary}">${hash('footer')}</tspan> Everything up-to-date <tspan fill="${theme.secondary}">(HEAD -&gt; main)</tspan></text>`);
+  const stamp = data.sample || !data.fetchedAt
+    ? 'sample data'
+    : `rendered ${new Date(data.fetchedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}`;
+  parts.push(`<text x="1232" y="80" font-size="12" fill="${theme.secondary}" text-anchor="end">${esc(stamp)}</text>`);
   for (let i = 0; i < 31; i++) {
     const wave = (Math.sin(i * 0.55) + 1) / 2;
     const level = Math.min(4, Math.max(1, Math.round(1 + wave * 2.6 + seeded(i, 7) * 0.9)));
     parts.push(square(48 + i * 38, 104, 26, theme.squares[level], 0));
+    if (i < 30) parts.push(square(48 + i * 38 + 27, 112, 10, theme.squares[Math.max(0, level - 2)], 0));
   }
-  return { width: 1280, height: 150, title: 'Footer', body: parts.join('') };
+  return {
+    width: 1280,
+    height: 150,
+    title: 'Footer',
+    body: parts.join(''),
+    extraCss: '.blink{animation:blink 1s steps(1) infinite}@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}'
+  };
 }
 
 function picture(name, width, alt) {
@@ -962,7 +973,7 @@ async function main() {
       ['projects-heading', projectsHeading(theme)],
       ...config.projects.slice(0, 4).map((project) => [`project-${project.name}`, projectCard(theme, project)]),
       ...config.links.map((link, i) => [`link-${i}`, linkCard(theme, link)]),
-      ['footer', footerCard(theme)]
+      ['footer', footerCard(theme, data)]
     ];
     for (const [name, card] of cards) {
       const svg = await makeCard(theme, card.width, card.height, card.title, card.body, '', 12, card.extraCss || '');
