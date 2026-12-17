@@ -875,11 +875,13 @@ function linkCard(theme, link) {
 
 function footerCard(theme) {
   const parts = [];
-  parts.push(`<text x="48" y="62" font-size="21" fill="${theme.text}"><tspan fill="${theme.accent}">$</tspan> git push origin main</text>`);
-  parts.push(`<rect x="318" y="43" width="12" height="22" rx="2" fill="${theme.accent}"/>`);
-  parts.push(`<text class="fade" x="1232" y="62" font-size="16" fill="${theme.accent}" text-anchor="end"><tspan fill="${theme.secondary}">${hash('footer')}</tspan> Everything up-to-date</text>`);
+  parts.push(`<text x="48" y="50" font-size="21" fill="${theme.text}"><tspan fill="${theme.accent}">$</tspan> git push origin main</text>`);
+  parts.push(`<rect x="318" y="31" width="12" height="22" rx="2" fill="${theme.accent}"/>`);
+  parts.push(`<text class="fade" x="48" y="80" font-size="14" fill="${theme.accent}"><tspan fill="${theme.secondary}">${hash('footer')}</tspan> Everything up-to-date <tspan fill="${theme.secondary}">(HEAD -&gt; main)</tspan></text>`);
   for (let i = 0; i < 31; i++) {
-    parts.push(square(48 + i * 38, 90, 26, theme.squares[Math.min(4, 1 + Math.floor(i / 6))], 0));
+    const wave = (Math.sin(i * 0.55) + 1) / 2;
+    const level = Math.min(4, Math.max(1, Math.round(1 + wave * 2.6 + seeded(i, 7) * 0.9)));
+    parts.push(square(48 + i * 38, 104, 26, theme.squares[level], 0));
   }
   return { width: 1280, height: 150, title: 'Footer', body: parts.join('') };
 }
