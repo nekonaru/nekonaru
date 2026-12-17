@@ -878,9 +878,10 @@ function footerCard(theme, data) {
   parts.push(`<text x="48" y="50" font-size="21" fill="${theme.text}"><tspan fill="${theme.accent}">$</tspan> git push origin main</text>`);
   parts.push(`<rect class="blink" x="318" y="31" width="12" height="22" rx="2" fill="${theme.accent}"/>`);
   parts.push(`<text class="fade" x="48" y="80" font-size="14" fill="${theme.accent}"><tspan fill="${theme.secondary}">${hash('footer')}</tspan> Everything up-to-date <tspan fill="${theme.secondary}">(HEAD -&gt; main)</tspan></text>`);
-  const stamp = data.sample || !data.fetchedAt
+  const at = data.fetchedAt ? new Date(data.fetchedAt) : null;
+  const stamp = data.sample || !at
     ? 'sample data'
-    : `rendered ${new Date(data.fetchedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}`;
+    : `rendered ${at.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'Asia/Jakarta' })} ${at.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Jakarta' })} WIB`;
   parts.push(`<text x="1232" y="80" font-size="12" fill="${theme.secondary}" text-anchor="end">${esc(stamp)}</text>`);
   for (let i = 0; i < 31; i++) {
     const wave = (Math.sin(i * 0.55) + 1) / 2;
