@@ -676,36 +676,34 @@ function aiOrbitCard(theme) {
   };
 }
 
-function tower(theme, x, baseline, value, label, metricIndex, maxValue) {
-  const height = 26 + (Math.log10(value + 1) / Math.log10(maxValue + 1)) * 140;
-  const blockH = 18;
-  const gap = 5;
-  const count = value === 0 ? 0 : Math.max(1, Math.round(height / (blockH + gap)));
-  const parts = [];
-  parts.push(`<text x="${x}" y="${baseline - count * (blockH + gap) - 22}" font-size="22" font-weight="700" fill="${theme.text}" text-anchor="middle">${value.toLocaleString('en-US')}</text>`);
-  for (let i = 0; i < count; i++) {
-    const level = Math.min(4, 1 + i);
-    parts.push(square(x - 22, baseline - (i + 1) * blockH - i * gap, 44, theme.squares[level], 0, 'pop'));
-  }
-  parts.push(`<text x="${x}" y="${baseline + 34}" font-size="12" letter-spacing="0.5" fill="${theme.secondary}" text-anchor="middle">${esc(label)}</text>`);
-  return parts.join('');
-}
-
 function statsCard(theme, data) {
   const stats = data.stats;
   const metrics = [
-    ['Commits', stats.commits],
-    ['PRs', stats.pullRequests],
-    ['Issues', stats.issues],
-    ['Stars', stats.stars],
-    ['Repos', stats.repos]
+    ['commits', stats.commits, theme.accent],
+    ['prs', stats.pullRequests, '#6CB6FF'],
+    ['issues', stats.issues, '#B58CFF'],
+    ['stars', stats.stars, '#5FD38D'],
+    ['repos', stats.repos, '#F2B84B']
   ];
   const maxValue = Math.max(...metrics.map(([, value]) => value), 1);
-  const parts = [heading(theme, 'STATS', 44, 54, data.sample, 586)];
-  metrics.forEach(([label, value], i) => {
-    parts.push(tower(theme, 92 + i * 110, 300, value, label, i, maxValue));
+  const parts = [heading(theme, 'STATS', 32, 54, data.sample, 586)];
+  const xLine = 44;
+  const y0 = 100;
+  const step = 48;
+  parts.push(`<path class="draw" d="M${xLine} ${y0 - 12} V${y0 + step * (metrics.length - 1) + 12}" stroke="${theme.accent}" stroke-width="3" fill="none"/>`);
+  metrics.forEach(([label, value, color], i) => {
+    const y = y0 + i * step;
+    const prefixColor = ensureContrast(color, theme.bg, 4.5);
+    parts.push(`<circle class="fade" cx="${xLine}" cy="${y}" r="7" fill="${theme.bg}" stroke="${theme.accent}" stroke-width="3"/>`);
+    parts.push(`<text class="fade" x="${xLine + 32}" y="${y + 5}" font-size="17" fill="${theme.accent}">${hash(label)}</text>`);
+    parts.push(`<text class="fade" x="${xLine + 132}" y="${y + 5}" font-size="17" fill="${theme.text}"><tspan fill="${prefixColor}">${esc(label)}:</tspan> ${value.toLocaleString('en-US')}</text>`);
+    const filled = Math.max(value > 0 ? 1 : 0, Math.round((value / maxValue) * 10));
+    for (let j = 0; j < 10; j++) {
+      const on = j < filled;
+      parts.push(square(404 + j * 15, y - 8, 12, on ? prefixColor : theme.squares[0], 0, 'pop', 1, on ? 'none' : theme.border));
+    }
   });
-  parts.push(`<line x1="44" y1="300" x2="586" y2="300" stroke="${theme.border}" stroke-width="2" stroke-linecap="round"/>`);
+  parts.push(`<text x="32" y="340" font-size="12" fill="${theme.secondary}">$ git shortlog -sn --no-merges</text>`);
   return { width: 630, height: 360, title: 'GitHub stats', body: parts.join('') };
 }
 
@@ -808,16 +806,18 @@ function streakCard(theme, data) {
   const sx = 892;
   parts.push(`<line x1="862" y1="92" x2="862" y2="376" stroke="${theme.border}" stroke-width="2"/>`);
   const rows = [
-    ['Total contributions', data.calendar.totalContributions.toLocaleString('en-US'), `${fmtDate(days[0]?.date || '')} - Present`],
-    ['Current streak', `${computed.current.length} days`, `${computed.current.start ? fmtDate(computed.current.start) : '-'} - ${computed.current.end ? fmtDate(computed.current.end) : '-'}`],
-    ['Longest streak', `${computed.longest.length} days`, `${computed.longest.start ? fmtDate(computed.longest.start) : '-'} - ${computed.longest.end ? fmtDate(computed.longest.end) : '-'}`]
+    ['total', data.calendar.totalContributions.toLocaleString('en-US'), `${fmtDate(days[0]?.date || '')} - Present`, theme.squares[3]],
+    ['current', `${computed.current.length} days`, `${computed.current.start ? fmtDate(computed.current.start) : '-'} - ${computed.current.end ? fmtDate(computed.current.end) : '-'}`, theme.accent],
+    ['longest', `${computed.longest.length} days`, `${computed.longest.start ? fmtDate(computed.longest.start) : '-'} - ${computed.longest.end ? fmtDate(computed.longest.end) : '-'}`, '#6CB6FF']
   ];
   let y = 106;
-  for (const [label, value, range] of rows) {
-    if (y > 110) parts.push(`<line x1="892" y1="${y - 30}" x2="1232" y2="${y - 30}" stroke="${theme.border}" stroke-width="1" opacity="0.6"/>`);
-    parts.push(`<text x="${sx}" y="${y}" font-size="13" fill="${theme.secondary}">${esc(label)}</text>`);
-    parts.push(`<text x="${sx}" y="${y + 34}" font-size="30" font-weight="700" fill="${theme.text}">${esc(value)}</text>`);
-    parts.push(`<text x="${sx}" y="${y + 62}" font-size="12" fill="${theme.secondary}">${esc(range)}</text>`);
+  for (const [label, value, range, color] of rows) {
+    const prefixColor = ensureContrast(color, theme.bg, 4.5);
+    parts.push(`<circle class="fade" cx="862" cy="${y}" r="7" fill="${theme.bg}" stroke="${theme.accent}" stroke-width="3"/>`);
+    parts.push(`<text class="fade" x="${sx}" y="${y}" font-size="14" fill="${theme.accent}">${hash(label)}</text>`);
+    parts.push(`<text class="fade" x="${sx + 84}" y="${y}" font-size="14" fill="${prefixColor}">${esc(label)}:</text>`);
+    parts.push(`<text class="fade" x="1232" y="${y}" font-size="12" fill="${theme.secondary}" text-anchor="end">${esc(range)}</text>`);
+    parts.push(`<text x="${sx}" y="${y + 36}" font-size="30" font-weight="700" fill="${theme.text}">${esc(value)}</text>`);
     y += 100;
   }
   return { width: 1280, height: 396, title: 'Streak', body: parts.join('') };
