@@ -52,7 +52,8 @@ const THEMES = {
     text: '#1E0B0C',
     secondary: '#7A5E5A',
     accent: '#E1141A',
-    squares: ['#F1E2DD', '#F7C6BF', '#F08A80', '#E1141A', '#9A0B10']
+    squares: ['#F1E2DD', '#F7C6BF', '#F08A80', '#E1141A', '#9A0B10'],
+    streakSquares: ['#FFDCE2', '#FFC1C7', '#FF878D', '#E56369', '#9F4347']
   },
   dark: {
     name: 'dark',
@@ -61,7 +62,8 @@ const THEMES = {
     text: '#FBF3EC',
     secondary: '#A98F8B',
     accent: '#FF5A5E',
-    squares: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E']
+    squares: ['#24100F', '#5A0D12', '#9A1218', '#E1141A', '#FF5A5E'],
+    streakSquares: ['#321011', '#65272A', '#9B4145', '#EA666C', '#FF989E']
   }
 };
 
@@ -748,6 +750,7 @@ function streakCard(theme, data) {
   const quantile = (p) => active.length ? active[Math.min(active.length - 1, Math.round((active.length - 1) * p))] : 0;
   const thresholds = [quantile(0.25), quantile(0.5), quantile(0.75)];
   const levelFor = (count) => count === 0 ? 0 : Math.min(4, 1 + thresholds.filter((threshold) => count > threshold).length);
+  const palette = theme.streakSquares || theme.squares;
   const parts = [heading(theme, 'STREAK', 44, 54, data.sample)];
   const cell = 12;
   const gap = 3;
@@ -787,7 +790,7 @@ function streakCard(theme, data) {
     week.forEach((day, di) => {
       const inStreak = computed.inLongest(day.date);
       const level = levelFor(day.contributionCount);
-      const fill = inStreak ? theme.squares[4] : theme.squares[level];
+      const fill = inStreak ? palette[4] : palette[level];
       parts.push(square(x0 + wi * (cell + gap), y0 + di * rowStep, cell, fill, 0, 'pop'));
     });
   });
@@ -800,11 +803,11 @@ function streakCard(theme, data) {
     const h = month.count === 0 ? 2 : Math.max(2, Math.round((month.count / maxCount) * maxBar));
     const isCurrent = month.key === currentMonth;
     const bx = x0 + month.firstWeek * (cell + gap);
-    parts.push(`<rect class="pop" x="${bx}" y="${baseline - h}" width="${w}" height="${h}" rx="4" fill="${isCurrent ? theme.accent : theme.squares[3]}"/>`);
+    parts.push(`<rect class="pop" x="${bx}" y="${baseline - h}" width="${w}" height="${h}" rx="4" fill="${isCurrent ? theme.accent : palette[3]}"/>`);
     if (w >= 24) parts.push(`<text x="${bx + w / 2}" y="${baseline - h - 6}" font-size="11" fill="${theme.secondary}" text-anchor="middle">${month.count}</text>`);
   });
   parts.push(`<text x="709" y="368" font-size="12" fill="${theme.secondary}" text-anchor="end">Less</text>`);
-  for (let i = 0; i < 5; i++) parts.push(square(717 + i * 14, 359, 10, theme.squares[i]));
+  for (let i = 0; i < 5; i++) parts.push(square(717 + i * 14, 359, 10, palette[i]));
   parts.push(`<text x="820" y="368" font-size="12" fill="${theme.secondary}" text-anchor="end">More</text>`);
   const sx = 892;
   parts.push(`<line x1="862" y1="92" x2="862" y2="376" stroke="${theme.border}" stroke-width="2"/>`);
