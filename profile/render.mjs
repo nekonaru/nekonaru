@@ -744,8 +744,10 @@ function languagesCard(theme, data) {
 function streakCard(theme, data) {
   const days = data.calendar.days;
   const computed = streaksFor(days);
-  const max = Math.max(...days.map((day) => day.contributionCount), 1);
-  const levelFor = (count) => count === 0 ? 0 : Math.min(4, Math.max(1, Math.ceil((Math.log10(count + 1) / Math.log10(max + 1)) * 4)));
+  const active = days.map((day) => day.contributionCount).filter((count) => count > 0).sort((a, b) => a - b);
+  const quantile = (p) => active.length ? active[Math.min(active.length - 1, Math.round((active.length - 1) * p))] : 0;
+  const thresholds = [quantile(0.25), quantile(0.5), quantile(0.75)];
+  const levelFor = (count) => count === 0 ? 0 : Math.min(4, 1 + thresholds.filter((threshold) => count > threshold).length);
   const parts = [heading(theme, 'STREAK', 44, 54, data.sample)];
   const cell = 12;
   const gap = 3;
@@ -786,8 +788,7 @@ function streakCard(theme, data) {
       const inStreak = computed.inLongest(day.date);
       const level = levelFor(day.contributionCount);
       const fill = inStreak ? theme.squares[4] : theme.squares[level];
-      const stroke = level === 0 && !inStreak ? theme.border : 'none';
-      parts.push(square(x0 + wi * (cell + gap), y0 + di * rowStep, cell, fill, 0, 'pop', 1, stroke));
+      parts.push(square(x0 + wi * (cell + gap), y0 + di * rowStep, cell, fill, 0, 'pop'));
     });
   });
   const baseline = 336;
