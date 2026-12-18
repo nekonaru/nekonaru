@@ -7,13 +7,19 @@ const root = path.join(here, '..');
 const config = JSON.parse(await fs.readFile(path.join(here, 'config.json'), 'utf8'));
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 
+function jakartaIso(date) {
+  const pad = (value) => String(value).padStart(2, '0');
+  const shifted = new Date(date.getTime() + 7 * 60 * 60 * 1000);
+  return `${shifted.getUTCFullYear()}-${pad(shifted.getUTCMonth() + 1)}-${pad(shifted.getUTCDate())}T${pad(shifted.getUTCHours())}:${pad(shifted.getUTCMinutes())}:${pad(shifted.getUTCSeconds())}+07:00`;
+}
+
 if (!token) {
   console.log('No GITHUB_TOKEN set; skipping GitHub fetch.');
   process.exit(0);
 }
 
 const query = `
-query ($login: String!) {
+query ($login: String!, $to: DateTime!) {
   user(login: $login) {
     login
     name
@@ -34,7 +40,7 @@ query ($login: String!) {
         }
       }
     }
-    contributionsCollection {
+    contributionsCollection(to: $to) {
       totalCommitContributions
       totalPullRequestContributions
       totalIssueContributions
@@ -74,7 +80,7 @@ const response = await fetch('https://api.github.com/graphql', {
     'Content-Type': 'application/json',
     'User-Agent': 'nekonaru-profile-cards'
   },
-  body: JSON.stringify({ query, variables: { login: config.username } })
+  body: JSON.stringify({ query, variables: { login: config.username, to: jakartaIso(new Date()) } })
 });
 
 if (!response.ok) {
