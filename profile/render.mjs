@@ -680,7 +680,7 @@ function statsCard(theme, data) {
   const stats = data.stats;
   const metrics = [
     ['commits', stats.commits, theme.accent],
-    ['prs', stats.pullRequests, '#6CB6FF'],
+    ['PR', stats.pullRequests, '#6CB6FF'],
     ['issues', stats.issues, '#B58CFF'],
     ['stars', stats.stars, '#5FD38D'],
     ['repos', stats.repos, '#F2B84B']
