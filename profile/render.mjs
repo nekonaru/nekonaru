@@ -679,11 +679,11 @@ function aiOrbitCard(theme) {
 function statsCard(theme, data) {
   const stats = data.stats;
   const metrics = [
-    ['commits', stats.commits, theme.accent],
+    ['Commits', stats.commits, theme.accent],
     ['PR', stats.pullRequests, '#6CB6FF'],
-    ['issues', stats.issues, '#B58CFF'],
-    ['stars', stats.stars, '#5FD38D'],
-    ['repos', stats.repos, '#F2B84B']
+    ['Issues', stats.issues, '#B58CFF'],
+    ['Stars', stats.stars, '#5FD38D'],
+    ['Repos', stats.repos, '#F2B84B']
   ];
   const maxValue = Math.max(...metrics.map(([, value]) => value), 1);
   const parts = [heading(theme, 'STATS', 32, 54, data.sample, 586)];
