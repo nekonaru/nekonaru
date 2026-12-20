@@ -525,22 +525,13 @@ function headerCard(theme, avatar) {
 }
 
 function catMascot(theme, x, y) {
-  const body = theme.squares[3];
-  const detail = theme.bg;
+  const color = theme.squares[3];
+  const line = (dy, text) => `<text x="0" y="${dy}" font-size="16" fill="${color}" xml:space="preserve">${esc(text)}</text>`;
   return `<g transform="translate(${x}, ${y})">
-    <path d="M12 17 L8 3 L22 11 Z" fill="${body}"/>
-    <path d="M40 17 L44 3 L30 11 Z" fill="${body}"/>
-    <path d="M18 15 L15 8 L22 12 Z" fill="${theme.squares[1]}"/>
-    <path d="M34 15 L37 8 L30 12 Z" fill="${theme.squares[1]}"/>
-    <ellipse cx="26" cy="54" rx="18" ry="13" fill="${body}"/>
-    <circle cx="26" cy="26" r="16" fill="${body}"/>
-    <path d="M42 58 q13 -3 10 -18" fill="none" stroke="${body}" stroke-width="5" stroke-linecap="round"/>
-    <g class="catEyes"><circle cx="20" cy="25" r="2.2" fill="${detail}"/><circle cx="32" cy="25" r="2.2" fill="${detail}"/></g>
-    <path d="M26 30 l-2.5 2 h5 Z" fill="${detail}"/>
-    <path d="M23 34 q3 3 6 0" fill="none" stroke="${detail}" stroke-width="1.3" stroke-linecap="round"/>
-    <path d="M12 30 h-7 M12 33 h-7 M40 30 h7 M40 33 h7" stroke="${theme.secondary}" stroke-width="1.1" stroke-linecap="round"/>
-    <ellipse cx="18" cy="65" rx="5" ry="2.5" fill="${body}"/>
-    <ellipse cx="34" cy="65" rx="5" ry="2.5" fill="${body}"/>
+    ${line(0, ' /\\_/\\')}
+    <g class="catOpen">${line(19, '( o.o )')}</g>
+    <g class="catClosed">${line(19, '( -.- )')}</g>
+    ${line(38, ' > ^ <')}
   </g>`;
 }
 
@@ -571,7 +562,7 @@ function aboutCard(theme) {
     height: y0 + step * (entries.length - 1) + 40,
     title: 'About',
     body: parts.join(''),
-    extraCss: '.catEyes{transform-box:fill-box;transform-origin:center;animation:catBlink 12s steps(1) infinite}@keyframes catBlink{0%,16%{transform:scaleY(1)}18%,20%{transform:scaleY(0.1)}22%,56%{transform:scaleY(1)}58%,60%{transform:scaleY(0.1)}62%,100%{transform:scaleY(1)}}'
+    extraCss: '.catOpen{animation:catOpen 12s steps(1) infinite}.catClosed{animation:catClosed 12s steps(1) infinite}@keyframes catOpen{0%,16%{opacity:1}18%,20%{opacity:0}22%,56%{opacity:1}58%,60%{opacity:0}62%,100%{opacity:1}}@keyframes catClosed{0%,16%{opacity:0}18%,20%{opacity:1}22%,56%{opacity:0}58%,60%{opacity:1}62%,100%{opacity:0}}'
   };
 }
 
