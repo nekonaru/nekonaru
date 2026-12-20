@@ -524,13 +524,47 @@ function headerCard(theme, avatar) {
   return { width, height, title: `${config.headerName} profile header`, body: parts.join(''), extraCss: quoteCss(orderedQuotes.length) };
 }
 
+const CAT_ROWS = [
+  '..#......#..',
+  '.###....###.',
+  '.##########.',
+  '.##########.',
+  '.#o######o#.',
+  '.##########.',
+  '.####nn####.',
+  '.##########.',
+  '..########..',
+  '...######...'
+];
+
+function catMascot(theme, x, y, cell = 6) {
+  const parts = [];
+  const eyes = [];
+  CAT_ROWS.forEach((row, r) => {
+    [...row].forEach((char, c) => {
+      if (char === '.') return;
+      const fill = char === '#' ? theme.squares[3] : char === 'o' ? theme.bg : theme.squares[1];
+      const tile = square(x + c * cell, y + r * cell, cell, fill, 0, char === 'o' ? '' : 'pop');
+      if (char === 'o') eyes.push(tile);
+      else parts.push(tile);
+    });
+  });
+  parts.push(`<g class="catEyes">${eyes.join('')}</g>`);
+  return parts.join('');
+}
+
 function aboutCard(theme) {
-  const entries = config.about;
+  const nowLabel = new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'Asia/Jakarta' });
+  const entries = [
+    ...(config.now ? [{ prefix: 'now', message: config.now, date: nowLabel }] : []),
+    ...config.about
+  ];
   const parts = [heading(theme, 'ABOUT')];
+  parts.push(catMascot(theme, 1150, 12));
   const xLine = 92;
   const y0 = 92;
   const step = 46;
-  const prefixBase = { learn: '#6CB6FF', explore: '#B58CFF', build: '#5FD38D', ship: theme.accent, start: theme.secondary };
+  const prefixBase = { now: '#F2B84B', learn: '#6CB6FF', explore: '#B58CFF', build: '#5FD38D', ship: theme.accent, start: theme.secondary };
   parts.push(`<path class="draw" d="M${xLine} ${y0 - 12} V${y0 + step * (entries.length - 1) + 10}" stroke="${theme.accent}" stroke-width="3" fill="none"/>`);
   entries.forEach((item, i) => {
     const y = y0 + i * step;
@@ -541,7 +575,13 @@ function aboutCard(theme) {
     parts.push(`<text class="fade" x="222" y="${y + 5}" font-size="17" fill="${theme.text}"><tspan fill="${prefixColor}">${esc(item.prefix)}:</tspan> ${esc(item.message)}${suffix}</text>`);
     parts.push(`<text class="fade" x="1232" y="${y + 5}" font-size="14" fill="${theme.secondary}" text-anchor="end">${esc(item.date)}</text>`);
   });
-  return { width: 1280, height: y0 + step * (entries.length - 1) + 40, title: 'About', body: parts.join('') };
+  return {
+    width: 1280,
+    height: y0 + step * (entries.length - 1) + 40,
+    title: 'About',
+    body: parts.join(''),
+    extraCss: '.catEyes{transform-box:fill-box;transform-origin:center;animation:catBlink 12s steps(1) infinite}@keyframes catBlink{0%,16%{transform:scaleY(1)}18%,20%{transform:scaleY(0.1)}22%,56%{transform:scaleY(1)}58%,60%{transform:scaleY(0.1)}62%,100%{transform:scaleY(1)}}'
+  };
 }
 
 function stackCard(theme) {
