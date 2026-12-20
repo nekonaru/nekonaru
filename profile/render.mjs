@@ -579,21 +579,32 @@ function aboutCard(theme) {
 function stackCard(theme) {
   const groups = config.stackGroups;
   const all = groups.flatMap((group) => group.items);
+  const half = Math.ceil(all.length / 2);
+  const stripRows = [all.slice(0, half), all.slice(half)];
   const parts = [heading(theme, 'STACK', 44, 50)];
   parts.push(`<text x="1236" y="50" font-size="11" fill="${theme.secondary}" text-anchor="end"><tspan fill="${theme.accent}">&gt;</tspan> stack --scroll</text>`);
   const strip = 44;
   const step = 52;
-  const period = all.length * step;
+  const stripGap = 8;
   const stripY = 66;
-  parts.push(`<clipPath id="stackStrip"><rect x="0" y="${stripY}" width="1280" height="${strip}"/></clipPath>`);
-  parts.push('<g clip-path="url(#stackStrip)"><g class="stackStrip">');
-  for (let copy = 0; copy < 2; copy++) {
-    all.forEach((tool, i) => {
-      const x = copy * period + i * step;
-      parts.push(`<g transform="translate(${x}, ${stripY})"><rect width="${strip}" height="${strip}" rx="12" fill="${theme.squares[0]}" stroke="${theme.border}"/>${iconFragment(tool, 10, 10, 24, theme)}</g>`);
-    });
-  }
-  parts.push('</g></g>');
+  const css = [];
+  stripRows.forEach((items, ri) => {
+    const y = stripY + ri * (strip + stripGap);
+    const period = items.length * step;
+    parts.push(`<clipPath id="stackStrip${ri}"><rect x="0" y="${y}" width="1280" height="${strip}"/></clipPath>`);
+    parts.push(`<g clip-path="url(#stackStrip${ri})"><g class="stackStrip${ri}">`);
+    for (let copy = 0; copy < 2; copy++) {
+      items.forEach((tool, i) => {
+        const x = copy * period + i * step;
+        parts.push(`<g transform="translate(${x}, ${y})"><rect width="${strip}" height="${strip}" rx="12" fill="${theme.squares[0]}" stroke="${theme.border}"/>${iconFragment(tool, 10, 10, 24, theme)}</g>`);
+      });
+    }
+    parts.push('</g></g>');
+    const motion = ri === 0
+      ? `from{transform:translateX(-${period}px)}to{transform:translateX(0)}`
+      : `from{transform:translateX(0)}to{transform:translateX(-${period}px)}`;
+    css.push(`.stackStrip${ri}{animation:stackStrip${ri} 36s linear infinite}@keyframes stackStrip${ri}{${motion}}`);
+  });
   const tile = 46;
   const tgap = 8;
   const pad = 18;
@@ -602,35 +613,33 @@ function stackCard(theme) {
   const panelW = (1280 - 88 - panelGap) / 2;
   const glyphs = ['{}', '&lt;/&gt;', '[]', '&gt;_'];
   const perRow = Math.max(1, Math.floor((panelW - pad * 2 + tgap) / (tile + tgap)));
-  const panel = (group, px, py, glyph) => {
-    const rows = Math.ceil(group.items.length / perRow);
-    const h = pad + headerH + rows * (tile + tgap) - tgap + pad;
+  const rowsFor = (group) => Math.ceil(group.items.length / perRow);
+  const heightFor = (rows) => pad + headerH + rows * (tile + tgap) - tgap + pad;
+  const panel = (group, px, py, glyph, h) => {
     const out = [`<rect x="${px}" y="${py}" width="${panelW}" height="${h}" rx="14" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1.5"/>`];
     out.push(`<rect x="${px + pad}" y="${py + pad}" width="20" height="20" rx="6" fill="${theme.squares[1]}"/>`);
     out.push(`<text x="${px + pad + 10}" y="${py + pad + 14}" font-size="9" font-weight="700" fill="${theme.accent}" text-anchor="middle">${glyph}</text>`);
     out.push(`<text x="${px + pad + 30}" y="${py + pad + 15}" font-size="13" font-weight="700" fill="${theme.text}">${esc(group.label)}</text>`);
     out.push(`<text x="${px + panelW - pad}" y="${py + pad + 15}" font-size="11" fill="${theme.secondary}" text-anchor="end">${group.items.length} tools</text>`);
+    out.push(`<line x1="${px + pad}" y1="${py + pad + 27}" x2="${px + panelW - pad}" y2="${py + pad + 27}" stroke="${theme.border}" stroke-width="1" opacity="0.7"/>`);
     group.items.forEach((item, i) => {
       const tx = px + pad + (i % perRow) * (tile + tgap);
       const ty = py + pad + headerH + Math.floor(i / perRow) * (tile + tgap);
       out.push(`<g transform="translate(${tx}, ${ty})"><rect width="${tile}" height="${tile}" rx="12" fill="${theme.bg}" stroke="${theme.border}"/>${iconFragment(item, 11, 11, 24, theme)}</g>`);
     });
-    return { svg: out.join(''), h };
+    return out.join('');
   };
-  let py = 126;
-  const top = [panel(groups[0], 44, py, glyphs[0]), panel(groups[1], 44 + panelW + panelGap, py, glyphs[1])];
-  top.forEach((entry) => parts.push(entry.svg));
-  py += Math.max(...top.map((entry) => entry.h)) + panelGap;
-  const bottom = [panel(groups[2], 44, py, glyphs[2]), panel(groups[3], 44 + panelW + panelGap, py, glyphs[3])];
-  bottom.forEach((entry) => parts.push(entry.svg));
-  py += Math.max(...bottom.map((entry) => entry.h));
-  return {
-    width: 1280,
-    height: py + 22,
-    title: 'Stack',
-    body: parts.join(''),
-    extraCss: `.stackStrip{animation:stackStrip 36s linear infinite}@keyframes stackStrip{from{transform:translateX(0)}to{transform:translateX(-${period}px)}}`
-  };
+  const colX = [44, 44 + panelW + panelGap];
+  let py = stripY + 2 * strip + stripGap + 20;
+  const topH = Math.max(heightFor(rowsFor(groups[0])), heightFor(rowsFor(groups[1])));
+  parts.push(panel(groups[0], colX[0], py, glyphs[0], topH));
+  parts.push(panel(groups[1], colX[1], py, glyphs[1], topH));
+  py += topH + panelGap;
+  const bottomH = Math.max(heightFor(rowsFor(groups[2])), heightFor(rowsFor(groups[3])));
+  parts.push(panel(groups[2], colX[0], py, glyphs[2], bottomH));
+  parts.push(panel(groups[3], colX[1], py, glyphs[3], bottomH));
+  py += bottomH;
+  return { width: 1280, height: py + 22, title: 'Stack', body: parts.join(''), extraCss: css.join('') };
 }
 
 function eyeIcon(x, y, size, theme) {
@@ -950,15 +959,17 @@ function footerCard(theme, data) {
   const start = -120;
   const end = 1290;
   const travel = end - start;
-  const duration = 36;
+  const duration = 24;
   const css = [];
   for (let i = 0; i < 16; i++) {
     const x = 70 + i * 70;
     const y = i % 2 === 0 ? 140 : 144;
     const appear = Math.max(0, ((x + 10 - start) / travel) * 100);
-    const hold = Math.min(97, appear + 7);
-    const gone = Math.min(100, hold + 6);
-    css.push(`@keyframes pawFade${i}{0%,${appear.toFixed(2)}%{opacity:0}${(appear + 1).toFixed(2)}%{opacity:0.7}${hold.toFixed(2)}%{opacity:0.7}${gone.toFixed(2)}%{opacity:0}100%{opacity:0}}`);
+    const fadeIn = appear + 1.2;
+    const hold = Math.min(96, fadeIn + 6);
+    const fadeOut = Math.min(99, hold + 2);
+    const gone = Math.min(100, fadeOut + 2);
+    css.push(`@keyframes pawFade${i}{0%,${appear.toFixed(2)}%{opacity:0}${(appear + 0.6).toFixed(2)}%{opacity:0.35}${fadeIn.toFixed(2)}%{opacity:0.7}${hold.toFixed(2)}%{opacity:0.7}${fadeOut.toFixed(2)}%{opacity:0.4}${gone.toFixed(2)}%{opacity:0}100%{opacity:0}}`);
     css.push(`.paw${i}{animation:pawFade${i} ${duration}s linear infinite}`);
     parts.push(`<g class="paw${i}" transform="translate(${x}, ${y})" fill="${theme.squares[2]}" opacity="0"><ellipse cx="-5" cy="-3" rx="1.8" ry="2.4"/><ellipse cx="-1.8" cy="-5.5" rx="1.8" ry="2.4"/><ellipse cx="1.8" cy="-5.5" rx="1.8" ry="2.4"/><ellipse cx="5" cy="-3" rx="1.8" ry="2.4"/><ellipse cx="0" cy="0.8" rx="3.4" ry="2.6"/></g>`);
   }
@@ -968,10 +979,13 @@ function footerCard(theme, data) {
   css.push('@keyframes catBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}');
   css.push('.catTail{transform-box:fill-box;transform-origin:100% 100%;animation:tailSway 12s ease-in-out infinite}');
   css.push('@keyframes tailSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}');
+  css.push('.legA,.legB{transform-box:fill-box;transform-origin:top center;animation:legSwing 12s ease-in-out infinite}');
+  css.push('.legB{animation-direction:reverse}');
+  css.push('@keyframes legSwing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}');
   parts.push('<g class="catTraverse"><g transform="translate(0, 78)"><g class="catWalk" fill="' + theme.squares[3] + '">');
   parts.push(`<path class="catTail" d="M16 40 C4 36 2 24 8 16" fill="none" stroke="${theme.squares[3]}" stroke-width="5" stroke-linecap="round"/>`);
   parts.push('<ellipse cx="42" cy="44" rx="28" ry="17"/>');
-  parts.push('<rect x="22" y="54" width="5" height="18" rx="2.5"/><rect x="32" y="54" width="5" height="18" rx="2.5"/><rect x="48" y="54" width="5" height="18" rx="2.5"/><rect x="58" y="54" width="5" height="18" rx="2.5"/>');
+  parts.push('<g class="legA"><rect x="22" y="54" width="5" height="18" rx="2.5"/></g><g class="legB"><rect x="32" y="54" width="5" height="18" rx="2.5"/></g><g class="legB"><rect x="48" y="54" width="5" height="18" rx="2.5"/></g><g class="legA"><rect x="58" y="54" width="5" height="18" rx="2.5"/></g>');
   parts.push('<circle cx="70" cy="28" r="14"/>');
   parts.push('<path d="M58 20 L54 5 L66 15 Z"/><path d="M80 20 L84 5 L72 15 Z"/>');
   parts.push('</g></g></g>');
