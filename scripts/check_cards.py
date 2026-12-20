@@ -103,6 +103,19 @@ for path in card_files:
     text = read(path)
     for name, value in re.findall(r"animation:(spin|orbitSpin) (\d+)s", text):
         check(value == "36", f"{path}: {name} runs {value}s, expected 36s")
+stack = read(os.path.join("profile", "cards", "dark", "stack.svg"))
+periods = {int(value) for value in re.findall(r"@keyframes stackStrip\d\{.*?translateX\(-(\d+)px\)", stack, re.S)}
+check(bool(periods), "stack.svg: no marquee keyframes found")
+tiles = sorted({int(x) for x, y in re.findall(r'transform="translate\((\d+), (\d+)\)"><rect width="48" height="48" rx="12"', stack) if int(y) < 180})
+check(len(tiles) > 1, "stack.svg: no marquee tiles found")
+if len(tiles) > 1 and periods:
+    steps = {b - a for a, b in zip(tiles, tiles[1:])}
+    check(len(steps) == 1, f"stack.svg: uneven tile steps {sorted(steps)}")
+    if len(steps) == 1:
+        span = tiles[-1] + steps.pop()
+        for period in periods:
+            check(span % period == 0, f"stack.svg: strip {span}px does not tile evenly into {period}px periods")
+            check(span >= 1280 + period, f"stack.svg: strip {span}px leaves a gap for a {period}px period in a 1280px viewport")
 
 # 7. Icon assets exist, are non-empty and are wired into the renderer.
 render_source = read(os.path.join("profile", "render.mjs"))

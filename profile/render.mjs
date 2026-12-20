@@ -583,8 +583,8 @@ function stackCard(theme) {
   const stripRows = [all.slice(0, half), all.slice(half)];
   const parts = [heading(theme, 'STACK', 44, 50)];
   parts.push(`<text x="1236" y="50" font-size="11" fill="${theme.secondary}" text-anchor="end"><tspan fill="${theme.accent}">&gt;</tspan> stack --scroll</text>`);
-  const strip = 44;
-  const step = 52;
+  const strip = 48;
+  const step = 56;
   const stripGap = 8;
   const stripY = 66;
   const css = [];
@@ -593,10 +593,11 @@ function stackCard(theme) {
     const period = items.length * step;
     parts.push(`<clipPath id="stackStrip${ri}"><rect x="0" y="${y}" width="1280" height="${strip}"/></clipPath>`);
     parts.push(`<g clip-path="url(#stackStrip${ri})"><g class="stackStrip${ri}">`);
-    for (let copy = 0; copy < 2; copy++) {
+    const copies = Math.max(2, Math.ceil((1280 + period) / period));
+    for (let copy = 0; copy < copies; copy++) {
       items.forEach((tool, i) => {
         const x = copy * period + i * step;
-        parts.push(`<g transform="translate(${x}, ${y})"><rect width="${strip}" height="${strip}" rx="12" fill="${theme.squares[0]}" stroke="${theme.border}"/>${iconFragment(tool, 10, 10, 24, theme)}</g>`);
+        parts.push(`<g transform="translate(${x}, ${y})"><rect width="${strip}" height="${strip}" rx="12" fill="${theme.squares[0]}" stroke="${theme.border}"/>${iconFragment(tool, 11, 11, 26, theme)}</g>`);
       });
     }
     parts.push('</g></g>');
@@ -605,7 +606,7 @@ function stackCard(theme) {
       : `from{transform:translateX(0)}to{transform:translateX(-${period}px)}`;
     css.push(`.stackStrip${ri}{animation:stackStrip${ri} 36s linear infinite}@keyframes stackStrip${ri}{${motion}}`);
   });
-  const tile = 46;
+  const tile = 48;
   const tgap = 8;
   const pad = 18;
   const headerH = 34;
@@ -625,7 +626,7 @@ function stackCard(theme) {
     group.items.forEach((item, i) => {
       const tx = px + pad + (i % perRow) * (tile + tgap);
       const ty = py + pad + headerH + Math.floor(i / perRow) * (tile + tgap);
-      out.push(`<g transform="translate(${tx}, ${ty})"><rect width="${tile}" height="${tile}" rx="12" fill="${theme.bg}" stroke="${theme.border}"/>${iconFragment(item, 11, 11, 24, theme)}</g>`);
+      out.push(`<g transform="translate(${tx}, ${ty})"><rect width="${tile}" height="${tile}" rx="12" fill="${theme.bg}" stroke="${theme.border}"/>${iconFragment(item, 11, 11, 26, theme)}</g>`);
     });
     return out.join('');
   };
