@@ -439,12 +439,13 @@ function localIconFragment(name, x, y, size, theme) {
   return `<g transform="translate(${x}, ${y}) scale(${scale.toFixed(4)})">${inner}</g>`;
 }
 
-function monogramFragment(name, x, y, size, theme) {
+function monogramFragment(name, x, y, size, theme, round = false) {
   const initials = name.split(/[\s-]+/).filter(Boolean).map((word) => word[0]).join('').slice(0, 2).toUpperCase();
-  return `<g transform="translate(${x}, ${y})"><rect width="${size}" height="${size}" rx="${(size * 0.24).toFixed(1)}" fill="${theme.squares[1]}"/><text x="${size / 2}" y="${(size * 0.67).toFixed(1)}" font-size="${(size * 0.42).toFixed(1)}" font-weight="700" fill="${theme.text}" text-anchor="middle">${esc(initials)}</text></g>`;
+  const radius = round ? size / 2 : size * 0.24;
+  return `<g transform="translate(${x}, ${y})"><rect width="${size}" height="${size}" rx="${radius.toFixed(1)}" fill="${theme.squares[1]}"/><text x="${size / 2}" y="${(size * 0.67).toFixed(1)}" font-size="${(size * 0.42).toFixed(1)}" font-weight="700" fill="${theme.text}" text-anchor="middle">${esc(initials)}</text></g>`;
 }
 
-function iconFragment(name, x, y, size, theme) {
+function iconFragment(name, x, y, size, theme, round = false) {
   const local = localIconFragment(name, x, y, size, theme);
   if (local) return local;
   if (name === 'PowerShell') {
@@ -454,7 +455,7 @@ function iconFragment(name, x, y, size, theme) {
     return `<g transform="translate(${x}, ${y})" fill="none" stroke="#58A6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L3 12 L9 19"/><path d="M15 5 L21 12 L15 19"/></g>`;
   }
   const icon = SIMPLE_ICONS[name];
-  if (!icon) return monogramFragment(name, x, y, size, theme);
+  if (!icon) return monogramFragment(name, x, y, size, theme, round);
   const scale = size / 24;
   return `<g transform="translate(${x}, ${y}) scale(${scale.toFixed(3)})" fill="${iconColor(icon, theme)}"><path d="${icon.path}"/></g>`;
 }
@@ -576,34 +577,38 @@ function aboutCard(theme) {
 }
 
 function stackCard(theme) {
-  const groups = [
-    ...config.stackGroups,
-    { label: 'AI Tools', items: config.aiGroups.flatMap((group) => group.items) }
-  ];
+  const groups = config.stackGroups;
   const parts = [heading(theme, 'STACK', 44, 54)];
-  const left = 44;
-  const right = 1236;
-  const chipH = 24;
+  const clipX = 240;
+  const clipW = 1236 - clipX;
+  const chipH = 26;
   const gap = 8;
-  const rowStep = 30;
-  let y = 96;
-  for (const group of groups) {
-    parts.push(`<text class="fade" x="${left}" y="${y}" font-size="12" font-weight="700" letter-spacing="2" fill="${theme.text}">${esc(group.label.toUpperCase())}</text>`);
-    parts.push(`<text class="fade" x="${right}" y="${y}" font-size="11" fill="${theme.secondary}" text-anchor="end">${group.items.length} tools</text>`);
-    let x = left;
-    let rowY = y + 14;
-    for (const item of group.items) {
-      const w = Math.round(24 + item.length * 6.3 + 10);
-      if (x + w > right) {
-        x = left;
-        rowY += rowStep;
-      }
-      parts.push(`<g transform="translate(${x}, ${rowY})"><rect width="${w}" height="${chipH}" rx="7" fill="${theme.squares[0]}" stroke="${theme.border}"/>${iconFragment(item, 5, 5, 14, theme)}<text x="24" y="16" font-size="10.5" fill="${theme.text}">${esc(item)}</text></g>`);
-      x += w + gap;
+  const rowH = 56;
+  const css = [];
+  let y = 80;
+  groups.forEach((group, gi) => {
+    parts.push(`<text class="fade" x="44" y="${y + 18}" font-size="12" font-weight="700" letter-spacing="2" fill="${theme.text}">${esc(group.label.toUpperCase())}</text>`);
+    parts.push(`<text class="fade" x="44" y="${y + 34}" font-size="10" fill="${theme.secondary}">${group.items.length} tools</text>`);
+    const widths = group.items.map((item) => Math.round(26 + item.length * 6.6 + 10));
+    const period = widths.reduce((sum, width) => sum + width + gap, 0);
+    const copies = Math.max(2, Math.ceil((clipW + period) / period) + 1);
+    parts.push(`<clipPath id="stackClip${gi}"><rect x="${clipX}" y="${y}" width="${clipW}" height="${chipH}"/></clipPath>`);
+    parts.push(`<g clip-path="url(#stackClip${gi})"><g class="stackRow${gi}">`);
+    for (let copy = 0; copy < copies; copy++) {
+      let x = clipX + copy * period;
+      group.items.forEach((item, i) => {
+        parts.push(`<g transform="translate(${x}, ${y})"><rect width="${widths[i]}" height="${chipH}" rx="8" fill="${theme.squares[0]}" stroke="${theme.border}"/>${iconFragment(item, 6, 6, 14, theme)}<text x="26" y="17" font-size="11" fill="${theme.text}">${esc(item)}</text></g>`);
+        x += widths[i] + gap;
+      });
     }
-    y = rowY + chipH + 36;
-  }
-  return { width: 1280, height: y - 12, title: 'Stack', body: parts.join('') };
+    parts.push('</g></g>');
+    const motion = gi % 2 === 0
+      ? `from{transform:translateX(-${period}px)}to{transform:translateX(0)}`
+      : `from{transform:translateX(0)}to{transform:translateX(-${period}px)}`;
+    css.push(`.stackRow${gi}{animation:stackMove${gi} 36s linear infinite}@keyframes stackMove${gi}{${motion}}`);
+    y += rowH;
+  });
+  return { width: 1280, height: y + 12, title: 'Stack', body: parts.join(''), extraCss: css.join('') };
 }
 
 function eyeIcon(x, y, size, theme) {
@@ -651,8 +656,8 @@ function aiOrbitCard(theme) {
   const cy = 230;
   const groups = config.aiGroups.map((group) => group.items);
   const rings = [
-    { items: groups[0] || [], radius: 90, tile: 64, sat: 'satInner', orbit: 'orbitInner' },
-    { items: groups[1] || [], radius: 169, tile: 78, sat: 'satOuter', orbit: 'orbitOuter' }
+    { items: groups[0] || [], radius: 96, tile: 64, sat: 'satInner', orbit: 'orbitInner' },
+    { items: groups[1] || [], radius: 172, tile: 78, sat: 'satOuter', orbit: 'orbitOuter' }
   ];
   const parts = [heading(theme, 'AI TOOL', 44, 54)];
   for (let gx = 30; gx < 1280; gx += 26) {
@@ -695,7 +700,7 @@ function aiOrbitCard(theme) {
       const y = cy + ring.radius * Math.sin(angle);
       const half = ring.tile / 2;
       const iconSize = ring.tile * 0.36;
-      parts.push(`<g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})"><g class="${ring.sat}"><rect x="${-half}" y="${-half}" width="${ring.tile}" height="${ring.tile}" rx="16" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="2"/>${iconFragment(tool, -iconSize / 2, -half + 9, iconSize, theme)}<text y="${half - 11}" font-size="9" fill="${theme.text}" text-anchor="middle">${esc(tool)}</text></g></g>`);
+      parts.push(`<g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})"><g class="${ring.sat}"><circle r="${half}" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="2"/>${iconFragment(tool, -iconSize / 2, -half + 8, iconSize, theme, true)}<text y="${half - 12}" font-size="9" fill="${theme.text}" text-anchor="middle">${esc(tool)}</text></g></g>`);
     });
     parts.push('</g>');
   }
