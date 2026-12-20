@@ -588,6 +588,8 @@ function stackCard(theme) {
   const stripGap = 8;
   const stripY = 66;
   const css = [];
+  parts.push(`<defs><linearGradient id="stackEdge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="black"/><stop offset="0.05" stop-color="white"/><stop offset="0.95" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient><mask id="stackMask"><rect x="0" y="${stripY}" width="1280" height="${2 * strip + stripGap}" fill="url(#stackEdge)"/></mask></defs>`);
+  parts.push('<g mask="url(#stackMask)">');
   stripRows.forEach((items, ri) => {
     const y = stripY + ri * (strip + stripGap);
     const period = items.length * step;
@@ -606,6 +608,7 @@ function stackCard(theme) {
       : `from{transform:translateX(0)}to{transform:translateX(-${period}px)}`;
     css.push(`.stackStrip${ri}{animation:stackStrip${ri} 36s linear infinite}@keyframes stackStrip${ri}{${motion}}`);
   });
+  parts.push('</g>');
   const tile = 48;
   const tgap = 8;
   const pad = 18;
