@@ -524,17 +524,6 @@ function headerCard(theme, avatar) {
   return { width, height, title: `${config.headerName} profile header`, body: parts.join(''), extraCss: quoteCss(orderedQuotes.length) };
 }
 
-function catMascot(theme, x, y) {
-  const color = theme.squares[3];
-  const line = (dy, text) => `<text x="0" y="${dy}" font-size="16" fill="${color}" xml:space="preserve">${esc(text)}</text>`;
-  return `<g transform="translate(${x}, ${y})">
-    ${line(0, ' /\\_/\\')}
-    <g class="catOpen">${line(19, '( o.o )')}</g>
-    <g class="catClosed">${line(19, '( -.- )')}</g>
-    ${line(38, ' > ^ <')}
-  </g>`;
-}
-
 function aboutCard(theme) {
   const nowLabel = new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'Asia/Jakarta' });
   const entries = [
@@ -898,7 +887,6 @@ function footerCard(theme, data) {
   const parts = [];
   parts.push(`<text x="48" y="50" font-size="21" fill="${theme.text}"><tspan fill="${theme.accent}">$</tspan> git push origin main</text>`);
   parts.push(`<rect class="blink" x="318" y="31" width="12" height="22" rx="2" fill="${theme.accent}"/>`);
-  parts.push(catMascot(theme, 352, 12));
   parts.push(`<text class="fade" x="48" y="80" font-size="14" fill="${theme.accent}"><tspan fill="${theme.secondary}">${hash('footer')}</tspan> Everything up-to-date <tspan fill="${theme.secondary}">(HEAD -&gt; main)</tspan></text>`);
   const at = data.fetchedAt ? new Date(data.fetchedAt) : null;
   const stamp = data.sample || !at
@@ -916,7 +904,7 @@ function footerCard(theme, data) {
     height: 150,
     title: 'Footer',
     body: parts.join(''),
-    extraCss: '.blink{animation:blink 1s steps(1) infinite}@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}.catOpen{animation:catOpen 12s steps(1) infinite}.catClosed{animation:catClosed 12s steps(1) infinite}@keyframes catOpen{0%,16%{opacity:1}18%,20%{opacity:0}22%,56%{opacity:1}58%,60%{opacity:0}62%,100%{opacity:1}}@keyframes catClosed{0%,16%{opacity:0}18%,20%{opacity:1}22%,56%{opacity:0}58%,60%{opacity:1}62%,100%{opacity:0}}'
+    extraCss: '.blink{animation:blink 1s steps(1) infinite}@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}'
   };
 }
 
