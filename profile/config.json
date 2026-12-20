@@ -15,8 +15,12 @@
   ],
   "stackGroups": [
     {
-      "label": "Languages & Markup",
-      "items": ["C", "C#", "C++", "Dart", "GDScript", "Go", "Haskell", "Java", "JavaScript", "Julia", "Kotlin", "Lua", "Objective-C", "PHP", "Python", "Ruby", "Rust", "Swift", "TypeScript", "Zig", "HTML", "CSS", "Astro", "Svelte", "Blade"]
+      "label": "Languages",
+      "items": ["C", "C#", "C++", "Dart", "GDScript", "Go", "Haskell", "Java", "JavaScript", "Julia", "Kotlin", "Lua", "Objective-C", "PHP", "Python", "Ruby", "Rust", "Swift", "TypeScript", "Zig"]
+    },
+    {
+      "label": "Web & Markup",
+      "items": ["HTML", "CSS", "Astro", "Svelte", "Blade"]
     },
     {
       "label": "Frameworks & Runtime",
