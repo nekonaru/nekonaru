@@ -542,7 +542,6 @@ function aboutCard(theme) {
     ...config.about
   ];
   const parts = [heading(theme, 'ABOUT')];
-  parts.push(catMascot(theme, 1152, 10));
   const xLine = 92;
   const y0 = 92;
   const step = 46;
@@ -561,8 +560,7 @@ function aboutCard(theme) {
     width: 1280,
     height: y0 + step * (entries.length - 1) + 40,
     title: 'About',
-    body: parts.join(''),
-    extraCss: '.catOpen{animation:catOpen 12s steps(1) infinite}.catClosed{animation:catClosed 12s steps(1) infinite}@keyframes catOpen{0%,16%{opacity:1}18%,20%{opacity:0}22%,56%{opacity:1}58%,60%{opacity:0}62%,100%{opacity:1}}@keyframes catClosed{0%,16%{opacity:0}18%,20%{opacity:1}22%,56%{opacity:0}58%,60%{opacity:1}62%,100%{opacity:0}}'
+    body: parts.join('')
   };
 }
 
@@ -900,6 +898,7 @@ function footerCard(theme, data) {
   const parts = [];
   parts.push(`<text x="48" y="50" font-size="21" fill="${theme.text}"><tspan fill="${theme.accent}">$</tspan> git push origin main</text>`);
   parts.push(`<rect class="blink" x="318" y="31" width="12" height="22" rx="2" fill="${theme.accent}"/>`);
+  parts.push(catMascot(theme, 352, 12));
   parts.push(`<text class="fade" x="48" y="80" font-size="14" fill="${theme.accent}"><tspan fill="${theme.secondary}">${hash('footer')}</tspan> Everything up-to-date <tspan fill="${theme.secondary}">(HEAD -&gt; main)</tspan></text>`);
   const at = data.fetchedAt ? new Date(data.fetchedAt) : null;
   const stamp = data.sample || !at
@@ -917,7 +916,7 @@ function footerCard(theme, data) {
     height: 150,
     title: 'Footer',
     body: parts.join(''),
-    extraCss: '.blink{animation:blink 1s steps(1) infinite}@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}'
+    extraCss: '.blink{animation:blink 1s steps(1) infinite}@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}.catOpen{animation:catOpen 12s steps(1) infinite}.catClosed{animation:catClosed 12s steps(1) infinite}@keyframes catOpen{0%,16%{opacity:1}18%,20%{opacity:0}22%,56%{opacity:1}58%,60%{opacity:0}62%,100%{opacity:1}}@keyframes catClosed{0%,16%{opacity:0}18%,20%{opacity:1}22%,56%{opacity:0}58%,60%{opacity:1}62%,100%{opacity:0}}'
   };
 }
 
