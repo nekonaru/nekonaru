@@ -578,37 +578,51 @@ function aboutCard(theme) {
 
 function stackCard(theme) {
   const groups = config.stackGroups;
+  const all = groups.flatMap((group) => group.items);
+  const half = Math.ceil(all.length / 2);
+  const rows = [all.slice(0, half), all.slice(half)];
+  const tile = 88;
+  const tileH = 96;
+  const gap = 10;
+  const y0 = 74;
   const parts = [heading(theme, 'STACK', 44, 54)];
-  const clipX = 240;
-  const clipW = 1236 - clipX;
-  const chipH = 26;
-  const gap = 8;
-  const rowH = 56;
   const css = [];
-  let y = 80;
-  groups.forEach((group, gi) => {
-    parts.push(`<text class="fade" x="44" y="${y + 18}" font-size="12" font-weight="700" letter-spacing="2" fill="${theme.text}">${esc(group.label.toUpperCase())}</text>`);
-    parts.push(`<text class="fade" x="44" y="${y + 34}" font-size="10" fill="${theme.secondary}">${group.items.length} tools</text>`);
-    const widths = group.items.map((item) => Math.round(26 + item.length * 6.6 + 10));
-    const period = widths.reduce((sum, width) => sum + width + gap, 0);
-    const copies = Math.max(2, Math.ceil((clipW + period) / period) + 1);
-    parts.push(`<clipPath id="stackClip${gi}"><rect x="${clipX}" y="${y}" width="${clipW}" height="${chipH}"/></clipPath>`);
-    parts.push(`<g clip-path="url(#stackClip${gi})"><g class="stackRow${gi}">`);
-    for (let copy = 0; copy < copies; copy++) {
-      let x = clipX + copy * period;
-      group.items.forEach((item, i) => {
-        parts.push(`<g transform="translate(${x}, ${y})"><rect width="${widths[i]}" height="${chipH}" rx="8" fill="${theme.squares[0]}" stroke="${theme.border}"/>${iconFragment(item, 6, 6, 14, theme)}<text x="26" y="17" font-size="11" fill="${theme.text}">${esc(item)}</text></g>`);
-        x += widths[i] + gap;
+  rows.forEach((items, ri) => {
+    const y = y0 + ri * (tileH + gap);
+    const period = items.length * (tile + gap);
+    parts.push(`<clipPath id="stackStrip${ri}"><rect x="0" y="${y}" width="1280" height="${tileH}"/></clipPath>`);
+    parts.push(`<g clip-path="url(#stackStrip${ri})"><g class="stackStrip${ri}">`);
+    for (let copy = 0; copy < 2; copy++) {
+      items.forEach((tool, i) => {
+        const x = copy * period + i * (tile + gap);
+        parts.push(`<g transform="translate(${x}, ${y})"><rect width="${tile}" height="${tileH}" rx="16" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="2"/>${iconFragment(tool, tile / 2 - 20, 14, 40, theme)}<text x="${tile / 2}" y="80" font-size="12" fill="${theme.text}" text-anchor="middle">${esc(tool)}</text></g>`);
       });
     }
     parts.push('</g></g>');
-    const motion = gi % 2 === 0
+    const motion = ri === 0
       ? `from{transform:translateX(-${period}px)}to{transform:translateX(0)}`
       : `from{transform:translateX(0)}to{transform:translateX(-${period}px)}`;
-    css.push(`.stackRow${gi}{animation:stackMove${gi} 36s linear infinite}@keyframes stackMove${gi}{${motion}}`);
-    y += rowH;
+    css.push(`.stackStrip${ri}{animation:stackStrip${ri} 36s linear infinite}@keyframes stackStrip${ri}{${motion}}`);
   });
-  return { width: 1280, height: y + 12, title: 'Stack', body: parts.join(''), extraCss: css.join('') };
+  let y = y0 + 2 * (tileH + gap) + 26;
+  const right = 1236;
+  for (const group of groups) {
+    parts.push(`<text class="fade" x="44" y="${y}" font-size="12" font-weight="700" letter-spacing="2" fill="${theme.text}">${esc(group.label.toUpperCase())}</text>`);
+    parts.push(`<text class="fade" x="${right}" y="${y}" font-size="11" fill="${theme.secondary}" text-anchor="end">${group.items.length} tools</text>`);
+    let x = 44;
+    let rowY = y + 14;
+    for (const item of group.items) {
+      const w = Math.round(24 + item.length * 6.3 + 10);
+      if (x + w > right) {
+        x = 44;
+        rowY += 28;
+      }
+      parts.push(`<g transform="translate(${x}, ${rowY})"><rect width="${w}" height="24" rx="7" fill="${theme.squares[0]}" stroke="${theme.border}"/>${iconFragment(item, 5, 5, 14, theme)}<text x="24" y="16" font-size="10.5" fill="${theme.text}">${esc(item)}</text></g>`);
+      x += w + 8;
+    }
+    y = rowY + 24 + 28;
+  }
+  return { width: 1280, height: y - 12, title: 'Stack', body: parts.join(''), extraCss: css.join('') };
 }
 
 function eyeIcon(x, y, size, theme) {
@@ -656,8 +670,8 @@ function aiOrbitCard(theme) {
   const cy = 230;
   const groups = config.aiGroups.map((group) => group.items);
   const rings = [
-    { items: groups[0] || [], radius: 96, tile: 64, sat: 'satInner', orbit: 'orbitInner' },
-    { items: groups[1] || [], radius: 172, tile: 78, sat: 'satOuter', orbit: 'orbitOuter' }
+    { items: groups[0] || [], radius: 96, tile: 60, sat: 'satInner', orbit: 'orbitInner' },
+    { items: groups[1] || [], radius: 176, tile: 76, sat: 'satOuter', orbit: 'orbitOuter' }
   ];
   const parts = [heading(theme, 'AI TOOL', 44, 54)];
   for (let gx = 30; gx < 1280; gx += 26) {
@@ -699,8 +713,8 @@ function aiOrbitCard(theme) {
       const x = cx + ring.radius * Math.cos(angle);
       const y = cy + ring.radius * Math.sin(angle);
       const half = ring.tile / 2;
-      const iconSize = ring.tile * 0.36;
-      parts.push(`<g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})"><g class="${ring.sat}"><circle r="${half}" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="2"/>${iconFragment(tool, -iconSize / 2, -half + 8, iconSize, theme, true)}<text y="${half - 12}" font-size="9" fill="${theme.text}" text-anchor="middle">${esc(tool)}</text></g></g>`);
+      const iconSize = ring.tile * 0.4;
+      parts.push(`<g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})"><g class="${ring.sat}"><circle r="${half}" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="2"/>${iconFragment(tool, -iconSize / 2, -half + 7, iconSize, theme, true)}<text y="${half - 11}" font-size="8.5" fill="${theme.text}" text-anchor="middle">${esc(tool)}</text></g></g>`);
     });
     parts.push('</g>');
   }
