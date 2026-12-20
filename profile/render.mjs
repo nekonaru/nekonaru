@@ -524,33 +524,24 @@ function headerCard(theme, avatar) {
   return { width, height, title: `${config.headerName} profile header`, body: parts.join(''), extraCss: quoteCss(orderedQuotes.length) };
 }
 
-const CAT_ROWS = [
-  '..#......#..',
-  '.###....###.',
-  '.##########.',
-  '.##########.',
-  '.#o######o#.',
-  '.##########.',
-  '.####nn####.',
-  '.##########.',
-  '..########..',
-  '...######...'
-];
-
-function catMascot(theme, x, y, cell = 6) {
-  const parts = [];
-  const eyes = [];
-  CAT_ROWS.forEach((row, r) => {
-    [...row].forEach((char, c) => {
-      if (char === '.') return;
-      const fill = char === '#' ? theme.squares[3] : char === 'o' ? theme.bg : theme.squares[1];
-      const tile = square(x + c * cell, y + r * cell, cell, fill, 0, char === 'o' ? '' : 'pop');
-      if (char === 'o') eyes.push(tile);
-      else parts.push(tile);
-    });
-  });
-  parts.push(`<g class="catEyes">${eyes.join('')}</g>`);
-  return parts.join('');
+function catMascot(theme, x, y) {
+  const body = theme.squares[3];
+  const detail = theme.bg;
+  return `<g transform="translate(${x}, ${y})">
+    <path d="M12 17 L8 3 L22 11 Z" fill="${body}"/>
+    <path d="M40 17 L44 3 L30 11 Z" fill="${body}"/>
+    <path d="M18 15 L15 8 L22 12 Z" fill="${theme.squares[1]}"/>
+    <path d="M34 15 L37 8 L30 12 Z" fill="${theme.squares[1]}"/>
+    <ellipse cx="26" cy="54" rx="18" ry="13" fill="${body}"/>
+    <circle cx="26" cy="26" r="16" fill="${body}"/>
+    <path d="M42 58 q13 -3 10 -18" fill="none" stroke="${body}" stroke-width="5" stroke-linecap="round"/>
+    <g class="catEyes"><circle cx="20" cy="25" r="2.2" fill="${detail}"/><circle cx="32" cy="25" r="2.2" fill="${detail}"/></g>
+    <path d="M26 30 l-2.5 2 h5 Z" fill="${detail}"/>
+    <path d="M23 34 q3 3 6 0" fill="none" stroke="${detail}" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M12 30 h-7 M12 33 h-7 M40 30 h7 M40 33 h7" stroke="${theme.secondary}" stroke-width="1.1" stroke-linecap="round"/>
+    <ellipse cx="18" cy="65" rx="5" ry="2.5" fill="${body}"/>
+    <ellipse cx="34" cy="65" rx="5" ry="2.5" fill="${body}"/>
+  </g>`;
 }
 
 function aboutCard(theme) {
@@ -560,7 +551,7 @@ function aboutCard(theme) {
     ...config.about
   ];
   const parts = [heading(theme, 'ABOUT')];
-  parts.push(catMascot(theme, 1150, 12));
+  parts.push(catMascot(theme, 1152, 10));
   const xLine = 92;
   const y0 = 92;
   const step = 46;
