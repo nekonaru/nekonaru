@@ -94,7 +94,7 @@ if not percentages:
 else:
     check(abs(sum(percentages) - 100.0) <= 0.05, f"languages.svg: percentages sum to {sum(percentages):.1f}, expected 100.0")
 
-# 6. One animation duration everywhere, orbit and spin at 36s, marquee period matches the tile strip.
+# 6. One animation duration everywhere, orbit and spin at 36s.
 durations = set()
 for path in card_files:
     durations |= set(re.findall(r"--dur:(\d+)s", read(path)))
@@ -103,24 +103,6 @@ for path in card_files:
     text = read(path)
     for name, value in re.findall(r"animation:(spin|orbitSpin) (\d+)s", text):
         check(value == "36", f"{path}: {name} runs {value}s, expected 36s")
-stack = read(os.path.join("profile", "cards", "dark", "stack.svg"))
-right = re.search(r"@keyframes marqueeRight\{from\{transform:translateX\(-(\d+)px\)", stack)
-left = re.search(r"@keyframes marqueeLeft\{from\{transform:translateX\(0\)\}to\{transform:translateX\(-(\d+)px\)", stack)
-check(right and left, "stack.svg: marquee keyframes not found")
-if right and left:
-    period = int(right.group(1))
-    check(period == int(left.group(1)), "stack.svg: marquee directions use different periods")
-    rows = {}
-    for x, y in re.findall(r'<g transform="translate\((\d+), (\d+)\)"><rect width="100"', stack):
-        rows.setdefault(int(y), []).append(int(x))
-    check(bool(rows), "stack.svg: no marquee tiles found")
-    for y, xs in rows.items():
-        xs = sorted(xs)
-        steps = {b - a for a, b in zip(xs, xs[1:])}
-        check(steps == {112}, f"stack.svg row {y}: tile steps {sorted(steps)}, expected 112")
-        span = xs[-1] + 112
-        check(period % 112 == 0, f"stack.svg: period {period} is not a multiple of the tile step")
-        check(span % period == 0 and span >= 2 * period, f"stack.svg row {y}: strip {span}px does not tile evenly into {period}px periods")
 
 # 7. Icon assets exist, are non-empty and are wired into the renderer.
 render_source = read(os.path.join("profile", "render.mjs"))

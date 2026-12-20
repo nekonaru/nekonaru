@@ -13,29 +13,29 @@
     { "prefix": "build", "message": "first public repo, rynnbot, a WhatsApp bot", "date": "Jun 2026" },
     { "prefix": "start", "message": "joined GitHub, learning before the first repo", "date": "Sep 2025" }
   ],
-  "stack": [
-    "C#",
-    "Dart",
-    "JavaScript",
-    "Kotlin",
-    "TypeScript",
-    "Python",
-    "PHP",
-    "Rust",
-    "C++",
-    "Julia",
-    "Lua",
-    "Go",
-    "Ruby",
-    "Haskell",
-    "Zig",
-    "C",
-    "Java",
-    "Swift",
-    "Godot",
-    "Unity",
-    "Bash",
-    "PowerShell"
+  "stackGroups": [
+    {
+      "label": "Languages & Markup",
+      "items": ["C", "C#", "C++", "Dart", "GDScript", "Go", "Haskell", "Java", "JavaScript", "Julia", "Kotlin", "Lua", "Objective-C", "PHP", "Python", "Ruby", "Rust", "Swift", "TypeScript", "Zig", "HTML", "CSS", "Astro", "Svelte", "Blade"]
+    },
+    {
+      "label": "Frameworks & Runtime",
+      "items": ["Flutter", "Godot", "Unity"]
+    },
+    {
+      "label": "Tools & Infra",
+      "items": ["PLpgSQL", "Nix", "CMake", "Makefile", "Dockerfile", "Shell", "PowerShell", "Batchfile"]
+    }
+  ],
+  "aiGroups": [
+    {
+      "label": "assistants",
+      "items": ["ChatGPT", "Gemini", "Claude", "DeepSeek", "Grok", "Perplexity", "Hermes"]
+    },
+    {
+      "label": "agents & tools",
+      "items": ["OpenCode", "Codex", "Gemini CLI", "GitHub Copilot", "Cursor", "Ollama", "Hugging Face", "Pi"]
+    }
   ],
   "projects": [
     {
