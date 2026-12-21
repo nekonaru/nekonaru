@@ -582,8 +582,8 @@ function stackCard(theme) {
   const stripRows = [all.slice(0, half), all.slice(half)];
   const parts = [heading(theme, 'STACK', 44, 50)];
   parts.push(`<text x="1236" y="50" font-size="11" fill="${theme.secondary}" text-anchor="end"><tspan fill="${theme.accent}">&gt;</tspan> stack --scroll</text>`);
-  const strip = 48;
-  const step = 56;
+  const strip = 60;
+  const step = 68;
   const stripGap = 8;
   const stripY = 66;
   const css = [];
@@ -598,7 +598,7 @@ function stackCard(theme) {
     for (let copy = 0; copy < copies; copy++) {
       items.forEach((tool, i) => {
         const x = copy * period + i * step;
-        parts.push(`<g transform="translate(${x}, ${y})"><rect width="${strip}" height="${strip}" rx="12" fill="${theme.squares[0]}" stroke="${theme.border}"/>${iconFragment(tool, 11, 11, 26, theme)}</g>`);
+        parts.push(`<g transform="translate(${x}, ${y})"><rect width="${strip}" height="${strip}" rx="12" fill="${theme.squares[0]}" stroke="${theme.border}"/>${iconFragment(tool, 15, 15, 30, theme)}</g>`);
       });
     }
     parts.push('</g></g>');
@@ -608,7 +608,7 @@ function stackCard(theme) {
     css.push(`.stackStrip${ri}{animation:stackStrip${ri} 36s linear infinite}@keyframes stackStrip${ri}{${motion}}`);
   });
   parts.push('</g>');
-  const tile = 60;
+  const tile = 48;
   const tgap = 8;
   const pad = 18;
   const headerH = 34;
@@ -630,7 +630,7 @@ function stackCard(theme) {
     group.items.forEach((item, i) => {
       const tx = px + pad + (i % perRow) * (tile + tgap);
       const ty = py + offsetY + Math.floor(i / perRow) * (tile + tgap);
-      out.push(`<g transform="translate(${tx}, ${ty})"><rect width="${tile}" height="${tile}" rx="14" fill="${theme.bg}" stroke="${theme.border}"/>${iconFragment(item, 15, 15, 30, theme)}</g>`);
+      out.push(`<g transform="translate(${tx}, ${ty})"><rect width="${tile}" height="${tile}" rx="12" fill="${theme.bg}" stroke="${theme.border}"/>${iconFragment(item, 11, 11, 26, theme)}</g>`);
     });
     return out.join('');
   };

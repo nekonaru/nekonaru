@@ -106,7 +106,7 @@ for path in card_files:
 stack = read(os.path.join("profile", "cards", "dark", "stack.svg"))
 periods = {int(value) for value in re.findall(r"@keyframes stackStrip\d\{.*?translateX\(-(\d+)px\)", stack, re.S)}
 check(bool(periods), "stack.svg: no marquee keyframes found")
-tiles = sorted({int(x) for x, y in re.findall(r'transform="translate\((\d+), (\d+)\)"><rect width="48" height="48" rx="12"', stack) if int(y) < 180})
+tiles = sorted({int(x) for x, y in re.findall(r'transform="translate\((\d+), (\d+)\)"><rect width="\d+" height="\d+" rx="12"', stack) if int(y) < 180})
 check(len(tiles) > 1, "stack.svg: no marquee tiles found")
 if len(tiles) > 1 and periods:
     steps = {b - a for a, b in zip(tiles, tiles[1:])}
