@@ -578,8 +578,8 @@ function aboutCard(theme) {
 function stackCard(theme) {
   const groups = config.stackGroups;
   const all = groups.flatMap((group) => group.items);
-  const split = groups[0] ? groups[0].items.length : Math.ceil(all.length / 2);
-  const stripRows = [all.slice(0, split), all.slice(split)];
+  const half = Math.ceil(all.length / 2);
+  const stripRows = [all.slice(0, half), all.slice(half)];
   const parts = [heading(theme, 'STACK', 44, 50)];
   parts.push(`<text x="1236" y="50" font-size="11" fill="${theme.secondary}" text-anchor="end"><tspan fill="${theme.accent}">&gt;</tspan> stack --scroll</text>`);
   const strip = 60;
@@ -974,7 +974,7 @@ function footerCard(theme, data) {
     const gone = Math.min(100, fadeOut + 2);
     css.push(`@keyframes pawFade${i}{0%,${appear.toFixed(2)}%{opacity:0}${(appear + 0.6).toFixed(2)}%{opacity:0.35}${fadeIn.toFixed(2)}%{opacity:0.7}${hold.toFixed(2)}%{opacity:0.7}${fadeOut.toFixed(2)}%{opacity:0.4}${gone.toFixed(2)}%{opacity:0}100%{opacity:0}}`);
     css.push(`.paw${i}{animation:pawFade${i} ${duration}s linear infinite}`);
-    parts.push(`<g class="paw${i}" transform="translate(${x}, ${y})" fill="${theme.squares[2]}" opacity="0"><ellipse cx="-5" cy="-3" rx="1.8" ry="2.4"/><ellipse cx="-1.8" cy="-5.5" rx="1.8" ry="2.4"/><ellipse cx="1.8" cy="-5.5" rx="1.8" ry="2.4"/><ellipse cx="5" cy="-3" rx="1.8" ry="2.4"/><ellipse cx="0" cy="0.8" rx="3.4" ry="2.6"/></g>`);
+    parts.push(`<g class="paw${i}" transform="translate(${x}, ${y}) rotate(${i % 2 === 0 ? -8 : 8})" fill="${theme.squares[2]}" opacity="0"><ellipse cx="-5" cy="-3" rx="1.8" ry="2.4"/><ellipse cx="-1.8" cy="-5.5" rx="1.8" ry="2.4"/><ellipse cx="1.8" cy="-5.5" rx="1.8" ry="2.4"/><ellipse cx="5" cy="-3" rx="1.8" ry="2.4"/><ellipse cx="0" cy="0.8" rx="3.4" ry="2.6"/></g>`);
   }
   css.push(`.catTraverse{animation:catTraverse ${duration}s linear infinite}`);
   css.push(`@keyframes catTraverse{from{transform:translateX(${start}px)}to{transform:translateX(${end}px)}}`);
