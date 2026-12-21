@@ -608,7 +608,7 @@ function stackCard(theme) {
     css.push(`.stackStrip${ri}{animation:stackStrip${ri} 36s linear infinite}@keyframes stackStrip${ri}{${motion}}`);
   });
   parts.push('</g>');
-  const tile = 48;
+  const tile = 60;
   const tgap = 8;
   const pad = 18;
   const headerH = 34;
@@ -630,7 +630,7 @@ function stackCard(theme) {
     group.items.forEach((item, i) => {
       const tx = px + pad + (i % perRow) * (tile + tgap);
       const ty = py + offsetY + Math.floor(i / perRow) * (tile + tgap);
-      out.push(`<g transform="translate(${tx}, ${ty})"><rect width="${tile}" height="${tile}" rx="12" fill="${theme.bg}" stroke="${theme.border}"/>${iconFragment(item, 11, 11, 26, theme)}</g>`);
+      out.push(`<g transform="translate(${tx}, ${ty})"><rect width="${tile}" height="${tile}" rx="14" fill="${theme.bg}" stroke="${theme.border}"/>${iconFragment(item, 15, 15, 30, theme)}</g>`);
     });
     return out.join('');
   };
