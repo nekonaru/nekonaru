@@ -963,7 +963,7 @@ function footerCard(theme, data) {
   const start = -120;
   const end = 1290;
   const travel = end - start;
-  const duration = 24;
+  const duration = 16;
   const css = [];
   for (let i = 0; i < 16; i++) {
     const x = 70 + i * 70;
