@@ -104,18 +104,38 @@ for path in card_files:
     for name, value in re.findall(r"animation:(spin|orbitSpin) (\d+)s", text):
         check(value == "36", f"{path}: {name} runs {value}s, expected 36s")
 stack = read(os.path.join("profile", "cards", "dark", "stack.svg"))
-periods = {int(value) for value in re.findall(r"@keyframes stackStrip\d\{.*?translateX\(-(\d+)px\)", stack, re.S)}
+periods = {}
+for match in re.finditer(r"@keyframes\s+stackStrip(\d)\s*\{", stack):
+    index = match.end()
+    depth = 1
+    start = index
+    while index < len(stack) and depth:
+        if stack[index] == "{":
+            depth += 1
+        elif stack[index] == "}":
+            depth -= 1
+        index += 1
+    negative = re.search(r"translateX\(-(\d+)px\)", stack[start:index - 1])
+    if negative:
+        periods[int(match.group(1))] = int(negative.group(1))
 check(bool(periods), "stack.svg: no marquee keyframes found")
-tiles = sorted({int(x) for x, y in re.findall(r'transform="translate\((\d+), (\d+)\)"><rect width="\d+" height="\d+" rx="12"', stack) if int(y) < 180})
-check(len(tiles) > 1, "stack.svg: no marquee tiles found")
-if len(tiles) > 1 and periods:
-    steps = {b - a for a, b in zip(tiles, tiles[1:])}
-    check(len(steps) == 1, f"stack.svg: uneven tile steps {sorted(steps)}")
+rows = {}
+for x, y in re.findall(r'transform="translate\((\d+), (\d+)\)"><rect width="\d+" height="\d+" rx="12"', stack):
+    if int(y) < 180:
+        rows.setdefault(int(y), set()).add(int(x))
+check(bool(rows), "stack.svg: no marquee tiles found")
+for index, y in enumerate(sorted(rows)):
+    xs = sorted(rows[y])
+    period = periods.get(index)
+    check(period is not None, f"stack.svg: no period for marquee row {index}")
+    if period is None or len(xs) < 2:
+        continue
+    steps = {b - a for a, b in zip(xs, xs[1:])}
+    check(len(steps) == 1, f"stack.svg row {index}: uneven tile steps {sorted(steps)}")
     if len(steps) == 1:
-        span = tiles[-1] + steps.pop()
-        for period in periods:
-            check(span % period == 0, f"stack.svg: strip {span}px does not tile evenly into {period}px periods")
-            check(span >= 1280 + period, f"stack.svg: strip {span}px leaves a gap for a {period}px period in a 1280px viewport")
+        span = xs[-1] + steps.pop()
+        check(span % period == 0, f"stack.svg row {index}: strip {span}px does not tile evenly into {period}px periods")
+        check(span >= 1280 + period, f"stack.svg row {index}: strip {span}px leaves a gap for a {period}px period in a 1280px viewport")
 
 # 7. Icon assets exist, are non-empty and are wired into the renderer.
 render_source = read(os.path.join("profile", "render.mjs"))

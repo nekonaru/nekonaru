@@ -578,8 +578,8 @@ function aboutCard(theme) {
 function stackCard(theme) {
   const groups = config.stackGroups;
   const all = groups.flatMap((group) => group.items);
-  const half = Math.ceil(all.length / 2);
-  const stripRows = [all.slice(0, half), all.slice(half)];
+  const split = groups[0] ? groups[0].items.length : Math.ceil(all.length / 2);
+  const stripRows = [all.slice(0, split), all.slice(split)];
   const parts = [heading(theme, 'STACK', 44, 50)];
   parts.push(`<text x="1236" y="50" font-size="11" fill="${theme.secondary}" text-anchor="end"><tspan fill="${theme.accent}">&gt;</tspan> stack --scroll</text>`);
   const strip = 60;
@@ -618,10 +618,11 @@ function stackCard(theme) {
   const perRow = Math.max(1, Math.floor((panelW - pad * 2 + tgap) / (tile + tgap)));
   const rowsFor = (group) => Math.ceil(group.items.length / perRow);
   const heightFor = (rows) => pad + headerH + rows * (tile + tgap) - tgap + pad;
-  const panel = (group, px, py, glyph, h) => {
+  const groupColors = [theme.accent, '#6CB6FF', '#5FD38D', '#B58CFF'];
+  const panel = (group, px, py, glyph, h, color) => {
     const out = [`<rect x="${px}" y="${py}" width="${panelW}" height="${h}" rx="14" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1.5"/>`];
     out.push(`<rect x="${px + pad}" y="${py + pad}" width="20" height="20" rx="6" fill="${theme.squares[1]}"/>`);
-    out.push(`<text x="${px + pad + 10}" y="${py + pad + 14}" font-size="9" font-weight="700" fill="${theme.accent}" text-anchor="middle">${glyph}</text>`);
+    out.push(`<text x="${px + pad + 10}" y="${py + pad + 14}" font-size="9" font-weight="700" fill="${ensureContrast(color, theme.squares[1], 4.5)}" text-anchor="middle">${glyph}</text>`);
     out.push(`<text x="${px + pad + 30}" y="${py + pad + 15}" font-size="13" font-weight="700" fill="${theme.text}">${esc(group.label)}</text>`);
     out.push(`<text x="${px + panelW - pad}" y="${py + pad + 15}" font-size="11" fill="${theme.secondary}" text-anchor="end">${group.items.length} tools</text>`);
     out.push(`<line x1="${px + pad}" y1="${py + pad + 27}" x2="${px + panelW - pad}" y2="${py + pad + 27}" stroke="${theme.border}" stroke-width="1" opacity="0.7"/>`);
@@ -637,12 +638,12 @@ function stackCard(theme) {
   const colX = [44, 44 + panelW + panelGap];
   let py = stripY + 2 * strip + stripGap + 20;
   const topH = Math.max(heightFor(rowsFor(groups[0])), heightFor(rowsFor(groups[1])));
-  parts.push(panel(groups[0], colX[0], py, glyphs[0], topH));
-  parts.push(panel(groups[1], colX[1], py, glyphs[1], topH));
+  parts.push(panel(groups[0], colX[0], py, glyphs[0], topH, groupColors[0]));
+  parts.push(panel(groups[1], colX[1], py, glyphs[1], topH, groupColors[1]));
   py += topH + panelGap;
   const bottomH = Math.max(heightFor(rowsFor(groups[2])), heightFor(rowsFor(groups[3])));
-  parts.push(panel(groups[2], colX[0], py, glyphs[2], bottomH));
-  parts.push(panel(groups[3], colX[1], py, glyphs[3], bottomH));
+  parts.push(panel(groups[2], colX[0], py, glyphs[2], bottomH, groupColors[2]));
+  parts.push(panel(groups[3], colX[1], py, glyphs[3], bottomH, groupColors[3]));
   py += bottomH;
   return { width: 1280, height: py + 22, title: 'Stack', body: parts.join(''), extraCss: css.join('') };
 }
