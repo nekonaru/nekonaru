@@ -1017,13 +1017,13 @@ ${picture('meta', 100, 'Profile views, followers, repos, joined and top language
 
 ${picture('about', 100, 'About me as a git log')}
 
-${picture('stack', 100, 'Tech stack')}
+${picture('stack', 100, 'Tech stack grouped by category: languages, web and markup, frameworks and runtime, tools and infra')}
 
-${picture('ai-orbit', 100, 'AI tool')}
+${picture('ai-orbit', 100, 'AI tools: assistants and agents orbiting the AI center')}
 
-<p align="center">${picture('stats', 49, 'GitHub stats')} ${picture('languages', 49, 'Languages')}</p>
+<p align="center">${picture('stats', 49, 'GitHub stats: commits, pull requests, issues, stars and repos')} ${picture('languages', 49, 'Language breakdown by repository size')}</p>
 
-${picture('streak', 100, 'Contribution streak')}
+${picture('streak', 100, 'Contribution calendar with the current and longest streak')}
 
 ${picture('projects-heading', 100, 'Projects')}
 
@@ -1033,7 +1033,7 @@ ${picture('projects-heading', 100, 'Projects')}
 
 <p align="center">${links}</p>
 
-${picture('footer', 100, 'Everything up-to-date')}
+${picture('footer', 100, 'Terminal footer: everything up-to-date, with a cat walking across')}
 `;
 }
 
