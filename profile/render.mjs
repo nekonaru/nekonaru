@@ -548,9 +548,8 @@ function headerCard(theme, avatar) {
 }
 
 function aboutCard(theme) {
-  const nowLabel = new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'Asia/Jakarta' });
   const entries = [
-    ...(config.now ? [{ prefix: 'now', message: config.now, date: nowLabel }] : []),
+    ...(config.now ? [{ prefix: 'now', message: config.now, date: 'now' }] : []),
     ...config.about
   ];
   const parts = [heading(theme, 'ABOUT')];
