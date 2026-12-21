@@ -626,30 +626,22 @@ function stackCard(theme) {
     out.push(`<text x="${px + pad + 30}" y="${py + pad + 15}" font-size="13" font-weight="700" fill="${theme.text}">${esc(group.label)}</text>`);
     out.push(`<text x="${px + panelW - pad}" y="${py + pad + 15}" font-size="11" fill="${theme.secondary}" text-anchor="end">${group.items.length} tools</text>`);
     out.push(`<line x1="${px + pad}" y1="${py + pad + 27}" x2="${px + panelW - pad}" y2="${py + pad + 27}" stroke="${theme.border}" stroke-width="1" opacity="0.7"/>`);
-    const blockH = rowsFor(group) * (tile + tgap) - tgap;
-    const offsetY = pad + headerH + Math.max(0, (h - pad - headerH - pad - blockH) / 2);
     group.items.forEach((item, i) => {
-      const row = Math.floor(i / perRow);
-      const count = Math.min(perRow, group.items.length - row * perRow);
-      const rowGap = count > 1 ? Math.min(20, (panelW - pad * 2 - count * tile) / (count - 1)) : tgap;
-      const rowW = count * tile + (count - 1) * rowGap;
-      const startX = px + pad + (panelW - pad * 2 - rowW) / 2;
-      const tx = startX + (i % perRow) * (tile + rowGap);
-      const ty = py + offsetY + row * (tile + tgap);
+      const tx = px + pad + (i % perRow) * (tile + tgap);
+      const ty = py + pad + headerH + Math.floor(i / perRow) * (tile + tgap);
       out.push(`<g transform="translate(${tx}, ${ty})"><rect width="${tile}" height="${tile}" rx="12" fill="${theme.bg}" stroke="${theme.border}"/>${iconFragment(item, 11, 11, 26, theme)}</g>`);
     });
     return out.join('');
   };
   const colX = [44, 44 + panelW + panelGap];
   let py = stripY + 2 * strip + stripGap + 20;
-  const topH = Math.max(heightFor(rowsFor(groups[0])), heightFor(rowsFor(groups[1])));
-  parts.push(panel(groups[0], colX[0], py, glyphs[0], topH, groupColors[0]));
-  parts.push(panel(groups[1], colX[1], py, glyphs[1], topH, groupColors[1]));
-  py += topH + panelGap;
-  const bottomH = Math.max(heightFor(rowsFor(groups[2])), heightFor(rowsFor(groups[3])));
-  parts.push(panel(groups[2], colX[0], py, glyphs[2], bottomH, groupColors[2]));
-  parts.push(panel(groups[3], colX[1], py, glyphs[3], bottomH, groupColors[3]));
-  py += bottomH;
+  const panelH = Math.max(...groups.map((group) => heightFor(rowsFor(group))));
+  parts.push(panel(groups[0], colX[0], py, glyphs[0], panelH, groupColors[0]));
+  parts.push(panel(groups[1], colX[1], py, glyphs[1], panelH, groupColors[1]));
+  py += panelH + panelGap;
+  parts.push(panel(groups[2], colX[0], py, glyphs[2], panelH, groupColors[2]));
+  parts.push(panel(groups[3], colX[1], py, glyphs[3], panelH, groupColors[3]));
+  py += panelH;
   return { width: 1280, height: py + 22, title: 'Stack', body: parts.join(''), extraCss: css.join('') };
 }
 
