@@ -629,8 +629,13 @@ function stackCard(theme) {
     const blockH = rowsFor(group) * (tile + tgap) - tgap;
     const offsetY = pad + headerH + Math.max(0, (h - pad - headerH - pad - blockH) / 2);
     group.items.forEach((item, i) => {
-      const tx = px + pad + (i % perRow) * (tile + tgap);
-      const ty = py + offsetY + Math.floor(i / perRow) * (tile + tgap);
+      const row = Math.floor(i / perRow);
+      const count = Math.min(perRow, group.items.length - row * perRow);
+      const rowGap = count > 1 ? Math.min(20, (panelW - pad * 2 - count * tile) / (count - 1)) : tgap;
+      const rowW = count * tile + (count - 1) * rowGap;
+      const startX = px + pad + (panelW - pad * 2 - rowW) / 2;
+      const tx = startX + (i % perRow) * (tile + rowGap);
+      const ty = py + offsetY + row * (tile + tgap);
       out.push(`<g transform="translate(${tx}, ${ty})"><rect width="${tile}" height="${tile}" rx="12" fill="${theme.bg}" stroke="${theme.border}"/>${iconFragment(item, 11, 11, 26, theme)}</g>`);
     });
     return out.join('');
@@ -693,8 +698,8 @@ function aiOrbitCard(theme) {
   const cy = 230;
   const groups = config.aiGroups.map((group) => group.items);
   const rings = [
-    { items: groups[0] || [], radius: 96, tile: 60, sat: 'satInner', orbit: 'orbitInner' },
-    { items: groups[1] || [], radius: 176, tile: 76, sat: 'satOuter', orbit: 'orbitOuter' }
+    { items: groups[0] || [], radius: 96, tile: 64, sat: 'satInner', orbit: 'orbitInner' },
+    { items: groups[1] || [], radius: 176, tile: 80, sat: 'satOuter', orbit: 'orbitOuter' }
   ];
   const parts = [heading(theme, 'AI TOOL', 44, 54)];
   for (let gx = 30; gx < 1280; gx += 26) {
@@ -726,8 +731,8 @@ function aiOrbitCard(theme) {
   for (const [bx, by, dx, dy] of [[36, 96, 1, 1], [1244, 96, -1, 1], [36, 404, 1, -1], [1244, 404, -1, -1]]) {
     parts.push(`<path d="M${bx} ${by + 24 * dy} L${bx} ${by} L${bx + 24 * dx} ${by}" stroke="${theme.border}" stroke-width="2" fill="none"/>`);
   }
-  parts.push(`<circle class="spin" cx="${cx}" cy="${cy}" r="${rings[1].radius}" fill="none" stroke="${theme.border}" stroke-width="2" stroke-dasharray="4 8"/>`);
-  parts.push(`<circle class="spin" cx="${cx}" cy="${cy}" r="${rings[0].radius}" fill="none" stroke="${theme.border}" stroke-width="1.5" stroke-dasharray="2 7"/>`);
+  parts.push(`<circle class="spin" cx="${cx}" cy="${cy}" r="${rings[1].radius}" fill="none" stroke="#6CB6FF" stroke-width="2" stroke-dasharray="4 8" opacity="0.5"/>`);
+  parts.push(`<circle class="spin" cx="${cx}" cy="${cy}" r="${rings[0].radius}" fill="none" stroke="${theme.accent}" stroke-width="1.5" stroke-dasharray="2 7" opacity="0.5"/>`);
   parts.push(`<g class="pop"><circle cx="${cx}" cy="${cy}" r="44" fill="${theme.squares[1]}" stroke="${theme.accent}" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="34" fill="none" stroke="${theme.accent}" stroke-width="1" opacity="0.5"/><text x="${cx}" y="${cy + 10}" font-size="30" font-weight="700" fill="${theme.text}" text-anchor="middle" letter-spacing="2">AI</text></g>`);
   for (const ring of rings) {
     parts.push(`<g class="${ring.orbit}">`);
@@ -741,8 +746,8 @@ function aiOrbitCard(theme) {
     });
     parts.push('</g>');
   }
-  parts.push(`<text x="44" y="456" font-size="11" fill="${theme.secondary}"><tspan fill="${theme.accent}">//</tspan> assistants ${groups[0].length}</text>`);
-  parts.push(`<text x="1236" y="456" font-size="11" fill="${theme.secondary}" text-anchor="end"><tspan fill="${theme.accent}">//</tspan> agents &amp; tools ${groups[1].length}</text>`);
+  parts.push(`<circle cx="44" cy="452" r="4" fill="${theme.accent}"/><text x="54" y="456" font-size="11" fill="${theme.secondary}">assistants ${groups[0].length}</text>`);
+  parts.push(`<circle cx="1108" cy="452" r="4" fill="#6CB6FF"/><text x="1118" y="456" font-size="11" fill="${theme.secondary}">agents &amp; tools ${groups[1].length}</text>`);
   return {
     width: 1280,
     height: 470,
@@ -967,8 +972,8 @@ function footerCard(theme, data) {
   const travel = end - start;
   const duration = 16;
   const css = [];
-  for (let i = 0; i < 16; i++) {
-    const x = 70 + i * 70;
+  for (let i = 0; i < 25; i++) {
+    const x = 50 + i * 45;
     const y = i % 2 === 0 ? 140 : 144;
     const appear = Math.max(0, ((x + 10 - start) / travel) * 100);
     const fadeIn = appear + 1.2;
@@ -982,12 +987,12 @@ function footerCard(theme, data) {
   css.push(`.catTraverse{animation:catTraverse ${duration}s linear infinite}`);
   css.push(`@keyframes catTraverse{from{transform:translateX(${start}px)}to{transform:translateX(${end}px)}}`);
   css.push('.catWalk{animation:catBob 12s ease-in-out infinite}');
-  css.push('@keyframes catBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}');
+  css.push('@keyframes catBob{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(-2px)}}');
   css.push('.catTail{transform-box:fill-box;transform-origin:100% 100%;animation:tailSway 12s ease-in-out infinite}');
   css.push('@keyframes tailSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}');
   css.push('.legA,.legB{transform-box:fill-box;transform-origin:top center;animation:legSwing 12s ease-in-out infinite}');
   css.push('.legB{animation-direction:reverse}');
-  css.push('@keyframes legSwing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}');
+  css.push('@keyframes legSwing{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}65%{transform:rotate(6deg) translateY(-3px)}85%{transform:rotate(-6deg) translateY(-3px)}}');
   parts.push('<g class="catTraverse"><g transform="translate(0, 78)"><g class="catWalk" fill="' + theme.squares[3] + '">');
   parts.push(`<path class="catTail" d="M16 40 C4 36 2 24 8 16" fill="none" stroke="${theme.squares[3]}" stroke-width="5" stroke-linecap="round"/>`);
   parts.push('<ellipse cx="42" cy="44" rx="28" ry="17"/>');
