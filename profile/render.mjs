@@ -17,7 +17,18 @@ const LOCAL_ICON_FILES = {
   GPT: { file: 'openai.svg', type: 'svg' },
   ChatGPT: { file: 'openai.svg', type: 'svg' },
   C: { file: 'c.svg', type: 'svg' },
-  Hermes: { file: 'hermes', type: 'png-theme' }
+  Hermes: { file: 'hermes', type: 'png-theme' },
+  Blade: { file: 'blade', type: 'png-theme', aspect: 1 },
+  Batchfile: { file: 'batchfile', type: 'png-theme', aspect: 1 },
+  Codex: { file: 'codex', type: 'png-theme', aspect: 1 },
+  GDScript: { file: 'gdscript', type: 'png-theme', aspect: 1 },
+  'Gemini CLI': { file: 'gemini-cli', type: 'png-theme', aspect: 1 },
+  Grok: { file: 'grok', type: 'png-theme', aspect: 1 },
+  Nix: { file: 'nix', type: 'png-theme', aspect: 1 },
+  PowerShell: { file: 'powershell', type: 'png-theme', aspect: 1 },
+  Shell: { file: 'shell', type: 'png-theme', aspect: 1 },
+  'Objective-C': { file: 'objective-c', type: 'png-theme', aspect: 1 },
+  Pi: { file: 'pi', type: 'png-theme', aspect: 1 }
 };
 const localIcons = {};
 for (const [key, entry] of Object.entries(LOCAL_ICON_FILES)) {
@@ -116,7 +127,6 @@ const SIMPLE_ICONS = {
   Cursor: icons.siCursor,
   Ollama: icons.siOllama,
   'Hugging Face': icons.siHuggingface,
-  Pi: icons.siPi,
   VSCode: null
 };
 
@@ -424,7 +434,7 @@ function localIconFragment(name, x, y, size, theme) {
   if (entry.type === 'png-theme') {
     const data = asset[theme.name === 'dark' ? 'dark' : 'light'];
     if (!data) return null;
-    const w = size * 0.69;
+    const w = size * (entry.aspect || 0.69);
     return `<image href="data:image/png;base64,${data}" x="${(x + (size - w) / 2).toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${size}"/>`;
   }
   const box = (asset.match(/viewBox="([\d.\s-]+)"/)?.[1] || '0 0 24 24').trim().split(/\s+/).map(Number);
@@ -448,9 +458,6 @@ function monogramFragment(name, x, y, size, theme, round = false) {
 function iconFragment(name, x, y, size, theme, round = false) {
   const local = localIconFragment(name, x, y, size, theme);
   if (local) return local;
-  if (name === 'PowerShell') {
-    return `<g transform="translate(${x}, ${y})"><rect width="${size}" height="${size}" rx="${size * 0.22}" fill="#5391FE"/><text x="${size / 2}" y="${size * 0.68}" font-family="'ProfileMono',monospace" font-size="${size * 0.44}" font-weight="700" fill="#FFFFFF" text-anchor="middle">&gt;_</text></g>`;
-  }
   if (name === 'VS Code') {
     return `<g transform="translate(${x}, ${y})" fill="none" stroke="#58A6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L3 12 L9 19"/><path d="M15 5 L21 12 L15 19"/></g>`;
   }
