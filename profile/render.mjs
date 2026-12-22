@@ -698,7 +698,7 @@ function aiOrbitCard(theme) {
   const groups = config.aiGroups.map((group) => group.items);
   const rings = [
     { items: groups[0] || [], radius: 96, tile: 64, sat: 'satInner', orbit: 'orbitInner' },
-    { items: groups[1] || [], radius: 176, tile: 80, sat: 'satOuter', orbit: 'orbitOuter' }
+    { items: groups[1] || [], radius: 176, tile: 64, sat: 'satOuter', orbit: 'orbitOuter' }
   ];
   const parts = [heading(theme, 'AI TOOL', 44, 54)];
   for (let gx = 30; gx < 1280; gx += 26) {
@@ -741,7 +741,7 @@ function aiOrbitCard(theme) {
       const y = cy + ring.radius * Math.sin(angle);
       const half = ring.tile / 2;
       const iconSize = ring.tile * 0.4;
-      parts.push(`<g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})"><g class="${ring.sat}"><circle r="${half}" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="2"/>${iconFragment(tool, -iconSize / 2, -half + 7, iconSize, theme, true)}<text y="${half - 11}" font-size="8.5" fill="${theme.text}" text-anchor="middle">${esc(tool)}</text></g></g>`);
+      parts.push(`<g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})"><g class="${ring.sat}"><circle r="${half}" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="2"/>${iconFragment(tool, -iconSize / 2, -half + 6, iconSize, theme, true)}<text y="${half - 10}" font-size="8.5" fill="${theme.text}" text-anchor="middle">${esc(tool)}</text></g></g>`);
     });
     parts.push('</g>');
   }
