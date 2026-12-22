@@ -555,11 +555,7 @@ function headerCard(theme, avatar) {
 }
 
 function aboutCard(theme) {
-  const currentMonth = new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'Asia/Jakarta' });
-  const entries = [
-    ...(config.now ? [{ prefix: 'now', message: config.now, date: 'now' }] : []),
-    ...config.about.map((item) => item.date === currentMonth ? { ...item, date: '' } : item)
-  ];
+  const entries = config.about.map((item, i) => i === 0 ? { ...item, prefix: 'now', date: 'now' } : item);
   const parts = [heading(theme, 'ABOUT')];
   const xLine = 92;
   const y0 = 92;
