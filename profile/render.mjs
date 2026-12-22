@@ -555,9 +555,10 @@ function headerCard(theme, avatar) {
 }
 
 function aboutCard(theme) {
+  const currentMonth = new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'Asia/Jakarta' });
   const entries = [
     ...(config.now ? [{ prefix: 'now', message: config.now, date: 'now' }] : []),
-    ...config.about
+    ...config.about.map((item) => item.date === currentMonth ? { ...item, date: '' } : item)
   ];
   const parts = [heading(theme, 'ABOUT')];
   const xLine = 92;
@@ -572,7 +573,7 @@ function aboutCard(theme) {
     parts.push(`<circle class="fade" cx="${xLine}" cy="${y}" r="7" fill="${theme.bg}" stroke="${theme.accent}" stroke-width="3"/>`);
     parts.push(`<text class="fade" x="124" y="${y + 5}" font-size="17" fill="${theme.accent}">${hash(item.message)}</text>`);
     parts.push(`<text class="fade" x="222" y="${y + 5}" font-size="17" fill="${theme.text}"><tspan fill="${prefixColor}">${esc(item.prefix)}:</tspan> ${esc(item.message)}${suffix}</text>`);
-    parts.push(`<text class="fade" x="1232" y="${y + 5}" font-size="14" fill="${theme.secondary}" text-anchor="end">${esc(item.date)}</text>`);
+    if (item.date) parts.push(`<text class="fade" x="1232" y="${y + 5}" font-size="14" fill="${theme.secondary}" text-anchor="end">${esc(item.date)}</text>`);
   });
   return {
     width: 1280,
