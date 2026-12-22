@@ -555,7 +555,7 @@ function headerCard(theme, avatar) {
 }
 
 function aboutCard(theme) {
-  const entries = config.about.map((item, i) => i === 0 ? { ...item, prefix: 'now', date: 'now' } : item);
+  const entries = config.about.map((item, i) => i === 0 ? { ...item, prefix: 'now' } : item);
   const parts = [heading(theme, 'ABOUT')];
   const xLine = 92;
   const y0 = 92;
