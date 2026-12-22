@@ -14,7 +14,6 @@ const quotes = JSON.parse(await fs.readFile(path.join(here, 'quotes.json'), 'utf
 const LOCAL_ICON_FILES = {
   'C#': { file: 'csharp.svg', type: 'svg' },
   Java: { file: 'java.svg', type: 'svg' },
-  GPT: { file: 'openai.svg', type: 'svg' },
   ChatGPT: { file: 'openai.svg', type: 'svg' },
   C: { file: 'c.svg', type: 'svg' },
   Hermes: { file: 'hermes', type: 'png-theme' },
@@ -116,18 +115,15 @@ const SIMPLE_ICONS = {
   Svelte: icons.siSvelte,
   HTML: icons.siHtml5,
   CSS: icons.siCss,
-  Blade: icons.siLaravel,
   PLpgSQL: icons.siPostgresql,
   CMake: icons.siCmake,
   Makefile: icons.siMake,
   Dockerfile: icons.siDocker,
-  Shell: icons.siGnubash,
   Perplexity: icons.siPerplexity,
   'GitHub Copilot': icons.siGithubcopilot,
   Cursor: icons.siCursor,
   Ollama: icons.siOllama,
   'Hugging Face': icons.siHuggingface,
-  VSCode: null
 };
 
 const LANGUAGE_COLORS = {
@@ -445,7 +441,6 @@ function localIconFragment(name, x, y, size, theme) {
     if (hex.toLowerCase() === '#ffffff') return `fill="${hex}"`;
     return `fill="${ensureContrast(hex, theme.squares[0], 3)}"`;
   });
-  if (name === 'GPT') inner = inner.replace(/fill="black"/g, `fill="${theme.text}"`);
   return `<g transform="translate(${x}, ${y}) scale(${scale.toFixed(4)})">${inner}</g>`;
 }
 
@@ -458,9 +453,6 @@ function monogramFragment(name, x, y, size, theme, round = false) {
 function iconFragment(name, x, y, size, theme, round = false) {
   const local = localIconFragment(name, x, y, size, theme);
   if (local) return local;
-  if (name === 'VS Code') {
-    return `<g transform="translate(${x}, ${y})" fill="none" stroke="#58A6FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 L3 12 L9 19"/><path d="M15 5 L21 12 L15 19"/></g>`;
-  }
   const icon = SIMPLE_ICONS[name];
   if (!icon) return monogramFragment(name, x, y, size, theme, round);
   const scale = size / 24;
@@ -738,7 +730,7 @@ function aiOrbitCard(theme) {
       const y = cy + ring.radius * Math.sin(angle);
       const half = ring.tile / 2;
       const iconSize = ring.tile * 0.4;
-      parts.push(`<g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})"><g class="${ring.sat}"><circle r="${half}" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="2"/>${iconFragment(tool, -iconSize / 2, -half + 6, iconSize, theme, true)}<text y="${half - 10}" font-size="8.5" fill="${theme.text}" text-anchor="middle">${esc(tool)}</text></g></g>`);
+      parts.push(`<g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})"><g class="${ring.sat}"><circle r="${half}" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="2"/>${iconFragment(tool, -iconSize / 2, -half + 6, iconSize, theme, true)}${tool.length > 10 && tool.includes(" ") ? `<text font-size="7.5" fill="${theme.text}" text-anchor="middle">${tool.split(" ").map((line, li) => `<tspan x="0" y="${half - 14 + li * 9}">${esc(line)}</tspan>`).join("")}</text>` : `<text y="${half - 10}" font-size="8.5" fill="${theme.text}" text-anchor="middle">${esc(tool)}</text>`}</g></g>`);
     });
     parts.push('</g>');
   }
