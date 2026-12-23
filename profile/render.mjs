@@ -548,7 +548,7 @@ function headerCard(theme, avatar) {
 
 function aboutCard(theme) {
   const entries = config.about.map((item, i) => i === 0 ? { ...item, prefix: 'now' } : item);
-  const parts = [heading(theme, 'ABOUT')];
+  const parts = [heading(theme, 'ABOUT', 44, 50)];
   const xLine = 92;
   const y0 = 92;
   const step = 46;
@@ -689,7 +689,7 @@ function aiOrbitCard(theme) {
     { items: groups[0] || [], radius: 96, tile: 64, sat: 'satInner', orbit: 'orbitInner' },
     { items: groups[1] || [], radius: 176, tile: 64, sat: 'satOuter', orbit: 'orbitOuter' }
   ];
-  const parts = [heading(theme, 'AI TOOL', 44, 54)];
+  const parts = [heading(theme, 'AI TOOL', 44, 50)];
   for (let gx = 30; gx < 1280; gx += 26) {
     for (let gy = 110; gy < 420; gy += 26) {
       const d = Math.hypot(gx - cx, gy - cy);
@@ -755,7 +755,7 @@ function statsCard(theme, data) {
     ['Repos', stats.repos, '#F2B84B']
   ];
   const maxValue = Math.max(...metrics.map(([, value]) => value), 1);
-  const parts = [heading(theme, 'STATS', 32, 54, data.sample, 586)];
+  const parts = [heading(theme, 'STATS', 32, 50, data.sample, 586)];
   const xLine = 44;
   const y0 = 100;
   const step = 48;
@@ -788,7 +788,7 @@ function languagesCard(theme, data) {
     const largest = percentages.indexOf(Math.max(...percentages));
     percentages[largest] = Math.round((percentages[largest] + residual) * 10) / 10;
   }
-  const parts = [heading(theme, 'LANGUAGES', 32, 54, data.sample)];
+  const parts = [heading(theme, 'LANGUAGES', 32, 50, data.sample)];
   if (!data.sample) parts.push(`<text x="598" y="54" font-size="12" fill="${theme.secondary}" text-anchor="end">${sorted.length} tracked</text>`);
   const meterX = 170;
   const meterSize = 10;
@@ -817,7 +817,7 @@ function streakCard(theme, data) {
   const quantile = (p) => active.length ? active[Math.min(active.length - 1, Math.round((active.length - 1) * p))] : 0;
   const thresholds = [quantile(0.25), quantile(0.5), quantile(0.75)];
   const levelFor = (count) => count === 0 ? 0 : Math.min(4, 1 + thresholds.filter((threshold) => count > threshold).length);
-  const parts = [heading(theme, 'STREAK', 44, 54, data.sample)];
+  const parts = [heading(theme, 'STREAK', 44, 50, data.sample)];
   const cell = 12;
   const gap = 3;
   const x0 = 44;
@@ -921,7 +921,7 @@ function projectCard(theme, project) {
 }
 
 function projectsHeading(theme) {
-  const parts = [heading(theme, 'PROJECTS')];
+  const parts = [heading(theme, 'PROJECTS', 44, 50)];
   for (let i = 0; i < 18; i++) {
     parts.push(square(900 + i * 18, 38, 11, theme.squares[1 + (i % 4)], 0));
   }
