@@ -30,12 +30,15 @@ def check(condition, message):
 
 
 # 1. Every SVG parses and the root looks like a card.
-card_files = sorted(glob.glob(os.path.join("profile", "cards", "*", "*.svg")))
+desktop_files = sorted(glob.glob(os.path.join("profile", "cards", "*", "*.svg")))
+mobile_files = sorted(glob.glob(os.path.join("profile", "cards", "mobile", "*", "*.svg")))
+card_files = desktop_files + mobile_files
 by_theme = {}
-for path in card_files:
+for path in desktop_files:
     theme = os.path.basename(os.path.dirname(path))
     name = os.path.basename(path)[:-4]
     by_theme.setdefault(theme, set()).add(name)
+for path in card_files:
     try:
         tree = ET.parse(path)
     except ET.ParseError as error:
@@ -49,7 +52,7 @@ for path in card_files:
     check(root.find("{http://www.w3.org/2000/svg}title") is not None, f"{path}: missing <title>")
 
 check(len(card_files) > 0, "no card SVG files found")
-notes.append(f"cards: {len(card_files)} SVG across {len(by_theme)} themes")
+notes.append(f"cards: {len(desktop_files)} desktop + {len(mobile_files)} mobile SVG")
 
 # 2. Light and dark sets are identical.
 if set(by_theme) == {"light", "dark"}:
@@ -71,6 +74,21 @@ for block in re.findall(r"<picture>(.*?)</picture>", readme, re.S):
     if light and dark:
         check(light.group(1) == dark.group(1), f"picture themes mismatch: {light.group(1)} vs {dark.group(1)}")
     check('alt="' in block and 'alt=""' not in block, f"picture for {light.group(1) if light else '?'} missing alt text")
+
+# 3b. Mobile variants mirror the desktop set and the README sources.
+mobile_by_theme = {}
+for path in mobile_files:
+    theme = os.path.basename(os.path.dirname(path))
+    name = os.path.basename(path)[:-4]
+    mobile_by_theme.setdefault(theme, set()).add(name)
+if mobile_files:
+    check(set(mobile_by_theme) == {"light", "dark"}, f"mobile themes: {sorted(mobile_by_theme)}")
+    check(mobile_by_theme.get("light") == mobile_by_theme.get("dark"), "mobile light/dark card sets differ")
+    check(mobile_by_theme.get("light", set()) <= rendered, f"mobile cards without a desktop counterpart: {sorted(mobile_by_theme.get('light', set()) - rendered)}")
+    mobile_light = set(re.findall(r"\./profile/cards/mobile/light/([A-Za-z0-9_.-]+)\.svg", readme))
+    mobile_dark = set(re.findall(r"\./profile/cards/mobile/dark/([A-Za-z0-9_.-]+)\.svg", readme))
+    check(mobile_light == mobile_dark, f"mobile sources mismatch: {sorted(mobile_light ^ mobile_dark)}")
+    check(mobile_light == mobile_by_theme.get("light", set()), f"mobile README refs differ: {sorted(mobile_light ^ mobile_by_theme.get('light', set()))}")
 
 # 4. No em dash or en dash anywhere in sources or generated text.
 dash_files = [

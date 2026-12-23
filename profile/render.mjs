@@ -435,6 +435,19 @@ function iconColor(icon, theme) {
   return ensureContrast(color, theme.squares[0]);
 }
 
+function aboutPrefixColor(theme, prefix) {
+  const base = { now: '#F2B84B', learn: '#6CB6FF', explore: '#B58CFF', build: '#5FD38D', ship: theme.accent, start: theme.secondary };
+  return ensureContrast(base[prefix] || theme.secondary, theme.bg, 4.5);
+}
+
+function catFigure(theme) {
+  return `<g class="catWalk" fill="${theme.squares[3]}"><path class="catTail" d="M16 40 C4 36 2 24 8 16" fill="none" stroke="${theme.squares[3]}" stroke-width="5" stroke-linecap="round"/><ellipse cx="42" cy="44" rx="28" ry="17"/><g class="legA"><rect x="22" y="54" width="5" height="18" rx="2.5"/></g><g class="legB"><rect x="32" y="54" width="5" height="18" rx="2.5"/></g><g class="legB"><rect x="48" y="54" width="5" height="18" rx="2.5"/></g><g class="legA"><rect x="58" y="54" width="5" height="18" rx="2.5"/></g><circle cx="70" cy="28" r="14"/><path d="M58 20 L54 5 L66 15 Z"/><path d="M80 20 L84 5 L72 15 Z"/></g>`;
+}
+
+function pawFigure(theme, x, y, rotation, opacity, className = '') {
+  return `<g${className ? ` class="${className}"` : ''} transform="translate(${x}, ${y}) rotate(${rotation})" fill="${theme.squares[2]}" opacity="${opacity}"><ellipse cx="-6" cy="-4" rx="2.2" ry="3"/><ellipse cx="-2" cy="-7" rx="2.2" ry="3"/><ellipse cx="3" cy="-7" rx="2.2" ry="3"/><ellipse cx="7" cy="-4" rx="2.2" ry="3"/><ellipse cx="0.5" cy="1" rx="4.4" ry="3.4"/></g>`;
+}
+
 function localIconFragment(name, x, y, size, theme) {
   const entry = LOCAL_ICON_FILES[name];
   const asset = entry ? localIcons[name] : null;
@@ -564,11 +577,10 @@ function aboutCard(theme) {
   const xLine = 92;
   const y0 = 92;
   const step = 46;
-  const prefixBase = { now: '#F2B84B', learn: '#6CB6FF', explore: '#B58CFF', build: '#5FD38D', ship: theme.accent, start: theme.secondary };
   parts.push(`<path class="draw" d="M${xLine} ${y0 - 12} V${y0 + step * (entries.length - 1) + 10}" stroke="${theme.accent}" stroke-width="3" fill="none"/>`);
   entries.forEach((item, i) => {
     const y = y0 + i * step;
-    const prefixColor = ensureContrast(prefixBase[item.prefix] || theme.secondary, theme.bg, 4.5);
+    const prefixColor = aboutPrefixColor(theme, item.prefix);
     const suffix = i === 0 ? ' (HEAD -> main)' : '';
     parts.push(`<circle class="fade" cx="${xLine}" cy="${y}" r="7" fill="${theme.bg}" stroke="${theme.accent}" stroke-width="3"/>`);
     parts.push(`<text class="fade" x="124" y="${y + 5}" font-size="17" fill="${theme.accent}">${hash(item.message)}</text>`);
@@ -987,24 +999,12 @@ function footerCard(theme, data) {
     const gone = Math.min(100, fadeOut + 2);
     css.push(`@keyframes pawFade${i}{0%,${appear.toFixed(2)}%{opacity:0}${(appear + 0.6).toFixed(2)}%{opacity:0.35}${fadeIn.toFixed(2)}%{opacity:0.7}${hold.toFixed(2)}%{opacity:0.7}${fadeOut.toFixed(2)}%{opacity:0.4}${gone.toFixed(2)}%{opacity:0}100%{opacity:0}}`);
     css.push(`.paw${i}{animation:pawFade${i} ${duration}s linear infinite}`);
-    parts.push(`<g class="paw${i}" transform="translate(${x}, ${y}) rotate(${i % 2 === 0 ? -8 : 8})" fill="${theme.squares[2]}" opacity="0"><ellipse cx="-5" cy="-3" rx="1.8" ry="2.4"/><ellipse cx="-1.8" cy="-5.5" rx="1.8" ry="2.4"/><ellipse cx="1.8" cy="-5.5" rx="1.8" ry="2.4"/><ellipse cx="5" cy="-3" rx="1.8" ry="2.4"/><ellipse cx="0" cy="0.8" rx="3.4" ry="2.6"/></g>`);
+    parts.push(pawFigure(theme, x, y, i % 2 === 0 ? -8 : 8, 0, `paw${i}`));
   }
   css.push(`.catTraverse{animation:catTraverse ${duration}s linear infinite}`);
   css.push(`@keyframes catTraverse{from{transform:translateX(${start}px)}to{transform:translateX(${end}px)}}`);
-  css.push('.catWalk{animation:catBob 12s ease-in-out infinite}');
-  css.push('@keyframes catBob{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(-2px)}}');
-  css.push('.catTail{transform-box:fill-box;transform-origin:100% 100%;animation:tailSway 12s ease-in-out infinite}');
-  css.push('@keyframes tailSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}');
-  css.push('.legA,.legB{transform-box:fill-box;transform-origin:top center;animation:legSwing 12s ease-in-out infinite}');
-  css.push('.legB{animation-direction:reverse}');
-  css.push('@keyframes legSwing{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}65%{transform:rotate(6deg) translateY(-3px)}85%{transform:rotate(-6deg) translateY(-3px)}}');
-  parts.push('<g class="catTraverse"><g transform="translate(0, 78)"><g class="catWalk" fill="' + theme.squares[3] + '">');
-  parts.push(`<path class="catTail" d="M16 40 C4 36 2 24 8 16" fill="none" stroke="${theme.squares[3]}" stroke-width="5" stroke-linecap="round"/>`);
-  parts.push('<ellipse cx="42" cy="44" rx="28" ry="17"/>');
-  parts.push('<g class="legA"><rect x="22" y="54" width="5" height="18" rx="2.5"/></g><g class="legB"><rect x="32" y="54" width="5" height="18" rx="2.5"/></g><g class="legB"><rect x="48" y="54" width="5" height="18" rx="2.5"/></g><g class="legA"><rect x="58" y="54" width="5" height="18" rx="2.5"/></g>');
-  parts.push('<circle cx="70" cy="28" r="14"/>');
-  parts.push('<path d="M58 20 L54 5 L66 15 Z"/><path d="M80 20 L84 5 L72 15 Z"/>');
-  parts.push('</g></g></g>');
+  css.push(CAT_CSS);
+  parts.push(`<g class="catTraverse"><g transform="translate(0, 78)">${catFigure(theme)}</g></g>`);
 
   return {
     width: 1280,
@@ -1095,8 +1095,127 @@ function guestbookCard(theme) {
   return { width: 1280, height: y0 + step * (entries.length - 1) + 40, title: 'Guestbook', body: parts.join('') };
 }
 
+const MOBILE_CARDS = ['about', 'stack', 'ai-orbit', 'stats', 'languages', 'streak', 'footer'];
+
+const CAT_CSS = '.catWalk{animation:catBob 12s ease-in-out infinite}@keyframes catBob{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(-2px)}}.catTail{transform-box:fill-box;transform-origin:100% 100%;animation:tailSway 12s ease-in-out infinite}@keyframes tailSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}.legA,.legB{transform-box:fill-box;transform-origin:top center;animation:legSwing 12s ease-in-out infinite}.legB{animation-direction:reverse}@keyframes legSwing{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}65%{transform:rotate(6deg) translateY(-3px)}85%{transform:rotate(-6deg) translateY(-3px)}}';
+
+function mobileCard(theme, title, blocks) {
+  const width = 420;
+  const pad = 22;
+  const right = width - pad;
+  const parts = [];
+  let y = 32;
+  parts.push(`<text x="${pad}" y="${y}" font-size="15" font-weight="700" letter-spacing="2" fill="${theme.text}">${esc(title)}</text>`);
+  y += 14;
+  parts.push(`<line x1="${pad}" y1="${y}" x2="${right}" y2="${y}" stroke="${theme.border}" stroke-width="1.5"/>`);
+  y += 20;
+  for (const block of blocks) {
+    if (block.kind === 'row') {
+      parts.push(`<text x="${pad}" y="${y}" font-size="11" fill="${theme.accent}">${hash(block.text)}</text>`);
+      parts.push(`<text x="${pad + 66}" y="${y}" font-size="11" font-weight="700" fill="${block.color || theme.accent}">${esc(block.prefix)}:</text>`);
+      if (block.right) parts.push(`<text x="${right}" y="${y}" font-size="10" fill="${theme.secondary}" text-anchor="end">${esc(block.right)}</text>`);
+      y += 16;
+      for (const line of wrap(block.text, Math.floor((right - pad - 10) / 7.2)).slice(0, 3)) {
+        parts.push(`<text x="${pad + 10}" y="${y}" font-size="12" fill="${theme.text}">${esc(line)}</text>`);
+        y += 16;
+      }
+      y += 10;
+    } else if (block.kind === 'label') {
+      parts.push(`<text x="${pad}" y="${y}" font-size="10" font-weight="700" letter-spacing="1.5" fill="${theme.secondary}">${esc(block.text.toUpperCase())}</text>`);
+      if (block.right) parts.push(`<text x="${right}" y="${y}" font-size="9" fill="${theme.secondary}" text-anchor="end">${esc(block.right)}</text>`);
+      y += 15;
+    } else if (block.kind === 'chips') {
+      let x = pad;
+      for (const item of block.items) {
+        const w = Math.round(16 + item.length * 5.7 + 8);
+        if (x + w > right) { x = pad; y += 25; }
+        parts.push(`<g transform="translate(${x}, ${y - 11})"><rect width="${w}" height="20" rx="6" fill="${theme.squares[0]}" stroke="${theme.border}"/><circle cx="8" cy="10" r="2.5" fill="${block.color || theme.accent}"/><text x="15" y="13.5" font-size="9.5" fill="${theme.text}">${esc(item)}</text></g>`);
+        x += w + 6;
+      }
+      y += 25;
+    } else if (block.kind === 'meter') {
+      parts.push(`<text x="${pad}" y="${y}" font-size="11" fill="${theme.text}">${esc(block.label)}</text>`);
+      parts.push(`<text x="${right}" y="${y}" font-size="10" fill="${theme.secondary}" text-anchor="end">${esc(block.value)}</text>`);
+      const filled = Math.max(block.pct > 0 ? 1 : 0, Math.round((block.pct / 100) * 12));
+      for (let i = 0; i < 12; i++) parts.push(square(pad + i * 14, y + 5, 10, i < filled ? block.color : theme.squares[0], 0, 'pop', 1, i < filled ? 'none' : theme.border));
+      y += 28;
+    }
+  }
+  return { width, height: y + 8, title, body: parts.join('') };
+}
+
+function mobileFooterCard(theme, data) {
+  const at = data.fetchedAt ? new Date(data.fetchedAt) : null;
+  const stamp = data.sample || !at
+    ? 'sample data'
+    : `${at.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Jakarta' })} WIB`;
+  const parts = [];
+  parts.push(`<text x="22" y="32" font-size="14" fill="${theme.text}"><tspan fill="${theme.accent}">$</tspan> git push origin main</text>`);
+  parts.push(`<rect class="blink" x="198" y="21" width="8" height="15" rx="1.5" fill="${theme.accent}"/>`);
+  parts.push(`<text x="22" y="52" font-size="9" fill="${theme.accent}"><tspan fill="${theme.secondary}">${hash('footer')}</tspan> Everything up-to-date</text>`);
+  parts.push(`<text x="398" y="52" font-size="9" fill="${theme.secondary}" text-anchor="end">${esc(stamp)}</text>`);
+  parts.push(`<line x1="22" y1="120" x2="398" y2="120" stroke="${theme.border}" stroke-width="2" stroke-linecap="round"/>`);
+  for (let i = 0; i < 8; i++) {
+    parts.push(pawFigure(theme, 300 - i * 38, 112 + (i % 2 === 0 ? 0 : 4), i % 2 === 0 ? -8 : 8, Math.max(0.08, 0.7 - i * 0.07)));
+  }
+  parts.push(`<g transform="translate(320, 48)">${catFigure(theme)}</g>`);
+  return {
+    width: 420,
+    height: 140,
+    title: 'Footer',
+    body: parts.join(''),
+    extraCss: '.blink{animation:blink 1s steps(1) infinite}@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}' + CAT_CSS
+  };
+}
+
+function mobileCards(theme, data) {
+  const cards = {};
+  const entries = config.about.map((item, i) => i === 0 ? { ...item, prefix: 'now' } : item);
+  cards.about = mobileCard(theme, 'About', entries.map((item) => ({ kind: 'row', prefix: item.prefix, color: aboutPrefixColor(theme, item.prefix), text: item.message, right: item.date })));
+  const groupColors = [theme.accent, '#6CB6FF', '#5FD38D', '#B58CFF'];
+  const stackBlocks = [];
+  config.stackGroups.forEach((group, i) => {
+    stackBlocks.push({ kind: 'label', text: group.label, right: `${group.items.length} tools` });
+    stackBlocks.push({ kind: 'chips', items: group.items, color: groupColors[i % groupColors.length] });
+  });
+  cards.stack = mobileCard(theme, 'Stack', stackBlocks);
+  const aiBlocks = [];
+  config.aiGroups.forEach((group, i) => {
+    aiBlocks.push({ kind: 'label', text: group.label, right: `${group.items.length} tools` });
+    aiBlocks.push({ kind: 'chips', items: group.items, color: i === 0 ? theme.accent : '#6CB6FF' });
+  });
+  cards['ai-orbit'] = mobileCard(theme, 'AI tool', aiBlocks);
+  const stats = data.stats;
+  const metrics = [['Commits', stats.commits, theme.accent], ['PR', stats.pullRequests, '#6CB6FF'], ['Issues', stats.issues, '#B58CFF'], ['Stars', stats.stars, '#5FD38D'], ['Repos', stats.repos, '#F2B84B']];
+  const maxMetric = Math.max(...metrics.map(([, value]) => value), 1);
+  cards.stats = mobileCard(theme, 'Stats', metrics.map(([label, value, color]) => ({ kind: 'meter', label, value: value.toLocaleString('en-US'), pct: (value / maxMetric) * 100, color: ensureContrast(color, theme.bg, 3) })));
+  const sorted = [...(data.languages || [])].sort((a, b) => b.size - a.size);
+  const total = sorted.reduce((sum, lang) => sum + lang.size, 0) || 1;
+  const rows = sorted.slice(0, 6);
+  const rest = sorted.slice(6);
+  if (rest.length) rows.push({ name: 'Other', size: rest.reduce((sum, lang) => sum + lang.size, 0), color: theme.secondary });
+  const pcts = rows.map((lang) => Math.round((lang.size / total) * 1000) / 10);
+  const residual = Math.round((100 - pcts.reduce((a, b) => a + b, 0)) * 10) / 10;
+  if (pcts.length) { const top = pcts.indexOf(Math.max(...pcts)); pcts[top] = Math.round((pcts[top] + residual) * 10) / 10; }
+  cards.languages = mobileCard(theme, 'Languages', rows.map((lang, i) => ({ kind: 'meter', label: lang.name, value: `${pcts[i]}%`, pct: pcts[i], color: ensureContrast(lang.color || LANGUAGE_COLORS[lang.name] || theme.accent, theme.bg, 3) })));
+  const days = data.calendar.days;
+  const computed = streaksFor(days);
+  cards.streak = mobileCard(theme, 'Streak', [
+    { kind: 'row', prefix: 'total', color: theme.squares[3], text: `${data.calendar.totalContributions.toLocaleString('en-US')} contributions`, right: `${fmtDate(days[0]?.date || '')} - Present` },
+    { kind: 'row', prefix: 'current', color: theme.accent, text: `${computed.current.length} days`, right: `${computed.current.start ? fmtDate(computed.current.start) : '-'} - ${computed.current.end ? fmtDate(computed.current.end) : '-'}` },
+    { kind: 'row', prefix: 'longest', color: '#6CB6FF', text: `${computed.longest.length} days`, right: `${computed.longest.start ? fmtDate(computed.longest.start) : '-'} - ${computed.longest.end ? fmtDate(computed.longest.end) : '-'}` }
+  ]);
+  cards.footer = mobileFooterCard(theme, data);
+  return cards;
+}
+
 function picture(name, width, alt) {
-  return `<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/${name}.svg"><img src="./profile/cards/light/${name}.svg" width="${width}%" alt="${esc(alt)}"></picture>`;
+  const mobile = MOBILE_CARDS.includes(name);
+  const sources = [];
+  if (mobile) sources.push(`<source media="(prefers-color-scheme: dark) and (max-width: 768px)" srcset="./profile/cards/mobile/dark/${name}.svg">`);
+  sources.push(`<source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/${name}.svg">`);
+  if (mobile) sources.push(`<source media="(max-width: 768px)" srcset="./profile/cards/mobile/light/${name}.svg">`);
+  return `<picture>${sources.join('')}<img src="./profile/cards/light/${name}.svg" width="${width}%" alt="${esc(alt)}"></picture>`;
 }
 
 function readme() {
@@ -1143,13 +1262,16 @@ function previewHtml() {
     'footer'
   ];
   const section = (theme) => names.map((name) => `<img src="./cards/${theme}/${name}.svg" alt="${name}">`).join('\n');
+  const mobileSection = (theme) => MOBILE_CARDS.map((name) => `<img src="./cards/mobile/${theme}/${name}.svg" alt="${name}-mobile">`).join('\n');
   return `<!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Profile cards preview</title>
-<style>body{margin:0;font-family:monospace}.wrap{max-width:852px;margin:0 auto;padding:24px}.dark{background:#0d1117;color:#FBF3EC}.light{background:#ffffff;color:#1E0B0C}img{display:block;width:100%;height:auto;margin:0 0 18px}</style></head>
+<style>body{margin:0;font-family:monospace}.wrap{max-width:852px;margin:0 auto;padding:24px}.wrap.mobile{max-width:420px}.dark{background:#0d1117;color:#FBF3EC}.light{background:#ffffff;color:#1E0B0C}img{display:block;width:100%;height:auto;margin:0 0 18px}</style></head>
 <body>
 <section class="light"><div class="wrap"><h1>Light</h1>${section('light')}</div></section>
 <section class="dark"><div class="wrap"><h1>Dark</h1>${section('dark')}</div></section>
+<section class="light"><div class="wrap mobile"><h1>Mobile light</h1>${mobileSection('light')}</div></section>
+<section class="dark"><div class="wrap mobile"><h1>Mobile dark</h1>${mobileSection('dark')}</div></section>
 </body></html>
 `;
 }
@@ -1183,6 +1305,12 @@ async function main() {
     for (const [name, card] of cards) {
       const svg = await makeCard(theme, card.width, card.height, card.title, card.body, '', 12, card.extraCss || '');
       await fs.writeFile(path.join(cardsDir, theme.name, `${name}.svg`), svg);
+    }
+    const mobileDir = path.join(cardsDir, 'mobile', theme.name);
+    await fs.mkdir(mobileDir, { recursive: true });
+    for (const [name, card] of Object.entries(mobileCards(theme, data))) {
+      const svg = await makeCard(theme, card.width, card.height, card.title, card.body, '', 12, card.extraCss || '');
+      await fs.writeFile(path.join(mobileDir, `${name}.svg`), svg);
     }
   }
 
