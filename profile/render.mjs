@@ -1276,6 +1276,7 @@ function readme() {
   const projectPictures = projects.map((project) => `<a href="${project.url}">${picture(`project-${project.name}`, 49, `${project.name}: ${project.description}`)}</a>`);
   const linkWidth = Math.min(23, Math.floor(100 / config.links.length) - 1);
   const links = config.links.map((link, i) => `<a href="${link.href}">${picture(`link-${i}`, linkWidth, `${link.label}: ${link.href}`)}</a>`).join(' ');
+  const guestbookLink = `<a href="https://github.com/${config.username}/${config.username}/issues/new?template=guestbook.yml">${picture('guestbook', 100, 'Guestbook messages from visitors, open an issue to sign it')}</a>`;
   return `${picture('header', 100, `${config.fullName} profile header`)}
 
 ${picture('meta', 100, 'Profile views, followers, repos, joined and top language')}
@@ -1300,7 +1301,7 @@ ${picture('projects-heading', 100, 'Projects')}
 
 <p align="center">${links}</p>
 
-${picture('guestbook', 100, 'Guestbook messages from visitors')}
+${guestbookLink}
 
 ${picture('footer', 100, 'Terminal footer: everything up-to-date, with a cat walking across')}
 `;
