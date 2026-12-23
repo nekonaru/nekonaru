@@ -1015,6 +1015,53 @@ function footerCard(theme, data) {
   };
 }
 
+function arcadeCard(theme, data) {
+  const days = data.calendar.days;
+  const weeks = [];
+  for (let i = 0; i < days.length; i += 7) weeks.push(days.slice(i, i + 7));
+  const cols = weeks.length;
+  const cell = 16;
+  const gap = 4;
+  const pitch = cell + gap;
+  const x0 = 44;
+  const y0 = 116;
+  const duration = 36;
+  const parts = [heading(theme, 'ARCADE', 44, 50)];
+  const lastCol = Math.min(cols - 3, 50);
+  const pathCells = [];
+  for (let row = 1; row <= 5; row++) {
+    if (row % 2 === 1) for (let c = 3; c <= lastCol; c++) pathCells.push([c, row]);
+    else for (let c = lastCol; c >= 3; c--) pathCells.push([c, row]);
+  }
+  for (let c = lastCol; c >= 2; c--) pathCells.push([c, 6]);
+  for (let r = 5; r >= 1; r--) pathCells.push([2, r]);
+  const indexOf = new Map(pathCells.map(([c, r], i) => [`${c},${r}`, i]));
+  const steps = pathCells.length;
+  const pathLen = steps * pitch;
+  const max = Math.max(...days.map((day) => day.contributionCount), 1);
+  const levelFor = (count) => count === 0 ? 0 : Math.min(4, Math.max(1, Math.ceil((Math.log10(count + 1) / Math.log10(max + 1)) * 4)));
+  weeks.forEach((week, wi) => {
+    week.forEach((day, di) => {
+      const index = indexOf.get(`${wi},${di}`);
+      const level = levelFor(day.contributionCount);
+      const eaten = index !== undefined && day.contributionCount > 0;
+      const delay = eaten ? -((duration - (index / steps) * duration) % duration) : 0;
+      parts.push(square(x0 + wi * pitch, y0 + di * pitch, cell, theme.squares[level], delay, eaten ? 'eaten' : '', 1, level === 0 ? theme.border : 'none'));
+    });
+  });
+  const d = pathCells.map(([c, r], i) => `${i === 0 ? 'M' : 'L'}${x0 + c * pitch + cell / 2} ${y0 + r * pitch + cell / 2}`).join(' ') + ' Z';
+  const body = 150;
+  parts.push(`<path class="snake" d="${d}" fill="none" stroke="${theme.squares[3]}" stroke-width="22" stroke-linecap="round" opacity="0.14"/>`);
+  parts.push(`<path class="snake" d="${d}" fill="none" stroke="${theme.squares[3]}" stroke-width="13" stroke-linecap="round"/>`);
+  return {
+    width: 1280,
+    height: y0 + 7 * pitch + 24,
+    title: 'Arcade',
+    body: parts.join(''),
+    extraCss: `.eaten{animation:eaten ${duration}s linear infinite}@keyframes eaten{0%{opacity:1}1%{opacity:0}100%{opacity:0}}.snake{stroke-dasharray:${body} ${pathLen - body};animation:snakeMove ${duration}s linear infinite}@keyframes snakeMove{from{stroke-dashoffset:0}to{stroke-dashoffset:-${pathLen}}}`
+  };
+}
+
 function guestbookCard(theme) {
   const entries = guestbook.entries || [];
   const parts = [heading(theme, 'GUESTBOOK', 44, 50)];
@@ -1071,6 +1118,8 @@ ${picture('ai-orbit', 100, 'AI tools: assistants and agents orbiting the AI cent
 
 ${picture('streak', 100, 'Contribution calendar with the current and longest streak')}
 
+${picture('arcade', 100, 'Contribution arcade: a snake eating contribution squares')}
+
 ${picture('projects-heading', 100, 'Projects')}
 
 <p align="center">${projectPictures[0]} ${projectPictures[1]}</p>
@@ -1087,7 +1136,7 @@ ${picture('footer', 100, 'Terminal footer: everything up-to-date, with a cat wal
 
 function previewHtml() {
   const names = [
-    'header', 'meta', 'about', 'stack', 'ai-orbit', 'stats', 'languages', 'streak', 'projects-heading',
+    'header', 'meta', 'about', 'stack', 'ai-orbit', 'stats', 'languages', 'streak', 'arcade', 'projects-heading',
     ...config.projects.slice(0, 4).map((project) => `project-${project.name}`),
     ...config.links.map((_, i) => `link-${i}`),
     'guestbook',
@@ -1124,6 +1173,7 @@ async function main() {
       ['stats', statsCard(theme, data)],
       ['languages', languagesCard(theme, data)],
       ['streak', streakCard(theme, data)],
+      ['arcade', arcadeCard(theme, data)],
       ['projects-heading', projectsHeading(theme)],
       ...config.projects.slice(0, 4).map((project) => [`project-${project.name}`, projectCard(theme, project, data)]),
       ...config.links.map((link, i) => [`link-${i}`, linkCard(theme, link)]),
