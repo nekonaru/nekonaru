@@ -27,6 +27,11 @@ def api(url):
 
 def clean(text):
     text = text or ""
+    text = text.replace("\u2014", "-").replace("\u2013", "-").replace("\u2028", " ").replace("\u2029", " ")
+    text = "".join(
+        " " if ord(ch) < 32 or 0x7F <= ord(ch) <= 0x9F or 0xD800 <= ord(ch) <= 0xDFFF or ord(ch) in (0xFFFE, 0xFFFF) else ch
+        for ch in text
+    )
     text = re.sub(r"<[^>]+>", " ", text)
     text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", text)
     text = re.sub(r"https?://\S+", "", text)
@@ -42,6 +47,9 @@ def main():
         if issue.get("pull_request"):
             continue
         if not issue.get("title", "").lower().startswith(PREFIX):
+            continue
+        labels = {label.get("name", "").lower() for label in issue.get("labels", [])}
+        if "approved" not in labels:
             continue
         message = clean(issue.get("body"))
         if not message:

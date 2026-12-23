@@ -4,7 +4,7 @@ title: "[guestbook] "
 body:
   - type: markdown
     attributes:
-      value: "Pesanmu akan muncul di profil setelah issue ini dibuka. Maksimal 140 karakter, teks biasa."
+      value: "Pesanmu akan muncul di profil setelah disetujui moderator. Maksimal 140 karakter, teks biasa."
   - type: textarea
     id: message
     attributes:
