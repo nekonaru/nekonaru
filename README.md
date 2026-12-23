@@ -2,15 +2,15 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/meta.svg"><img src="./profile/cards/light/meta.svg" width="100%" alt="Profile views, followers, repos, joined and top language"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/about.svg"><img src="./profile/cards/light/about.svg" width="100%" alt="About me as a git log"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 768px)" srcset="./profile/cards/mobile/dark/about.svg"><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/about.svg"><source media="(max-width: 768px)" srcset="./profile/cards/mobile/light/about.svg"><img src="./profile/cards/light/about.svg" width="100%" alt="About me as a git log"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/stack.svg"><img src="./profile/cards/light/stack.svg" width="100%" alt="Tech stack grouped by category: languages, web and markup, frameworks and runtime, tools and infra"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 768px)" srcset="./profile/cards/mobile/dark/stack.svg"><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/stack.svg"><source media="(max-width: 768px)" srcset="./profile/cards/mobile/light/stack.svg"><img src="./profile/cards/light/stack.svg" width="100%" alt="Tech stack grouped by category: languages, web and markup, frameworks and runtime, tools and infra"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/ai-orbit.svg"><img src="./profile/cards/light/ai-orbit.svg" width="100%" alt="AI tools: assistants and agents orbiting the AI center"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 768px)" srcset="./profile/cards/mobile/dark/ai-orbit.svg"><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/ai-orbit.svg"><source media="(max-width: 768px)" srcset="./profile/cards/mobile/light/ai-orbit.svg"><img src="./profile/cards/light/ai-orbit.svg" width="100%" alt="AI tools: assistants and agents orbiting the AI center"></picture>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/stats.svg"><img src="./profile/cards/light/stats.svg" width="49%" alt="GitHub stats: commits, pull requests, issues, stars and repos"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/languages.svg"><img src="./profile/cards/light/languages.svg" width="49%" alt="Language breakdown by repository size"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark) and (max-width: 768px)" srcset="./profile/cards/mobile/dark/stats.svg"><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/stats.svg"><source media="(max-width: 768px)" srcset="./profile/cards/mobile/light/stats.svg"><img src="./profile/cards/light/stats.svg" width="49%" alt="GitHub stats: commits, pull requests, issues, stars and repos"></picture> <picture><source media="(prefers-color-scheme: dark) and (max-width: 768px)" srcset="./profile/cards/mobile/dark/languages.svg"><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/languages.svg"><source media="(max-width: 768px)" srcset="./profile/cards/mobile/light/languages.svg"><img src="./profile/cards/light/languages.svg" width="49%" alt="Language breakdown by repository size"></picture></p>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/streak.svg"><img src="./profile/cards/light/streak.svg" width="100%" alt="Contribution calendar with the current and longest streak"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 768px)" srcset="./profile/cards/mobile/dark/streak.svg"><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/streak.svg"><source media="(max-width: 768px)" srcset="./profile/cards/mobile/light/streak.svg"><img src="./profile/cards/light/streak.svg" width="100%" alt="Contribution calendar with the current and longest streak"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/arcade.svg"><img src="./profile/cards/light/arcade.svg" width="100%" alt="Contribution arcade: a snake eating contribution squares"></picture>
 
@@ -24,4 +24,4 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/guestbook.svg"><img src="./profile/cards/light/guestbook.svg" width="100%" alt="Guestbook messages from visitors"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/footer.svg"><img src="./profile/cards/light/footer.svg" width="100%" alt="Terminal footer: everything up-to-date, with a cat walking across"></picture>
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 768px)" srcset="./profile/cards/mobile/dark/footer.svg"><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/footer.svg"><source media="(max-width: 768px)" srcset="./profile/cards/mobile/light/footer.svg"><img src="./profile/cards/light/footer.svg" width="100%" alt="Terminal footer: everything up-to-date, with a cat walking across"></picture>
