@@ -349,23 +349,23 @@ async function fontCss(bodyText) {
 function animationCss(extra = '') {
   return `
 *{font-family:'ProfileMono',monospace}
-.pop{transform-box:fill-box;transform-origin:center;animation:pop var(--dur,12s) cubic-bezier(.22,1,.36,1) infinite both}
+.pop{transform-box:fill-box;transform-origin:center;animation:popIn var(--dur,12s) cubic-bezier(.22,1,.36,1) both}
 .rand{animation:randFade var(--dur,12s) ease-in-out infinite both}
 .spin{transform-box:fill-box;transform-origin:center;animation:spin 36s linear infinite}
-.fade{animation:fadeUp var(--dur,12s) cubic-bezier(.22,1,.36,1) infinite both}
-.drop{animation:dropIn var(--dur,12s) cubic-bezier(.22,1,.36,1) infinite both}
-.draw{transform-box:fill-box;transform-origin:top center;animation:drawY var(--dur,12s) ease-in-out infinite both}
+.fade{animation:fadeInUp var(--dur,12s) cubic-bezier(.22,1,.36,1) both}
+.drop{animation:dropOnce var(--dur,12s) cubic-bezier(.22,1,.36,1) both}
+.draw{transform-box:fill-box;transform-origin:top center;animation:drawOnce var(--dur,12s) ease-in-out both}
 .sweep{animation:sweep var(--dur,12s) ease-in-out infinite both}
 .pulse{animation:pulseOpacity var(--dur,12s) ease-in-out infinite both}
-.tile{transform-box:fill-box;transform-origin:center;animation:tileIn var(--dur,12s) cubic-bezier(.22,1,.36,1) infinite both}
-@keyframes pop{0%{opacity:0;transform:scale(.55)}10%{opacity:1;transform:scale(1.08)}16%,86%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(.55)}}
+.tile{transform-box:fill-box;transform-origin:center;animation:tileOnce var(--dur,12s) cubic-bezier(.22,1,.36,1) both}
+@keyframes popIn{0%{opacity:0;transform:scale(.55)}10%{opacity:1;transform:scale(1.08)}16%,100%{opacity:1;transform:scale(1)}}
 @keyframes randFade{0%,10%{opacity:.45}26%,86%{opacity:.04}97%,100%{opacity:.45}}
-@keyframes fadeUp{0%{opacity:0;transform:translateY(14px)}12%,86%{opacity:1;transform:translateY(0)}97%,100%{opacity:0;transform:translateY(14px)}}
-@keyframes dropIn{0%{opacity:0;transform:translateY(-34px)}12%,86%{opacity:1;transform:translateY(0)}97%,100%{opacity:0;transform:translateY(-34px)}}
-@keyframes drawY{0%{transform:scaleY(0)}18%,88%{transform:scaleY(1)}97%,100%{transform:scaleY(0)}}
+@keyframes fadeInUp{0%{opacity:0;transform:translateY(14px)}12%,100%{opacity:1;transform:translateY(0)}}
+@keyframes dropOnce{0%{opacity:0;transform:translateY(-34px)}12%,100%{opacity:1;transform:translateY(0)}}
+@keyframes drawOnce{0%{transform:scaleY(0)}18%,100%{transform:scaleY(1)}}
 @keyframes sweep{0%{transform:translateX(-190px);opacity:0}24%,60%{opacity:.16}86%,100%{transform:translateX(760px);opacity:0}}
 @keyframes pulseOpacity{0%,100%{opacity:.45}50%{opacity:1}}
-@keyframes tileIn{0%{opacity:0;transform:rotateX(68deg) scale(.86)}12%{opacity:1;transform:rotateX(-6deg) scale(1.03)}17%,86%{opacity:1;transform:rotateX(0deg) scale(1)}97%,100%{opacity:0;transform:rotateX(68deg) scale(.86)}}
+@keyframes tileOnce{0%{opacity:0;transform:rotateX(68deg) scale(.86)}12%{opacity:1;transform:rotateX(-6deg) scale(1.03)}17%,100%{opacity:1;transform:rotateX(0deg) scale(1)}}
 @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 ${extra}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}.q{opacity:0}.q0{opacity:1}}
@@ -902,7 +902,7 @@ function streakCard(theme, data) {
   const sx = 892;
   parts.push(`<line x1="862" y1="92" x2="862" y2="376" stroke="${theme.border}" stroke-width="2"/>`);
   const rows = [
-    ['total', data.calendar.totalContributions.toLocaleString('en-US'), `${fmtDate(days[0]?.date || '')} - Present`, theme.squares[3]],
+    ['total', data.calendar.totalContributions.toLocaleString('en-US'), 'last 12 months', theme.squares[3]],
     ['current', `${computed.current.length} days`, `${computed.current.start ? fmtDate(computed.current.start) : '-'} - ${computed.current.end ? fmtDate(computed.current.end) : '-'}`, theme.accent],
     ['longest', `${computed.longest.length} days`, `${computed.longest.start ? fmtDate(computed.longest.start) : '-'} - ${computed.longest.end ? fmtDate(computed.longest.end) : '-'}`, '#6CB6FF']
   ];
@@ -1253,7 +1253,7 @@ function mobileCards(theme, data, avatar) {
   const days = data.calendar.days;
   const computed = streaksFor(days);
   cards.streak = mobileCard(theme, 'Streak', [
-    { kind: 'row', prefix: 'total', color: theme.squares[3], text: `${data.calendar.totalContributions.toLocaleString('en-US')} contributions`, right: `${fmtDate(days[0]?.date || '')} - Present` },
+    { kind: 'row', prefix: 'total', color: theme.squares[3], text: `${data.calendar.totalContributions.toLocaleString('en-US')} contributions`, right: 'last 12 months' },
     { kind: 'row', prefix: 'current', color: theme.accent, text: `${computed.current.length} days`, right: `${computed.current.start ? fmtDate(computed.current.start) : '-'} - ${computed.current.end ? fmtDate(computed.current.end) : '-'}` },
     { kind: 'row', prefix: 'longest', color: '#6CB6FF', text: `${computed.longest.length} days`, right: `${computed.longest.start ? fmtDate(computed.longest.start) : '-'} - ${computed.longest.end ? fmtDate(computed.longest.end) : '-'}` }
   ]);
