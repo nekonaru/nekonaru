@@ -1095,7 +1095,7 @@ function guestbookCard(theme) {
   return { width: 1280, height: y0 + step * (entries.length - 1) + 40, title: 'Guestbook', body: parts.join('') };
 }
 
-const MOBILE_CARDS = ['header', 'meta', 'about', 'stack', 'ai-orbit', 'stats', 'languages', 'streak', 'guestbook', 'footer'];
+const MOBILE_CARDS = ['header', 'meta', 'about', 'stack', 'ai-orbit', 'stats', 'languages', 'streak', 'guestbook', 'footer', ...config.projects.slice(0, 4).map((project) => `project-${project.name}`), ...config.links.map((_, i) => `link-${i}`)];
 
 const CAT_CSS = '.catWalk{animation:catBob 12s ease-in-out infinite}@keyframes catBob{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(-2px)}}.catTail{transform-box:fill-box;transform-origin:100% 100%;animation:tailSway 12s ease-in-out infinite}@keyframes tailSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}.legA,.legB{transform-box:fill-box;transform-origin:top center;animation:legSwing 12s ease-in-out infinite}.legB{animation-direction:reverse}@keyframes legSwing{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}65%{transform:rotate(6deg) translateY(-3px)}85%{transform:rotate(-6deg) translateY(-3px)}}';
 
@@ -1218,6 +1218,37 @@ function mobileGuestbookCard(theme) {
   return mobileCard(theme, 'Guestbook', entries.map((entry) => ({ kind: 'row', prefix: entry.author, color: '#6CB6FF', text: entry.message, right: entry.date })));
 }
 
+function miniProjectCard(theme, project, data) {
+  const width = 170;
+  const lines = wrap(project.description, 27).slice(0, 4);
+  const height = 56 + lines.length * 11;
+  const parts = [];
+  parts.push(`<text x="10" y="22" font-size="14" font-weight="700" fill="${theme.text}">${esc(project.name)}</text>`);
+  const repo = (data.repositories || []).find((entry) => entry.name.toLowerCase() === project.name.toLowerCase());
+  if (repo) {
+    parts.push(`<g transform="translate(132, 12) scale(0.5)" fill="${theme.secondary}"><path d="M8 1l2.06 4.18 4.61.67-3.34 3.25.79 4.6L8 11.53l-4.12 2.17.79-4.6L1.33 5.85l4.61-.67z"/></g>`);
+    parts.push(`<text x="160" y="22" font-size="9" fill="${theme.secondary}" text-anchor="end">${repo.stars}</text>`);
+  }
+  const color = ensureContrast(LANGUAGE_COLORS[project.language] || theme.accent, theme.bg, 3);
+  parts.push(`<circle cx="14" cy="35" r="3.5" fill="${color}"/><text x="22" y="38" font-size="8" fill="${theme.secondary}">${esc(project.language)}</text>`);
+  lines.forEach((line, i) => parts.push(`<text x="10" y="${52 + i * 11}" font-size="8.5" fill="${theme.text}">${esc(line)}</text>`));
+  return { width, height, title: `Project ${project.name}`, body: parts.join('') };
+}
+
+function miniLinkCard(theme, link) {
+  const width = 72;
+  const height = 92;
+  const icon = SIMPLE_ICONS[link.icon] || SIMPLE_ICONS[link.label];
+  const parts = [`<rect x="4" y="4" width="${width - 8}" height="${height - 8}" rx="10" fill="${theme.squares[0]}" stroke="${theme.border}"/>`];
+  if (icon) {
+    const raw = link.label === 'GitHub' || icon.hex === '000000' ? theme.text : `#${icon.hex}`;
+    const color = ensureContrast(raw, theme.squares[0], 3);
+    parts.push(`<g transform="translate(26, 22) scale(0.833)" fill="${color}"><path d="${icon.path}"/></g>`);
+  }
+  parts.push(`<text x="${width / 2}" y="72" font-size="7.5" fill="${theme.text}" text-anchor="middle">${esc(link.label)}</text>`);
+  return { width, height, title: `${link.label} link`, body: parts.join('') };
+}
+
 function mobileCards(theme, data, avatar) {
   const cards = {};
   cards.header = mobileHeaderCard(theme, avatar);
@@ -1257,6 +1288,8 @@ function mobileCards(theme, data, avatar) {
     { kind: 'row', prefix: 'current', color: theme.accent, text: `${computed.current.length} days`, right: `${computed.current.start ? fmtDate(computed.current.start) : '-'} - ${computed.current.end ? fmtDate(computed.current.end) : '-'}` },
     { kind: 'row', prefix: 'longest', color: '#6CB6FF', text: `${computed.longest.length} days`, right: `${computed.longest.start ? fmtDate(computed.longest.start) : '-'} - ${computed.longest.end ? fmtDate(computed.longest.end) : '-'}` }
   ]);
+  for (const project of config.projects.slice(0, 4)) cards[`project-${project.name}`] = miniProjectCard(theme, project, data);
+  config.links.forEach((link, i) => { cards[`link-${i}`] = miniLinkCard(theme, link); });
   cards.guestbook = mobileGuestbookCard(theme);
   cards.footer = mobileFooterCard(theme, data);
   return cards;
