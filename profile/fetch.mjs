@@ -129,6 +129,7 @@ const data = {
     repos: user.repositories.totalCount || repos.length
   },
   languages: [...languageMap.values()].sort((a, b) => b.size - a.size),
+  repositories: repos.map((repo) => ({ name: repo.nameWithOwner.split('/')[1], stars: repo.stargazerCount || 0 })),
   profileViews: await fetchProfileViews(config.username),
   calendar: {
     totalContributions: user.contributionsCollection?.contributionCalendar?.totalContributions || 0,

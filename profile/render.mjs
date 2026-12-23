@@ -289,6 +289,12 @@ function sampleData() {
       { name: 'TypeScript', size: 3306, color: '#3178C6' },
       { name: 'Python', size: 864, color: '#3572A5' }
     ],
+    repositories: [
+      { name: 'swara', stars: 12 },
+      { name: 'talos', stars: 8 },
+      { name: 'morfa', stars: 5 },
+      { name: 'nocxur', stars: 3 }
+    ],
     calendar: {
       totalContributions: days.reduce((sum, day) => sum + day.contributionCount, 0),
       days
@@ -897,9 +903,14 @@ function streakCard(theme, data) {
 
 const PROJECT_DESC_LINES = Math.min(3, Math.max(1, ...config.projects.slice(0, 4).map((project) => wrap(project.description, 60).length)));
 
-function projectCard(theme, project) {
+function projectCard(theme, project, data) {
   const parts = [];
   parts.push(`<text x="36" y="54" font-size="26" font-weight="700" fill="${theme.text}">${esc(project.name)}</text>`);
+  const repo = (data.repositories || []).find((entry) => entry.name.toLowerCase() === project.name.toLowerCase());
+  if (repo) {
+    parts.push(`<g transform="translate(546, 41) scale(0.8)" fill="${theme.secondary}"><path d="M8 1l2.06 4.18 4.61.67-3.34 3.25.79 4.6L8 11.53l-4.12 2.17.79-4.6L1.33 5.85l4.61-.67z"/></g>`);
+    parts.push(`<text x="594" y="54" font-size="14" fill="${theme.secondary}" text-anchor="end">${repo.stars.toLocaleString('en-US')}</text>`);
+  }
   const color = ensureContrast(LANGUAGE_COLORS[project.language] || theme.accent, theme.bg, 3);
   parts.push(`<circle cx="44" cy="86" r="7" fill="${color}"/>`);
   parts.push(`<text x="60" y="92" font-size="14" fill="${theme.secondary}">${esc(project.language)}</text>`);
@@ -1072,7 +1083,7 @@ async function main() {
       ['languages', languagesCard(theme, data)],
       ['streak', streakCard(theme, data)],
       ['projects-heading', projectsHeading(theme)],
-      ...config.projects.slice(0, 4).map((project) => [`project-${project.name}`, projectCard(theme, project)]),
+      ...config.projects.slice(0, 4).map((project) => [`project-${project.name}`, projectCard(theme, project, data)]),
       ...config.links.map((link, i) => [`link-${i}`, linkCard(theme, link)]),
       ['footer', footerCard(theme, data)]
     ];
