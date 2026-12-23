@@ -62,7 +62,7 @@ else:
 
 # 3. README references exactly the rendered set, and every picture is complete.
 readme = read("README.md")
-refs = [(theme, name) for theme, name in re.findall(r"\./profile/cards/(light|dark)/([A-Za-z0-9_.-]+)\.svg", readme)]
+refs = [(theme, name) for theme, name in re.findall(r"(?:\./profile/cards|https://raw\.githubusercontent\.com/[^/\s]+/[^/\s]+/output/profile/cards)/(light|dark)/([A-Za-z0-9_.-]+)\.svg", readme)]
 referenced = {name for theme, name in refs if theme == "light"}
 rendered = by_theme.get("light", set())
 check(rendered - referenced == set(), f"rendered but not referenced in README: {sorted(rendered - referenced)}")
@@ -85,8 +85,8 @@ if mobile_files:
     check(set(mobile_by_theme) == {"light", "dark"}, f"mobile themes: {sorted(mobile_by_theme)}")
     check(mobile_by_theme.get("light") == mobile_by_theme.get("dark"), "mobile light/dark card sets differ")
     check(mobile_by_theme.get("light", set()) <= rendered, f"mobile cards without a desktop counterpart: {sorted(mobile_by_theme.get('light', set()) - rendered)}")
-    mobile_light = set(re.findall(r"\./profile/cards/mobile/light/([A-Za-z0-9_.-]+)\.svg", readme))
-    mobile_dark = set(re.findall(r"\./profile/cards/mobile/dark/([A-Za-z0-9_.-]+)\.svg", readme))
+    mobile_light = set(re.findall(r"profile/cards/mobile/light/([A-Za-z0-9_.-]+)\.svg", readme))
+    mobile_dark = set(re.findall(r"profile/cards/mobile/dark/([A-Za-z0-9_.-]+)\.svg", readme))
     check(mobile_light == mobile_dark, f"mobile sources mismatch: {sorted(mobile_light ^ mobile_dark)}")
     check(mobile_light == mobile_by_theme.get("light", set()), f"mobile README refs differ: {sorted(mobile_light ^ mobile_by_theme.get('light', set()))}")
 

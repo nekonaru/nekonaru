@@ -43,12 +43,27 @@ jobs:
           python-version: "3.12"
       - name: Check cards
         run: npm test
-      - name: Commit generated cards
+      - name: Publish cards to output branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md profile/cards profile/preview.html
+          OUT="$RUNNER_TEMP/output"
+          git worktree add --detach "$OUT" HEAD
+          cd "$OUT"
+          git checkout --orphan output
+          git rm -rf . --quiet
+          mkdir -p profile
+          cp -r "$GITHUB_WORKSPACE/profile/cards" profile/cards
+          git add -f profile/cards
+          git commit -m "chore: publish profile cards"
+          git push --force origin output
+          cd "$GITHUB_WORKSPACE"
+          git worktree remove --force "$OUT"
+          git branch -D output
+      - name: Commit readme
+        run: |
+          git add README.md
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-          git commit -m "chore: update profile cards"
+          git commit -m "chore: update profile readme"
           git pull --rebase origin "${{ github.ref_name }}"
           git push origin "HEAD:${{ github.ref_name }}"

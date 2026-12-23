@@ -1295,13 +1295,20 @@ function mobileCards(theme, data, avatar) {
   return cards;
 }
 
+const ASSET_BASE = `https://raw.githubusercontent.com/${config.username}/${config.username}/output/profile/cards`;
+const ASSET_VERSION = Date.now().toString(36);
+
+function assetUrl(theme, name) {
+  return `${ASSET_BASE}/${theme}/${name}.svg?v=${ASSET_VERSION}`;
+}
+
 function picture(name, width, alt) {
   const mobile = MOBILE_CARDS.includes(name);
   const sources = [];
-  if (mobile) sources.push(`<source media="(prefers-color-scheme: dark) and (max-width: 768px)" srcset="./profile/cards/mobile/dark/${name}.svg">`);
-  sources.push(`<source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/${name}.svg">`);
-  if (mobile) sources.push(`<source media="(max-width: 768px)" srcset="./profile/cards/mobile/light/${name}.svg">`);
-  return `<picture>${sources.join('')}<img src="./profile/cards/light/${name}.svg" width="${width}%" alt="${esc(alt)}"></picture>`;
+  if (mobile) sources.push(`<source media="(prefers-color-scheme: dark) and (max-width: 768px)" srcset="${assetUrl('mobile/dark', name)}">`);
+  sources.push(`<source media="(prefers-color-scheme: dark)" srcset="${assetUrl('dark', name)}">`);
+  if (mobile) sources.push(`<source media="(max-width: 768px)" srcset="${assetUrl('mobile/light', name)}">`);
+  return `<picture>${sources.join('')}<img src="${assetUrl('light', name)}" width="${width}%" alt="${esc(alt)}"></picture>`;
 }
 
 function readme() {
