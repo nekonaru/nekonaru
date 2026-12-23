@@ -10,6 +10,12 @@ const root = path.join(here, '..');
 const cardsDir = path.join(here, 'cards');
 const config = JSON.parse(await fs.readFile(path.join(here, 'config.json'), 'utf8'));
 const quotes = JSON.parse(await fs.readFile(path.join(here, 'quotes.json'), 'utf8'));
+let guestbook = { entries: [] };
+try {
+  guestbook = JSON.parse(await fs.readFile(path.join(here, 'guestbook.json'), 'utf8'));
+} catch {
+  guestbook = { entries: [] };
+}
 
 const LOCAL_ICON_FILES = {
   'C#': { file: 'csharp.svg', type: 'svg' },
@@ -1009,6 +1015,39 @@ function footerCard(theme, data) {
   };
 }
 
+function guestbookCard(theme) {
+  const entries = guestbook.entries || [];
+  const parts = [heading(theme, 'GUESTBOOK', 44, 50)];
+  const xLine = 92;
+  const y0 = 92;
+  const step = 46;
+  if (!entries.length) {
+    parts.push(`<path class="draw" d="M${xLine} ${y0 - 12} V${y0 + 10}" stroke="${theme.accent}" stroke-width="3" fill="none"/>`);
+    parts.push(`<circle class="fade" cx="${xLine}" cy="${y0}" r="7" fill="${theme.bg}" stroke="${theme.accent}" stroke-width="3"/>`);
+    parts.push(`<text class="fade" x="124" y="${y0 + 5}" font-size="17" fill="${theme.accent}">${hash('guestbook')}</text>`);
+    parts.push(`<text class="fade" x="222" y="${y0 + 5}" font-size="17" fill="${theme.text}"><tspan fill="${theme.secondary}">guestbook:</tspan> no messages yet, open an issue to say hi</text>`);
+    for (let i = 0; i < 20; i++) {
+      const v = seeded(i, 13);
+      if (v < 0.3) continue;
+      parts.push(square(222 + i * 15, y0 + 30, 9, theme.squares[v < 0.6 ? 1 : v < 0.85 ? 2 : 3], 0));
+    }
+    return { width: 1280, height: 160, title: 'Guestbook', body: parts.join('') };
+  }
+  parts.push(`<path class="draw" d="M${xLine} ${y0 - 12} V${y0 + step * (entries.length - 1) + 10}" stroke="${theme.accent}" stroke-width="3" fill="none"/>`);
+  entries.forEach((entry, i) => {
+    const y = y0 + i * step;
+    const dateW = entry.date.length * 8.4 + 24;
+    const authorW = (entry.author.length + 2) * 10.2;
+    const room = Math.max(16, Math.floor((1232 - dateW - (222 + authorW) - 12) / 10.2));
+    const message = entry.message.length > room ? `${entry.message.slice(0, room - 3)}...` : entry.message;
+    parts.push(`<circle class="fade" cx="${xLine}" cy="${y}" r="7" fill="${theme.bg}" stroke="${theme.accent}" stroke-width="3"/>`);
+    parts.push(`<text class="fade" x="124" y="${y + 5}" font-size="17" fill="${theme.accent}">${hash(entry.author + entry.date)}</text>`);
+    parts.push(`<text class="fade" x="222" y="${y + 5}" font-size="17" fill="${theme.text}"><tspan fill="${ensureContrast('#6CB6FF', theme.bg, 4.5)}">${esc(entry.author)}:</tspan> ${esc(message)}</text>`);
+    parts.push(`<text class="fade" x="1232" y="${y + 5}" font-size="14" fill="${theme.secondary}" text-anchor="end">${esc(entry.date)}</text>`);
+  });
+  return { width: 1280, height: y0 + step * (entries.length - 1) + 40, title: 'Guestbook', body: parts.join('') };
+}
+
 function picture(name, width, alt) {
   return `<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/${name}.svg"><img src="./profile/cards/light/${name}.svg" width="${width}%" alt="${esc(alt)}"></picture>`;
 }
@@ -1040,6 +1079,8 @@ ${picture('projects-heading', 100, 'Projects')}
 
 <p align="center">${links}</p>
 
+${picture('guestbook', 100, 'Guestbook messages from visitors')}
+
 ${picture('footer', 100, 'Terminal footer: everything up-to-date, with a cat walking across')}
 `;
 }
@@ -1049,6 +1090,7 @@ function previewHtml() {
     'header', 'meta', 'about', 'stack', 'ai-orbit', 'stats', 'languages', 'streak', 'projects-heading',
     ...config.projects.slice(0, 4).map((project) => `project-${project.name}`),
     ...config.links.map((_, i) => `link-${i}`),
+    'guestbook',
     'footer'
   ];
   const section = (theme) => names.map((name) => `<img src="./cards/${theme}/${name}.svg" alt="${name}">`).join('\n');
@@ -1085,6 +1127,7 @@ async function main() {
       ['projects-heading', projectsHeading(theme)],
       ...config.projects.slice(0, 4).map((project) => [`project-${project.name}`, projectCard(theme, project, data)]),
       ...config.links.map((link, i) => [`link-${i}`, linkCard(theme, link)]),
+      ['guestbook', guestbookCard(theme)],
       ['footer', footerCard(theme, data)]
     ];
     for (const [name, card] of cards) {

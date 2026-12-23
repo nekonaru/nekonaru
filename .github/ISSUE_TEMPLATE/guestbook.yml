@@ -1,0 +1,15 @@
+name: Guestbook
+description: Leave a message on the profile guestbook
+title: "[guestbook] "
+body:
+  - type: markdown
+    attributes:
+      value: "Pesanmu akan muncul di profil setelah issue ini dibuka. Maksimal 140 karakter, teks biasa."
+  - type: textarea
+    id: message
+    attributes:
+      label: Message
+      description: Say hi, ask something, or leave a note.
+      placeholder: Hi Neko!
+    validations:
+      required: true
