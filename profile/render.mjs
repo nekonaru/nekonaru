@@ -1095,7 +1095,7 @@ function guestbookCard(theme) {
   return { width: 1280, height: y0 + step * (entries.length - 1) + 40, title: 'Guestbook', body: parts.join('') };
 }
 
-const MOBILE_CARDS = ['about', 'stack', 'ai-orbit', 'stats', 'languages', 'streak', 'footer'];
+const MOBILE_CARDS = ['header', 'meta', 'about', 'stack', 'ai-orbit', 'stats', 'languages', 'streak', 'guestbook', 'footer'];
 
 const CAT_CSS = '.catWalk{animation:catBob 12s ease-in-out infinite}@keyframes catBob{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(-2px)}}.catTail{transform-box:fill-box;transform-origin:100% 100%;animation:tailSway 12s ease-in-out infinite}@keyframes tailSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}.legA,.legB{transform-box:fill-box;transform-origin:top center;animation:legSwing 12s ease-in-out infinite}.legB{animation-direction:reverse}@keyframes legSwing{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}65%{transform:rotate(6deg) translateY(-3px)}85%{transform:rotate(-6deg) translateY(-3px)}}';
 
@@ -1133,6 +1133,10 @@ function mobileCard(theme, title, blocks) {
         x += w + 6;
       }
       y += 25;
+    } else if (block.kind === 'kv') {
+      parts.push(`<text x="${pad}" y="${y}" font-size="11" fill="${theme.secondary}">${esc(block.label)}</text>`);
+      parts.push(`<text x="${right}" y="${y}" font-size="12" font-weight="700" fill="${theme.text}" text-anchor="end">${esc(block.value)}</text>`);
+      y += 21;
     } else if (block.kind === 'meter') {
       parts.push(`<text x="${pad}" y="${y}" font-size="11" fill="${theme.text}">${esc(block.label)}</text>`);
       parts.push(`<text x="${right}" y="${y}" font-size="10" fill="${theme.secondary}" text-anchor="end">${esc(block.value)}</text>`);
@@ -1168,8 +1172,56 @@ function mobileFooterCard(theme, data) {
   };
 }
 
-function mobileCards(theme, data) {
+function mobileHeaderCard(theme, avatar) {
+  const orderedQuotes = seededShuffle(quotes, new Date().toISOString().slice(0, 10));
+  const parts = [];
+  const cell = 3;
+  const gap = 1;
+  for (let y = 0; y < 20; y++) {
+    for (let x = 0; x < 20; x++) {
+      const level = avatar[(y * 2) * 40 + x * 2];
+      parts.push(square(22 + x * (cell + gap), 24 + y * (cell + gap), cell, theme.squares[level], 0));
+    }
+  }
+  parts.push(`<text x="94" y="42" font-size="20" font-weight="700" fill="${theme.text}">${esc(config.headerName)}</text>`);
+  const roleLines = wrap(config.role, 40).slice(0, 2);
+  roleLines.forEach((line, i) => parts.push(`<text x="94" y="${62 + i * 14}" font-size="11" fill="${theme.secondary}">${esc(line)}</text>`));
+  parts.push(`<text x="94" y="${62 + roleLines.length * 14}" font-size="11" fill="${theme.secondary}">${esc(config.location)} // ${esc(config.fullName)}</text>`);
+  const y0 = 112;
+  orderedQuotes.forEach((quote, i) => {
+    parts.push(`<g class="q q${i}" style="animation-delay:${i * 12}s">`);
+    wrap(quote.text, 50).slice(0, 3).forEach((line, li) => parts.push(`<text x="22" y="${y0 + li * 15}" font-size="12" fill="${theme.text}">${esc(line)}</text>`));
+    parts.push(`<text x="22" y="${y0 + 45}" font-size="10" fill="${theme.secondary}">- ${esc(quote.author)}</text>`);
+    parts.push('</g>');
+  });
+  return { width: 420, height: y0 + 62, title: 'Header', body: parts.join(''), extraCss: quoteCss(orderedQuotes.length) };
+}
+
+function mobileMetaCard(theme, data) {
+  const top = [...(data.languages || [])].sort((a, b) => b.size - a.size)[0]?.name || '-';
+  const joined = data.createdAt ? new Date(data.createdAt).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }) : '-';
+  const rows = [
+    ['Profile Views', Number.isFinite(data.profileViews) ? data.profileViews.toLocaleString('en-US') : '-'],
+    ['Followers', String(data.followers ?? '-')],
+    ['Repos', String(data.stats?.repos ?? '-')],
+    ['Joined', joined],
+    ['Top Lang', top]
+  ];
+  return mobileCard(theme, 'Profile', rows.map(([label, value]) => ({ kind: 'kv', label, value })));
+}
+
+function mobileGuestbookCard(theme) {
+  const entries = guestbook.entries || [];
+  if (!entries.length) {
+    return mobileCard(theme, 'Guestbook', [{ kind: 'row', prefix: 'guestbook', color: theme.secondary, text: 'no messages yet, open an issue to say hi' }]);
+  }
+  return mobileCard(theme, 'Guestbook', entries.map((entry) => ({ kind: 'row', prefix: entry.author, color: '#6CB6FF', text: entry.message, right: entry.date })));
+}
+
+function mobileCards(theme, data, avatar) {
   const cards = {};
+  cards.header = mobileHeaderCard(theme, avatar);
+  cards.meta = mobileMetaCard(theme, data);
   const entries = config.about.map((item, i) => i === 0 ? { ...item, prefix: 'now' } : item);
   cards.about = mobileCard(theme, 'About', entries.map((item) => ({ kind: 'row', prefix: item.prefix, color: aboutPrefixColor(theme, item.prefix), text: item.message, right: item.date })));
   const groupColors = [theme.accent, '#6CB6FF', '#5FD38D', '#B58CFF'];
@@ -1205,6 +1257,7 @@ function mobileCards(theme, data) {
     { kind: 'row', prefix: 'current', color: theme.accent, text: `${computed.current.length} days`, right: `${computed.current.start ? fmtDate(computed.current.start) : '-'} - ${computed.current.end ? fmtDate(computed.current.end) : '-'}` },
     { kind: 'row', prefix: 'longest', color: '#6CB6FF', text: `${computed.longest.length} days`, right: `${computed.longest.start ? fmtDate(computed.longest.start) : '-'} - ${computed.longest.end ? fmtDate(computed.longest.end) : '-'}` }
   ]);
+  cards.guestbook = mobileGuestbookCard(theme);
   cards.footer = mobileFooterCard(theme, data);
   return cards;
 }
@@ -1308,7 +1361,7 @@ async function main() {
     }
     const mobileDir = path.join(cardsDir, 'mobile', theme.name);
     await fs.mkdir(mobileDir, { recursive: true });
-    for (const [name, card] of Object.entries(mobileCards(theme, data))) {
+    for (const [name, card] of Object.entries(mobileCards(theme, data, avatarByTheme[theme.name]))) {
       const svg = await makeCard(theme, card.width, card.height, card.title, card.body, '', 12, card.extraCss || '');
       await fs.writeFile(path.join(mobileDir, `${name}.svg`), svg);
     }
