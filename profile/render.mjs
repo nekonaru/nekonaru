@@ -1026,7 +1026,7 @@ function arcadeCard(theme, data) {
   const x0 = 44;
   const y0 = 116;
   const duration = 36;
-  const parts = [heading(theme, 'ARCADE', 44, 50)];
+  const parts = [heading(theme, 'ARCADE', 44, 50), `<text x="1236" y="50" font-size="11" fill="${theme.secondary}" text-anchor="end"><tspan fill="${theme.accent}">//</tspan> snake eats your contribution squares</text>`];
   const lastCol = Math.min(cols - 3, 50);
   const pathCells = [];
   for (let row = 1; row <= 5; row++) {
@@ -1140,8 +1140,8 @@ function mobileCard(theme, title, blocks) {
     } else if (block.kind === 'meter') {
       parts.push(`<text x="${pad}" y="${y}" font-size="11" fill="${theme.text}">${esc(block.label)}</text>`);
       parts.push(`<text x="${right}" y="${y}" font-size="10" fill="${theme.secondary}" text-anchor="end">${esc(block.value)}</text>`);
-      const filled = Math.max(block.pct > 0 ? 1 : 0, Math.round((block.pct / 100) * 12));
-      for (let i = 0; i < 12; i++) parts.push(square(pad + i * 14, y + 5, 10, i < filled ? block.color : theme.squares[0], 0, 'pop', 1, i < filled ? 'none' : theme.border));
+      const filled = Math.max(block.pct > 0 ? 1 : 0, Math.round((block.pct / 100) * 20));
+      for (let i = 0; i < 20; i++) parts.push(square(pad + i * 18, y + 5, 10, i < filled ? block.color : theme.squares[0], 0, 'pop', 1, i < filled ? 'none' : theme.border));
       y += 28;
     }
   }
