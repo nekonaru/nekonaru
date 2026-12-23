@@ -1015,18 +1015,20 @@ function footerCard(theme, data) {
   };
 }
 
-function arcadeCard(theme, data) {
+function arcadeCard(theme, data, compact = false) {
   const days = data.calendar.days;
   const weeks = [];
   for (let i = 0; i < days.length; i += 7) weeks.push(days.slice(i, i + 7));
   const cols = weeks.length;
-  const cell = 16;
-  const gap = 4;
+  const cell = compact ? 6 : 16;
+  const gap = compact ? 1 : 4;
   const pitch = cell + gap;
-  const x0 = 44;
-  const y0 = 116;
+  const x0 = compact ? 22 : 44;
+  const y0 = compact ? 76 : 116;
   const duration = 36;
-  const parts = [heading(theme, 'ARCADE', 44, 50), `<text x="1236" y="50" font-size="11" fill="${theme.secondary}" text-anchor="end"><tspan fill="${theme.accent}">//</tspan> snake eats your contribution squares</text>`];
+  const parts = compact
+    ? [`<text x="22" y="32" font-size="15" font-weight="700" letter-spacing="2" fill="${theme.text}">ARCADE</text>`, `<text x="398" y="32" font-size="10" fill="${theme.secondary}" text-anchor="end">snake</text>`]
+    : [heading(theme, 'ARCADE', 44, 50), `<text x="1236" y="50" font-size="11" fill="${theme.secondary}" text-anchor="end"><tspan fill="${theme.accent}">//</tspan> snake eats your contribution squares</text>`];
   const lastCol = Math.min(cols - 3, 50);
   const pathCells = [];
   for (let row = 1; row <= 5; row++) {
@@ -1050,12 +1052,12 @@ function arcadeCard(theme, data) {
     });
   });
   const d = pathCells.map(([c, r], i) => `${i === 0 ? 'M' : 'L'}${x0 + c * pitch + cell / 2} ${y0 + r * pitch + cell / 2}`).join(' ') + ' Z';
-  const body = 150;
-  parts.push(`<path class="snake" d="${d}" fill="none" stroke="${theme.squares[3]}" stroke-width="22" stroke-linecap="round" opacity="0.14"/>`);
-  parts.push(`<path class="snake" d="${d}" fill="none" stroke="${theme.squares[3]}" stroke-width="13" stroke-linecap="round"/>`);
+  const body = compact ? 90 : 150;
+  parts.push(`<path class="snake" d="${d}" fill="none" stroke="${theme.squares[3]}" stroke-width="${compact ? 10 : 22}" stroke-linecap="round" opacity="0.14"/>`);
+  parts.push(`<path class="snake" d="${d}" fill="none" stroke="${theme.squares[3]}" stroke-width="${compact ? 6 : 13}" stroke-linecap="round"/>`);
   return {
-    width: 1280,
-    height: y0 + 7 * pitch + 24,
+    width: compact ? 420 : 1280,
+    height: y0 + 7 * pitch + (compact ? 16 : 24),
     title: 'Arcade',
     body: parts.join(''),
     extraCss: `.eaten{animation:eaten ${duration}s linear infinite}@keyframes eaten{0%{opacity:1}1%{opacity:0}100%{opacity:0}}.snake{stroke-dasharray:${body} ${pathLen - body};animation:snakeMove ${duration}s linear infinite}@keyframes snakeMove{from{stroke-dashoffset:0}to{stroke-dashoffset:-${pathLen}}}`
@@ -1095,7 +1097,7 @@ function guestbookCard(theme) {
   return { width: 1280, height: y0 + step * (entries.length - 1) + 40, title: 'Guestbook', body: parts.join('') };
 }
 
-const MOBILE_CARDS = ['header', 'meta', 'about', 'stack', 'ai-orbit', 'stats', 'languages', 'streak', 'guestbook', 'footer', ...config.projects.slice(0, 4).map((project) => `project-${project.name}`), ...config.links.map((_, i) => `link-${i}`)];
+const MOBILE_CARDS = ['header', 'meta', 'about', 'stack', 'ai-orbit', 'stats', 'languages', 'streak', 'arcade', 'projects-heading', 'guestbook', 'footer', ...config.projects.slice(0, 4).map((project) => `project-${project.name}`), ...config.links.map((_, i) => `link-${i}`)];
 
 const CAT_CSS = '.catWalk{animation:catBob 12s ease-in-out infinite}@keyframes catBob{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(-2px)}}.catTail{transform-box:fill-box;transform-origin:100% 100%;animation:tailSway 12s ease-in-out infinite}@keyframes tailSway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}.legA,.legB{transform-box:fill-box;transform-origin:top center;animation:legSwing 12s ease-in-out infinite}.legB{animation-direction:reverse}@keyframes legSwing{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}65%{transform:rotate(6deg) translateY(-3px)}85%{transform:rotate(-6deg) translateY(-3px)}}';
 
@@ -1290,6 +1292,8 @@ function mobileCards(theme, data, avatar) {
   ]);
   for (const project of config.projects.slice(0, 4)) cards[`project-${project.name}`] = miniProjectCard(theme, project, data);
   config.links.forEach((link, i) => { cards[`link-${i}`] = miniLinkCard(theme, link); });
+  cards.arcade = arcadeCard(theme, data, true);
+  cards['projects-heading'] = mobileCard(theme, 'Projects', []);
   cards.guestbook = mobileGuestbookCard(theme);
   cards.footer = mobileFooterCard(theme, data);
   return cards;
