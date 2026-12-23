@@ -12,6 +12,8 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/streak.svg"><img src="./profile/cards/light/streak.svg" width="100%" alt="Contribution calendar with the current and longest streak"></picture>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/arcade.svg"><img src="./profile/cards/light/arcade.svg" width="100%" alt="Contribution arcade: a snake eating contribution squares"></picture>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/projects-heading.svg"><img src="./profile/cards/light/projects-heading.svg" width="100%" alt="Projects"></picture>
 
 <p align="center"><a href="https://github.com/nekonaru/swara"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/project-swara.svg"><img src="./profile/cards/light/project-swara.svg" width="49%" alt="swara: Play your music collection offline with automatic metadata, synced lyrics, playlists and listening analytics."></picture></a> <a href="https://github.com/nekonaru/talos"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/dark/project-talos.svg"><img src="./profile/cards/light/project-talos.svg" width="49%" alt="talos: Download videos and audio from the web with playlists, subtitles and embedded metadata."></picture></a></p>
