@@ -1020,26 +1020,47 @@ function arcadeCard(theme, data, compact = false) {
   const weeks = [];
   for (let i = 0; i < days.length; i += 7) weeks.push(days.slice(i, i + 7));
   const cols = weeks.length;
-  const cell = compact ? 6 : 16;
+  const cell = compact ? 6 : 18;
   const gap = compact ? 1 : 4;
   const pitch = cell + gap;
-  const x0 = compact ? 22 : 44;
-  const y0 = compact ? 76 : 116;
-  const duration = 36;
+  const width = compact ? 420 : 1280;
+  const x0 = Math.max(compact ? 22 : 44, Math.round((width - (cols * pitch - gap)) / 2));
+  const y0 = compact ? 72 : 104;
+  const duration = 72;
+  const activeDays = days.filter((day) => day.contributionCount > 0).length;
   const parts = compact
-    ? [`<text x="22" y="32" font-size="15" font-weight="700" letter-spacing="2" fill="${theme.text}">ARCADE</text>`, `<text x="398" y="32" font-size="10" fill="${theme.secondary}" text-anchor="end">snake</text>`]
-    : [heading(theme, 'ARCADE', 44, 50), `<text x="1236" y="50" font-size="11" fill="${theme.secondary}" text-anchor="end"><tspan fill="${theme.accent}">//</tspan> snake eats your contribution squares</text>`];
-  const lastCol = Math.min(cols - 3, 50);
+    ? [`<text x="22" y="32" font-size="15" font-weight="700" letter-spacing="2" fill="${theme.text}">ARCADE</text>`, `<text x="398" y="32" font-size="10" fill="${theme.secondary}" text-anchor="end"><tspan fill="${theme.accent}">//</tspan> ${activeDays} squares</text>`]
+    : [heading(theme, 'ARCADE', 44, 50), `<text x="1236" y="50" font-size="11" fill="${theme.secondary}" text-anchor="end"><tspan fill="${theme.accent}">//</tspan> ${activeDays} contribution squares on the menu</text>`];
+  const months = [];
+  weeks.forEach((week, wi) => {
+    const first = week[0];
+    if (!first) return;
+    const key = first.date.slice(0, 7);
+    let month = months.find((entry) => entry.key === key);
+    if (!month) {
+      month = {
+        key,
+        label: new Date(`${first.date}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }),
+        firstWeek: wi,
+        weeks: 0
+      };
+      months.push(month);
+    }
+    month.weeks += 1;
+  });
+  months.forEach((month, mi) => {
+    if (mi === 0 && month.weeks < 3) return;
+    parts.push(`<text x="${x0 + month.firstWeek * pitch}" y="${y0 - 14}" font-size="${compact ? 7 : 11}" fill="${theme.secondary}">${esc(month.label)}</text>`);
+  });
   const pathCells = [];
-  for (let row = 1; row <= 5; row++) {
-    if (row % 2 === 1) for (let c = 3; c <= lastCol; c++) pathCells.push([c, row]);
-    else for (let c = lastCol; c >= 3; c--) pathCells.push([c, row]);
+  for (let row = 0; row < 7; row++) {
+    if (row % 2 === 0) for (let c = 0; c < cols; c++) pathCells.push([c, row]);
+    else for (let c = cols - 1; c >= 0; c--) pathCells.push([c, row]);
   }
-  for (let c = lastCol; c >= 2; c--) pathCells.push([c, 6]);
-  for (let r = 5; r >= 1; r--) pathCells.push([2, r]);
   const indexOf = new Map(pathCells.map(([c, r], i) => [`${c},${r}`, i]));
   const steps = pathCells.length;
-  const pathLen = steps * pitch;
+  const pathLen = (steps - 1) * pitch;
+  const bodyLen = pitch * (compact ? 7 : 8);
   const max = Math.max(...days.map((day) => day.contributionCount), 1);
   const levelFor = (count) => count === 0 ? 0 : Math.min(4, Math.max(1, Math.ceil((Math.log10(count + 1) / Math.log10(max + 1)) * 4)));
   weeks.forEach((week, wi) => {
@@ -1047,20 +1068,45 @@ function arcadeCard(theme, data, compact = false) {
       const index = indexOf.get(`${wi},${di}`);
       const level = levelFor(day.contributionCount);
       const eaten = index !== undefined && day.contributionCount > 0;
-      const delay = eaten ? -((duration - (index / steps) * duration) % duration) : 0;
-      parts.push(square(x0 + wi * pitch, y0 + di * pitch, cell, theme.squares[level], delay, eaten ? 'eaten' : '', 1, level === 0 ? theme.border : 'none'));
+      const eatenAt = eaten ? ((((index * pitch - bodyLen) / pathLen) % 1) + 1) % 1 * duration : 0;
+      const delay = eaten ? -((duration - eatenAt) % duration) : 0;
+      parts.push(square(x0 + wi * pitch, y0 + di * pitch, cell, theme.squares[level], delay, eaten ? 'eaten' : '', 1, 'none'));
     });
   });
-  const d = pathCells.map(([c, r], i) => `${i === 0 ? 'M' : 'L'}${x0 + c * pitch + cell / 2} ${y0 + r * pitch + cell / 2}`).join(' ') + ' Z';
-  const body = compact ? 90 : 150;
-  parts.push(`<path class="snake" d="${d}" fill="none" stroke="${theme.squares[3]}" stroke-width="${compact ? 10 : 22}" stroke-linecap="round" opacity="0.14"/>`);
-  parts.push(`<path class="snake" d="${d}" fill="none" stroke="${theme.squares[3]}" stroke-width="${compact ? 6 : 13}" stroke-linecap="round"/>`);
+  const d = pathCells.map(([c, r], i) => `${i === 0 ? 'M' : 'L'}${x0 + c * pitch + cell / 2} ${y0 + r * pitch + cell / 2}`).join(' ');
+  const headLen = pitch * 1.7;
+  const tailLen = pitch * (compact ? 2 : 2.2);
+  const midEnd = bodyLen * 0.62;
+  const coreEnd = bodyLen - headLen;
+  const glintLen = pitch * 1.05;
+  const segmentPath = (cls, length, strokeWidth, color, opacity) =>
+    `<path class="${cls}" d="${d}" fill="none" stroke="${color}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round"${opacity < 1 ? ` opacity="${opacity}"` : ''}/>`;
+  parts.push('<g class="snakeWrap">');
+  parts.push(segmentPath('snakeHalo', bodyLen, cell * 1.5, theme.squares[3], 0.13));
+  parts.push(segmentPath('snakeTail', tailLen, Math.max(2, cell * 0.3), theme.squares[2], 0.8));
+  parts.push(segmentPath('snakeMid', midEnd - tailLen, Math.max(3, cell * 0.52), mixHex(theme.squares[3], theme.squares[2], 0.45), 0.92));
+  parts.push(segmentPath('snakeCore', coreEnd - midEnd, Math.max(4, cell * 0.74), theme.squares[3], 1));
+  parts.push(segmentPath('snakeHead', headLen, Math.max(5, cell * 0.98), theme.squares[4], 1));
+  parts.push(segmentPath('snakeGlint', glintLen, Math.max(1, cell * 0.12), theme.text, 0.45));
+  parts.push('</g>');
+  const segmentCss = (cls, length, width, shift = 0) =>
+    `.${cls}{stroke-dasharray:${length.toFixed(1)} ${(pathLen - length).toFixed(1)};stroke-width:${width};animation:snakeMove ${duration}s linear infinite;animation-delay:${(-((shift / pathLen) * duration)).toFixed(2)}s}`;
   return {
-    width: compact ? 420 : 1280,
-    height: y0 + 7 * pitch + (compact ? 16 : 24),
+    width,
+    height: y0 + 7 * pitch - gap + (compact ? 18 : 24),
     title: 'Arcade',
     body: parts.join(''),
-    extraCss: `.eaten{animation:eaten ${duration}s linear infinite}@keyframes eaten{0%{opacity:1}1%{opacity:0}100%{opacity:0}}.snake{stroke-dasharray:${body} ${pathLen - body};animation:snakeMove ${duration}s linear infinite}@keyframes snakeMove{from{stroke-dashoffset:0}to{stroke-dashoffset:-${pathLen}}}`
+    extraCss:
+      `.eaten{transform-box:fill-box;transform-origin:center;animation:eaten ${duration}s linear infinite}` +
+      `@keyframes eaten{0%{opacity:1;transform:scale(1)}0.4%{opacity:0.16;transform:scale(0.68)}6%{opacity:0.16;transform:scale(0.68)}14%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1)}}` +
+      `.snakeWrap{animation:snakeFade ${duration}s linear infinite}@keyframes snakeFade{0%{opacity:0}2%,98%{opacity:1}100%{opacity:0}}` +
+      segmentCss('snakeHalo', bodyLen, cell * 1.5, 0) +
+      segmentCss('snakeTail', tailLen, Math.max(2, cell * 0.3), 0) +
+      segmentCss('snakeMid', midEnd - tailLen, Math.max(3, cell * 0.52), tailLen) +
+      segmentCss('snakeCore', coreEnd - midEnd, Math.max(4, cell * 0.74), midEnd) +
+      segmentCss('snakeHead', headLen, Math.max(5, cell * 0.98), coreEnd) +
+      segmentCss('snakeGlint', glintLen, Math.max(1, cell * 0.12), bodyLen - glintLen) +
+      `@keyframes snakeMove{from{stroke-dashoffset:0}to{stroke-dashoffset:-${pathLen}}}`
   };
 }
 
