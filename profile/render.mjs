@@ -386,7 +386,8 @@ function heading(theme, text, x = 48, y = 58, sample = false, right = 1232) {
 
 function square(x, y, size, fill, delay = 0, cls = 'pop', opacity = 1, stroke = 'none') {
   const strokeAttrs = stroke === 'none' ? '' : ` stroke="${stroke}" stroke-width="1"`;
-  return `<rect class="${cls}" x="${x}" y="${y}" width="${size}" height="${size}" rx="${Math.max(2, size * 0.22)}" fill="${fill}" opacity="${opacity}"${strokeAttrs} style="animation-delay:${delay.toFixed(2)}s"/>`;
+  const clsAttr = cls ? ` class="${cls}"` : '';
+  return `<rect${clsAttr} x="${x}" y="${y}" width="${size}" height="${size}" rx="${Math.max(2, size * 0.22)}" fill="${fill}" opacity="${opacity}"${strokeAttrs} style="animation-delay:${delay.toFixed(2)}s"/>`;
 }
 
 function hexLuminance(hex) {
