@@ -1031,7 +1031,7 @@ function arcadeCard(theme, data, compact = false) {
   const activeDays = days.filter((day) => day.contributionCount > 0).length;
   const totalContribs = (data.calendar.totalContributions || 0).toLocaleString("en-US");
   const parts = compact
-    ? [`<text x="${x0}" y="32" font-size="15" font-weight="700" letter-spacing="2" fill="${theme.text}">ARCADE</text>`, `<text x="${width - 22}" y="32" font-size="10" fill="${theme.secondary}" text-anchor="end"><tspan fill="${theme.accent}">//</tspan> ${activeDays} squares</text>`]
+    ? [`<text x="${x0}" y="32" font-size="15" font-weight="700" letter-spacing="2" fill="${theme.text}">ARCADE</text>`, `<text x="${width - 22}" y="32" font-size="10" fill="${theme.secondary}" text-anchor="end"><tspan fill="${theme.accent}">//</tspan> ${activeDays} squares, ${totalContribs} contributions</text>`]
     : [heading(theme, 'ARCADE', x0, 50), `<text x="${width - 44}" y="50" font-size="11" fill="${theme.secondary}" text-anchor="end"><tspan fill="${theme.accent}">//</tspan> ${activeDays} squares, ${totalContribs} contributions</text>`];
   const months = [];
   weeks.forEach((week, wi) => {
